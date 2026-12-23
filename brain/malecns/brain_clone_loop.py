@@ -71,6 +71,12 @@ def parse_args():
     ap.add_argument("--plastic-save", default=None, help="save the KC->MBON weight snapshot on exit")
     ap.add_argument("--random-reward", action="store_true",
                     help="control: draw DA (+1/0/-1) randomly instead of from the grade")
+    ap.add_argument("--explore-sigma", type=float, default=0.0,
+                    help="Gaussian noise sd on the 3 decoder probabilities before thresholds")
+    ap.add_argument("--rpe", action="store_true",
+                    help="plasticity: scale DA by the advantage r - running mean reward")
+    ap.add_argument("--rpe-alpha", type=float, default=0.05,
+                    help="EMA rate for the running reward baseline used by --rpe")
     return ap.parse_args()
 
 
@@ -217,6 +223,8 @@ def main():
     plastic_w0 = b.plastic_weights().astype(np.float64) if args.plasticity else None
     reward_counts = [0, 0, 0]      # positive / zero / negative dopamine events
     reward_rng = np.random.default_rng(0)
+    explore_rng = np.random.default_rng(0)
+    reward_baseline = 0.0
     reward_da_sum = 0.0
     trace = open(HERE / "loop_trace.txt", "w", encoding="utf-8")
     try:
@@ -282,8 +290,12 @@ def main():
                         if args.random_reward:
                             da = float(reward_rng.choice([1.0, 0.0, -1.0]))
                         reward_counts[0 if da > 0 else (2 if da < 0 else 1)] += 1
-                        reward_da_sum += da
-                        b.reward(da)
+                        advantage = da
+                        if args.rpe:
+                            advantage = da - reward_baseline
+                            reward_baseline += args.rpe_alpha * (da - reward_baseline)
+                        reward_da_sum += advantage
+                        b.reward(advantage)
                 if brain_rec is not None:
                     brain_rec.append(np.packbits(counts > 0))
                 live_frame = None
@@ -309,6 +321,10 @@ def main():
                 if ablation == "swap_out":
                     # ablation: exchange the decoded ground/air commands
                     prob = prob[[1, 0, 2]]
+                if args.explore_sigma > 0:
+                    # force the deterministic threshold policy to try nearby actions
+                    prob = np.clip(prob + explore_rng.normal(0.0, args.explore_sigma, 3),
+                                   0.0, 1.0).astype(np.float32)
                 want = [bool(prob[l] >= (LO[l] if prev[l] else HI[l])) for l in (0, 1)]
                 if not mash_on and prob[2] >= MASH_HI:
                     mash_on = True

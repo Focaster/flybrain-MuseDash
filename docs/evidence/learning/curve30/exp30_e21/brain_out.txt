@@ -1,0 +1,11 @@
+ABLATION MODE: swap
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+plastic weights loaded from <ws>\.tmp\learning30_explore\w_exp30_e20.npz
+brain + decoder loaded (2s) W=16 D=8
+connected to clone
+frames=303 fps=60.4 busy=7.2ms presses=10 last_t=5050
+frames=603 fps=60.2 busy=7.0ms presses=24 last_t=10050
+learning: rewards=10/0/15 (pos/zero/neg) da_sum=-3.1 |dw|_1=2661.6 changed=28772 w_mean=7.735
+plastic weights -> <ws>\.tmp\learning30_explore\w_exp30_e21.npz
+done: frames=848 presses=61 dives=0 elapsed=16s

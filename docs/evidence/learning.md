@@ -1,6 +1,6 @@
-# v1.1 学习尝试：KC→MBON 三因子可塑性（2026-12-23–24）
+# v1.1–v1.2 学习尝试：KC→MBON 三因子可塑性（2026-12-23–24）
 
-状态：本地 `learning` 分支（基于 v1.0 `bd4b285`），**未推送 GitHub**。结论是**负面的**：
+状态：`learning` 分支（基于 v1.0 `bd4b285`）已推送 GitHub；v1.1 = `817a7fe`，v1.2 追加 30 局曲线与探索/RPE。结论是**负面的**：
 三因子规则确实按 eligibility 改了 KC→MBON 权重（Stage 1），但没能在游戏里学会
 （Stage 2，swap 反向任务与正常任务都没有超过基线）。所以 v1.0 的事实没有变：
 
@@ -15,6 +15,8 @@
 | swap 反向输入 + 随机 DA 对照 | 3 | 33.0 ± 0.52 | 33.3 / 33.3 / 32.4 | 0/3 |
 | 正常输入 + 三因子塑性 | 3 | 74.6 ± 5.31 | 68.9 / 79.4 / 75.5 | 1/3 |
 | 正常输入，无塑性 | v1.0 历史 4 局 + 本次 1 局 | — | v1.0 74.6 / 78.8 / 81.7 / 76.1；本次 79.0 | 5/5 |
+| **v1.2 swap 30 局接续** | 30 | 30.66 ± 4.28 | 见第 5 节 | 0/30 |
+| **v1.2 + 探索噪声 σ=0.1 + RPE** | 30 | 30.78 ± 3.33 | 见第 5 节 | 0/30 |
 
 - swap + 塑性的 6 局里**每一局都是 16 Miss、max combo 2、HP 0**；和 6 局 swap 基线在同一个范围（只高 2.14 个点，
   而基线 sd 5.45、塑性 sd 3.39 → 不是可声称的改善）。
@@ -130,5 +132,25 @@ python -B brain/malecns/brain_clone_loop.py --source=clone --ablation=swap --pla
 - `stage1_conditioning.json` 是 clamp 修复后用同一命令重跑的结果：`rows` 与 `summary` 和修复前逐字段相同。
 - 权重快照未入库（每个 670 KB）；它们当时在 `.tmp/learning/w_*.npz`，包含 `values`（33,496 个 float32）与
   `pre`/`post`。可按上表的重放或重训；路径和每局 live 输出在 `learning/stage2/<run>/`。
-- 本轮**未改**：v1.0 默认仍是不塑性，`--airborne` 仍默认关，v1.0 所有公开数字/结论不变。
-- **未做**：把学习推到真游戏、更长时间/多歌/多 seed、改下游读出（MBON→DN）、奖惩结构、显著检验。
+- 上述 v1.1/v1.2 实验都**没有改默认**：`--plasticity` 默认关、`--airborne` 默认关，v1.0 所有公开数字/结论不变。
+- **未做**：把学习推到真游戏、多歌/多 seed、改下游读出（MBON→DN）、更多奖惩结构、显著检验。
+
+## 5. v1.2：30 局学习曲线 + 探索噪声 / RPE（还是没学会）
+
+v1.1 的 6 局是**一条**接续链，准确率没有上升。v1.2 只延长预算（并补一个 exploration 变体），不改可塑边、不重训 decoder：
+
+- **swap30**：从初始权重重新开始 `--source=clone --ablation=swap --plasticity --eta 0.01` 接续 **30 局 tutorial**（每局保存快照，下一局载入；没有重置）。
+- **explore30**：同上 30 局，另加 `--explore-sigma 0.1`（在阈值前的三个 decoder 概率上加高斯噪声）与 `--rpe --rpe-alpha 0.05`（`advantage = da − baseline`；baseline 为 da 的指数滑动平均）。σ=0.1 是一条无塑性 swap 局的三维概率阈值重放选出的（单点，不是扫描）。
+- 每个条件仍是**单条 seed 链、一条 tutorial 谱面**，没有多 seed/交替。
+
+| 条件（clone tutorial，77 notes） | 局数 | accuracy 均值 ± sd (%) | 前 10 局 | 后 10 局 | 每局斜率 (SE) | w_mean 首 → 末 | cleared |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| swap 无塑性（v1.1 基线） | 6 | 29.58 ± 5.45 | — | — | — | — | 0/6 |
+| swap + 三因子（v1.2 swap30） | 30 | 30.66 ± 4.28 | 31.40 | 30.34 | −0.0568 (0.0913) | 7.421 → 6.640 | 0/30 |
+| swap + 三因子 + σ0.1 + RPE（explore30） | 30 | 30.78 ± 3.33 | 29.94 | 30.86 | +0.0293 (0.0712) | 7.456 → 7.883 | 0/30 |
+
+- 60 局全部 **16 Miss**、最高连击 2（explore 有 1 局 3）**全部 failed**；对比无塑性基线的差分别为 +1.08 / +1.20 个百分点，Welch t ≈ 0.46 / 0.52 → 在噪声范围内。
+- 权重**确实一直在变**：两组每局改约 28,700 / 33,496 条边，|Δw|₁ 均值 2096.72 / 1943.19；swap30 的 w_mean 从 7.421 降到 6.640（主要是 Miss 的负 DA），explore30 用 RPE 后从 7.456 升到 7.883（advantage 总和仍为负：均值 −5.32、总 −159.6；swap30 的 da_sum −8.63、总 −259；30/30 都为负）。
+- **没有看到学习**：均值差在 sd 内，斜率相对 SE 分别 t=−0.62 / +0.41（不是改善）。这只否定「这个具体设定 + 这个预算」的有效性，不等于「生物可塑性不行」。
+- `brain_clone_loop.py` 的 v1.2 追加开关：`--explore-sigma`（默认 0）、`--rpe`、`--rpe-alpha`（默认 .05）；默认关闭，行为与 v1.1 相同。
+- 数据：[`learning/curve30/results_curve30.txt`](learning/curve30/results_curve30.txt)（60 行 + 表头）、[`summary_swap30.json`](learning/curve30/summary_swap30.json)、[`summary_explore30.json`](learning/curve30/summary_explore30.json)，60 组原始 stdout 在 `learning/curve30/<run>/`（已脱敏）。每行的 `reward_pos/zero/neg` 是 DA 符号计数；explore30 的 `da_sum` 是 advantage 之和。
