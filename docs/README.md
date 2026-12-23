@@ -1,0 +1,34 @@
+# docs/ — 从这里开始
+
+主入口是仓库根的 [README.md](../README.md)。下面按「你是谁 / 想了解什么」指路。
+
+| 你想知道 | 读这个 |
+|---|---|
+| 完全不懂代码，想听人话版的故事 | [story.md](story.md) |
+| 项目现在能说什么、不能说什么 | [../README.md](../README.md) 的「诚实边界」；[evidence/](evidence/) |
+| 完整技术报告（v0.1–v0.5 阶段） | [closed_loop_report.md](closed_loop_report.md) |
+| 后面对照 & 真游戏实验（v0.6–v0.12） | 下表 + [evidence/](evidence/) |
+| 怎么拍视频 | [video_plan.md](video_plan.md) |
+| 可视化（dashboard / 3D 点云 / 实时网页） | [visualization/README.md](visualization/README.md) · [visualization/brain3d/README.md](visualization/brain3d/README.md) |
+| 截图 | [images/](images/) |
+
+## evidence/ 对照与实验（按版本）
+
+| 文档 | 版本 | 一句话 |
+|---|---|---|
+| [controls.md](evidence/controls.md) | v0.6 | **负面结论**：无脑基线 85.9%、重连后重训 85.9% → 连接组不是必要的 |
+| [real_game.md](evidence/real_game.md) | v0.7 | 真 Muse Dash 复跑 3 局、真游戏消融、高手 3★（hold/rapid/boss） |
+| [duration_fix.md](evidence/duration_fix.md) | v0.8 | long_ptick 不是结束时间 → 时长 bug；修后 90.00 % S / 91.18 % S；真游戏无脑基线 97.35 % S |
+| [boss_mul_fix.md](evidence/boss_mul_fix.md) | v0.10 | boss 连打被当 tap（isBossNote 覆盖 isMul）→ 用 mul 字段修 |
+| [airborne_fix.md](evidence/airborne_fix.md) | v0.11 | 滞空 0.46 s 规则的状态机（后来 A/B 无收益 → 默认关） |
+| [wrapup_validation.md](evidence/wrapup_validation.md) | v0.12 | airborne A/B（87.18 vs 87.76 → 默认关）；easy 修后 95.88 % S |
+
+`evidence/real_game_20261221/` 是 2026-12-21 真游戏那一批的**原始日志**：
+
+- `<run>_adapter.txt` = `brain_adapter.py` stdout（收到的 note、kind/lane、音符字段）
+- `<run>_brain.txt` = `brain_clone_loop.py` stdout（fps、busy、presses、dives）
+- `results*.txt` = 每个版本的人工汇总（含结算屏数字与 [JUDGE] 计数）
+- 截图在 `images/`
+
+读证据时请记住：样本都很小（1–4 局），大脑有泊松噪声；accuracy / 评级 / 得分取结算屏照片，
+判定分布取 MelonLoader 的 `[JUDGE]` 日志（两者对不上，见 README「诚实边界」）。

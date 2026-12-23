@@ -1,0 +1,246 @@
+connected to mod
+listening for brain on 8765
+t=None notes=0 judged=0 brain_events=0 pending=0 music_skipped=0
+t=None notes=0 judged=0 brain_events=0 pending=0 music_skipped=0
+brain connected
+trigger: pressed A
+stage start
+t=48 notes=0 judged=0 brain_events=0 pending=0 music_skipped=0
+t=434 notes=0 judged=0 brain_events=0 pending=0 music_skipped=2
+t=5441 notes=0 judged=9 brain_events=0 pending=0 music_skipped=13
+note 16 kind tap lane ground hit 8134.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 15
+note 17 kind tap lane ground hit 8918.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 15
+note 18 kind tap lane air hit 9702.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 15
+note 19 kind tap lane air hit 10487.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 15
+note 20 kind rapid lane ground hit 11075.0 dur 900 long_ptick 0 long_num 0 cfg 8 Mul double False jump False music_skipped 15
+t=10445 notes=5 judged=18 brain_events=12 pending=0 music_skipped=15
+note 24 kind tap lane ground hit 14408.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 25 kind tap lane ground hit 15193.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 26 kind tap lane air hit 15977.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 27 kind tap lane air hit 16761.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+t=15453 notes=9 judged=25 brain_events=84 pending=0 music_skipped=18
+note 28 kind tap lane ground hit 17546.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 29 kind tap lane ground hit 18330.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 30 kind tap lane air hit 19114.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 31 kind tap lane air hit 19899.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 32 kind tap lane ground hit 20683.0 dur 0 long_ptick 0 long_num 0 cfg 1 Large1 double False jump False music_skipped 18
+note 33 kind tap lane air hit 21467.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium2Normal double False jump False music_skipped 18
+t=20467 notes=15 judged=31 brain_events=132 pending=0 music_skipped=18
+note 34 kind tap lane ground hit 22251.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium2Normal double False jump False music_skipped 18
+note 35 kind tap lane air hit 23036.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium2Normal double False jump False music_skipped 18
+note 36 kind tap lane ground hit 23820.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium2Normal double False jump False music_skipped 18
+note 37 kind tap lane air hit 24604.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium2Normal double False jump False music_skipped 18
+note 38 kind rapid lane ground hit 25389.0 dur 400 long_ptick 0 long_num 0 cfg 8 Mul double False jump False music_skipped 18
+t=25483 notes=20 judged=37 brain_events=156 pending=0 music_skipped=18
+note 39 kind tap lane air hit 26957.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 40 kind tap lane air hit 27742.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 41 kind tap lane ground hit 28526.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 42 kind tap lane ground hit 29310.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 43 kind tap lane air hit 30095.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 44 kind tap lane air hit 30879.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 45 kind tap lane ground hit 31663.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+t=30496 notes=27 judged=42 brain_events=184 pending=0 music_skipped=18
+note 49 kind tap lane ground hit 33232.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+note 50 kind tap lane air hit 34016.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+note 51 kind tap lane ground hit 34800.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+note 52 kind tap lane air hit 35585.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+note 53 kind tap lane ground hit 36369.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+t=35510 notes=32 judged=50 brain_events=200 pending=0 music_skipped=21
+note 54 kind tap lane air hit 37153.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+note 55 kind tap lane ground hit 37938.0 dur 0 long_ptick 0 long_num 0 cfg 1 Large2 double False jump False music_skipped 21
+note 56 kind tap lane ground hit 38722.0 dur 0 long_ptick 0 long_num 0 cfg 1 Large2 double False jump False music_skipped 21
+note 57 kind tap lane ground hit 39506.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 21
+note 58 kind hold lane ground hit 40291.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 59 kind hold lane ground hit 40391.0 dur 0 long_ptick 39.215686274509803921568627450 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 60 kind hold lane ground hit 40491.0 dur 0 long_ptick 39.215686274509803921568627450 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 61 kind hold lane ground hit 40591.0 dur 0 long_ptick 39.215686274509803921568627450 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 62 kind hold lane ground hit 40691.0 dur 0 long_ptick 39.215686274509803921568627450 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 63 kind hold lane ground hit 40791.0 dur 0 long_ptick 39.215686274509803921568627450 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 64 kind hold lane ground hit 40891.0 dur 0 long_ptick 39.215686274509803921568627450 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 65 kind hold lane ground hit 40991.0 dur 0 long_ptick 39.215686274509803921568627450 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 67 kind hold lane ground hit 41075.0 dur 0 long_ptick 39.215686274509803921568627450 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 68 kind hold lane air hit 41859.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 69 kind hold lane air hit 41959.0 dur 0 long_ptick 40.784313725490196078431372548 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+t=40524 notes=48 judged=59 brain_events=217 pending=0 music_skipped=21
+note 70 kind hold lane air hit 42059.0 dur 0 long_ptick 40.784313725490196078431372548 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 71 kind hold lane air hit 42159.0 dur 0 long_ptick 40.784313725490196078431372548 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 72 kind hold lane air hit 42259.0 dur 0 long_ptick 40.784313725490196078431372548 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 73 kind hold lane air hit 42359.0 dur 0 long_ptick 40.784313725490196078431372548 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 74 kind hold lane air hit 42459.0 dur 0 long_ptick 40.784313725490196078431372548 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 75 kind hold lane air hit 42559.0 dur 0 long_ptick 40.784313725490196078431372548 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 76 kind hold lane air hit 42643.0 dur 0 long_ptick 40.784313725490196078431372548 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 78 kind hold lane ground hit 43428.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 79 kind hold lane ground hit 43528.0 dur 0 long_ptick 42.352941176470588235294117646 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 80 kind hold lane ground hit 43628.0 dur 0 long_ptick 42.352941176470588235294117646 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 81 kind hold lane ground hit 43728.0 dur 0 long_ptick 42.352941176470588235294117646 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 82 kind hold lane ground hit 43828.0 dur 0 long_ptick 42.352941176470588235294117646 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 83 kind hold lane ground hit 43928.0 dur 0 long_ptick 42.352941176470588235294117646 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 85 kind hold lane ground hit 44016.0 dur 0 long_ptick 42.352941176470588235294117646 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 87 kind hold lane air hit 45781.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 88 kind hold lane air hit 45881.0 dur 0 long_ptick 44.705882352941176470588235293 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 89 kind hold lane air hit 45981.0 dur 0 long_ptick 44.705882352941176470588235293 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 90 kind hold lane air hit 46081.0 dur 0 long_ptick 44.705882352941176470588235293 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 91 kind hold lane air hit 46181.0 dur 0 long_ptick 44.705882352941176470588235293 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 92 kind hold lane air hit 46281.0 dur 0 long_ptick 44.705882352941176470588235293 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 93 kind hold lane air hit 46381.0 dur 0 long_ptick 44.705882352941176470588235293 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 94 kind hold lane air hit 46481.0 dur 0 long_ptick 44.705882352941176470588235293 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 95 kind hold lane air hit 46565.0 dur 0 long_ptick 44.705882352941176470588235293 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+t=45525 notes=75 judged=85 brain_events=234 pending=0 music_skipped=21
+note 97 kind hold lane ground hit 47350.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 98 kind hold lane ground hit 47450.0 dur 0 long_ptick 46.274509803921568627450980391 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 99 kind hold lane ground hit 47550.0 dur 0 long_ptick 46.274509803921568627450980391 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 100 kind hold lane ground hit 47650.0 dur 0 long_ptick 46.274509803921568627450980391 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 101 kind hold lane ground hit 47750.0 dur 0 long_ptick 46.274509803921568627450980391 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 102 kind hold lane ground hit 47850.0 dur 0 long_ptick 46.274509803921568627450980391 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 103 kind hold lane ground hit 47950.0 dur 0 long_ptick 46.274509803921568627450980391 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 104 kind hold lane ground hit 48050.0 dur 0 long_ptick 46.274509803921568627450980391 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 106 kind hold lane ground hit 48134.0 dur 0 long_ptick 46.274509803921568627450980391 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 107 kind rapid lane ground hit 48918.0 dur 600 long_ptick 0 long_num 0 cfg 8 Mul double False jump False music_skipped 21
+note 108 kind rapid lane air hit 50487.0 dur 600 long_ptick 0 long_num 0 cfg 8 Mul double False jump False music_skipped 21
+t=50527 notes=87 judged=106 brain_events=278 pending=0 music_skipped=21
+t=55534 notes=93 judged=111 brain_events=320 pending=0 music_skipped=21
+note 117 kind boss lane ground hit 56369.0 dur 0 long_ptick 0 long_num 0 cfg 0 BossIn double False jump False music_skipped 21
+note 118 kind hold lane ground hit 58330.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 119 kind hold lane ground hit 58430.0 dur 0 long_ptick 57.254901960784313725490196077 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 120 kind hold lane ground hit 58530.0 dur 0 long_ptick 57.254901960784313725490196077 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 121 kind hold lane ground hit 58630.0 dur 0 long_ptick 57.254901960784313725490196077 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 122 kind hold lane ground hit 58730.0 dur 0 long_ptick 57.254901960784313725490196077 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 123 kind hold lane ground hit 58830.0 dur 0 long_ptick 57.254901960784313725490196077 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 124 kind hold lane ground hit 58930.0 dur 0 long_ptick 57.254901960784313725490196077 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 125 kind boss lane ground hit 57546.0 dur 0 long_ptick 0 long_num 0 cfg 0 BossFar2Start double False jump False music_skipped 21
+note 126 kind hold lane ground hit 59030.0 dur 0 long_ptick 57.254901960784313725490196077 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 127 kind hold lane ground hit 59114.0 dur 0 long_ptick 57.254901960784313725490196077 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 128 kind boss lane air hit 59114.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 21
+note 129 kind boss lane air hit 59899.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 21
+note 130 kind boss lane air hit 60683.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 21
+note 131 kind hold lane air hit 61467.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 132 kind hold lane air hit 61567.0 dur 0 long_ptick 60.392156862745098039215686273 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 133 kind hold lane air hit 61667.0 dur 0 long_ptick 60.392156862745098039215686273 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 134 kind hold lane air hit 61767.0 dur 0 long_ptick 60.392156862745098039215686273 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 135 kind hold lane air hit 61867.0 dur 0 long_ptick 60.392156862745098039215686273 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 136 kind hold lane air hit 61967.0 dur 0 long_ptick 60.392156862745098039215686273 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+t=60537 notes=115 judged=126 brain_events=342 pending=0 music_skipped=21
+note 137 kind hold lane air hit 62067.0 dur 0 long_ptick 60.392156862745098039215686273 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 138 kind hold lane air hit 62167.0 dur 0 long_ptick 60.392156862745098039215686273 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 139 kind hold lane air hit 62251.0 dur 0 long_ptick 60.392156862745098039215686273 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 140 kind boss lane ground hit 62251.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_2 double False jump False music_skipped 21
+note 141 kind boss lane ground hit 63036.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_2 double False jump False music_skipped 21
+note 142 kind boss lane ground hit 63820.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_2 double False jump False music_skipped 21
+note 143 kind hold lane ground hit 64604.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 144 kind hold lane ground hit 64704.0 dur 0 long_ptick 63.529411764705882352941176469 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 145 kind hold lane ground hit 64804.0 dur 0 long_ptick 63.529411764705882352941176469 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 146 kind hold lane ground hit 64904.0 dur 0 long_ptick 63.529411764705882352941176469 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 147 kind hold lane ground hit 65004.0 dur 0 long_ptick 63.529411764705882352941176469 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 148 kind hold lane ground hit 65104.0 dur 0 long_ptick 63.529411764705882352941176469 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 149 kind hold lane ground hit 65204.0 dur 0 long_ptick 63.529411764705882352941176469 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 150 kind hold lane ground hit 65304.0 dur 0 long_ptick 63.529411764705882352941176469 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 151 kind hold lane ground hit 65388.0 dur 0 long_ptick 63.529411764705882352941176469 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 152 kind boss lane air hit 65389.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 21
+note 153 kind boss lane air hit 66173.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 21
+t=65553 notes=132 judged=142 brain_events=360 pending=0 music_skipped=21
+note 154 kind boss lane air hit 66957.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 21
+note 155 kind hold lane air hit 67742.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 156 kind hold lane air hit 67842.0 dur 0 long_ptick 66.666666666666666666666666665 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 157 kind hold lane air hit 67942.0 dur 0 long_ptick 66.666666666666666666666666665 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 158 kind hold lane air hit 68042.0 dur 0 long_ptick 66.666666666666666666666666665 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 159 kind hold lane air hit 68142.0 dur 0 long_ptick 66.666666666666666666666666665 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 160 kind hold lane air hit 68242.0 dur 0 long_ptick 66.666666666666666666666666665 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 161 kind hold lane air hit 68342.0 dur 0 long_ptick 66.666666666666666666666666665 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 162 kind hold lane air hit 68442.0 dur 0 long_ptick 66.666666666666666666666666665 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 163 kind hold lane air hit 68526.0 dur 0 long_ptick 66.666666666666666666666666665 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 164 kind boss lane ground hit 68526.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_2 double False jump False music_skipped 21
+note 165 kind hold lane air hit 69310.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 166 kind hold lane ground hit 69310.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 167 kind hold lane air hit 69410.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 168 kind hold lane ground hit 69410.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 169 kind hold lane air hit 69510.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 170 kind hold lane ground hit 69510.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 171 kind hold lane air hit 69610.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 172 kind hold lane ground hit 69610.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 173 kind hold lane ground hit 69710.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 174 kind hold lane air hit 69710.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 175 kind hold lane air hit 69810.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 176 kind hold lane ground hit 69810.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 177 kind hold lane air hit 69910.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 178 kind hold lane ground hit 69910.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 179 kind hold lane air hit 70010.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 180 kind hold lane ground hit 70010.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 181 kind hold lane ground hit 70094.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 182 kind hold lane air hit 70094.0 dur 0 long_ptick 68.235294117647058823529411763 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 183 kind boss lane ground hit 68918.0 dur 0 long_ptick 0 long_num 0 cfg 0 BossFar2End double False jump False music_skipped 21
+note 184 kind boss lane ground hit 70879.0 dur 0 long_ptick 0 long_num 0 cfg 5 BossNear1 double False jump False music_skipped 21
+t=70560 notes=163 judged=172 brain_events=380 pending=0 music_skipped=23
+note 188 kind rapid lane ground hit 72448.0 dur 400 long_ptick 0 long_num 0 cfg 8 Mul double False jump False music_skipped 24
+note 189 kind boss lane ground hit 71859.0 dur 0 long_ptick 0 long_num 0 cfg 0 BossOut double False jump False music_skipped 24
+t=75568 notes=166 judged=181 brain_events=416 pending=0 music_skipped=30
+note 199 kind hold lane ground hit 78722.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 200 kind hold lane ground hit 78822.0 dur 0 long_ptick 77.647058823529411764705882351 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 201 kind hold lane ground hit 78922.0 dur 0 long_ptick 77.647058823529411764705882351 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 202 kind hold lane ground hit 79022.0 dur 0 long_ptick 77.647058823529411764705882351 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 203 kind hold lane ground hit 79122.0 dur 0 long_ptick 77.647058823529411764705882351 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 204 kind hold lane ground hit 79222.0 dur 0 long_ptick 77.647058823529411764705882351 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 205 kind hold lane ground hit 79310.0 dur 0 long_ptick 77.647058823529411764705882351 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 206 kind hold lane air hit 79702.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 207 kind boss lane ground hit 78330.0 dur 0 long_ptick 0 long_num 0 cfg 0 BossIn double False jump False music_skipped 30
+note 208 kind hold lane air hit 79802.0 dur 0 long_ptick 78.627450980392156862745098037 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 209 kind hold lane air hit 79902.0 dur 0 long_ptick 78.627450980392156862745098037 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 210 kind hold lane air hit 80002.0 dur 0 long_ptick 78.627450980392156862745098037 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 211 kind hold lane air hit 80102.0 dur 0 long_ptick 78.627450980392156862745098037 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 212 kind hold lane air hit 80202.0 dur 0 long_ptick 78.627450980392156862745098037 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 213 kind hold lane air hit 80290.0 dur 0 long_ptick 78.627450980392156862745098037 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 214 kind boss lane ground hit 79114.0 dur 0 long_ptick 0 long_num 0 cfg 0 BossFar1Start double False jump False music_skipped 30
+note 215 kind boss lane ground hit 80683.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack1 double False jump False music_skipped 30
+t=80578 notes=185 judged=200 brain_events=436 pending=0 music_skipped=30
+note 216 kind boss lane ground hit 81467.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack1 double False jump False music_skipped 30
+note 217 kind boss lane air hit 82251.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack1 double False jump False music_skipped 30
+note 218 kind boss lane air hit 83036.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack1 double False jump False music_skipped 30
+note 219 kind boss lane ground hit 83820.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack1 double False jump False music_skipped 30
+note 220 kind hold lane ground hit 84997.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 221 kind hold lane ground hit 85097.0 dur 0 long_ptick 83.92156862745098039215686275 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 222 kind hold lane ground hit 85197.0 dur 0 long_ptick 83.92156862745098039215686275 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 223 kind hold lane ground hit 85297.0 dur 0 long_ptick 83.92156862745098039215686275 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 224 kind boss lane ground hit 84604.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack1 double False jump False music_skipped 30
+note 225 kind hold lane ground hit 85397.0 dur 0 long_ptick 83.92156862745098039215686275 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 226 kind hold lane ground hit 85497.0 dur 0 long_ptick 83.92156862745098039215686275 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 227 kind hold lane ground hit 85597.0 dur 0 long_ptick 83.92156862745098039215686275 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 228 kind hold lane ground hit 85697.0 dur 0 long_ptick 83.92156862745098039215686275 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 229 kind hold lane ground hit 85781.0 dur 0 long_ptick 83.92156862745098039215686275 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 230 kind boss lane ground hit 84997.0 dur 0 long_ptick 0 long_num 0 cfg 0 BossFar1To2 double False jump False music_skipped 30
+note 231 kind boss lane air hit 86565.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 30
+t=85586 notes=201 judged=213 brain_events=449 pending=0 music_skipped=30
+note 232 kind boss lane air hit 87350.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 30
+note 233 kind boss lane ground hit 88134.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 30
+note 234 kind boss lane ground hit 88918.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 30
+note 235 kind boss lane air hit 89702.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 30
+note 236 kind boss lane air hit 90487.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_1 double False jump False music_skipped 30
+note 237 kind hold lane ground hit 91271.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 238 kind hold lane ground hit 91371.0 dur 0 long_ptick 90.19607843137254901960784315 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 239 kind hold lane ground hit 91471.0 dur 0 long_ptick 90.19607843137254901960784315 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 240 kind hold lane ground hit 91571.0 dur 0 long_ptick 90.19607843137254901960784315 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 241 kind hold lane ground hit 91671.0 dur 0 long_ptick 90.19607843137254901960784315 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 242 kind hold lane ground hit 91771.0 dur 0 long_ptick 90.19607843137254901960784315 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 243 kind hold lane ground hit 91871.0 dur 0 long_ptick 90.19607843137254901960784315 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 244 kind hold lane ground hit 91971.0 dur 0 long_ptick 90.19607843137254901960784315 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+note 246 kind hold lane ground hit 92055.0 dur 0 long_ptick 90.19607843137254901960784315 long_num 0 cfg 3 LongPress double False jump False music_skipped 30
+t=90587 notes=216 judged=221 brain_events=466 pending=0 music_skipped=30
+note 248 kind boss lane ground hit 93624.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_2 double False jump False music_skipped 30
+note 249 kind boss lane ground hit 94408.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_2 double False jump False music_skipped 30
+note 250 kind boss lane ground hit 95193.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_2 double False jump False music_skipped 30
+note 251 kind boss lane air hit 95977.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_2 double False jump False music_skipped 30
+t=95596 notes=221 judged=235 brain_events=480 pending=0 music_skipped=30
+note 252 kind boss lane air hit 96761.0 dur 0 long_ptick 0 long_num 0 cfg 1 BossAttack2_2 double False jump False music_skipped 30
+note 256 kind rapid lane air hit 99114.0 dur 700 long_ptick 0 long_num 0 cfg 8 Mul double False jump False music_skipped 30
+note 260 kind boss lane ground hit 102055.0 dur 0 long_ptick 0 long_num 0 cfg 8 BossMul1 double False jump False music_skipped 33
+t=100607 notes=227 judged=241 brain_events=526 pending=0 music_skipped=33
+note 264 kind rapid lane air hit 105389.0 dur 700 long_ptick 0 long_num 0 cfg 8 Mul double False jump False music_skipped 36
+t=105611 notes=228 judged=247 brain_events=542 pending=0 music_skipped=36
+note 268 kind boss lane ground hit 108722.0 dur 0 long_ptick 0 long_num 0 cfg 8 BossMul2 double False jump False music_skipped 39
+note 273 kind hold lane ground hit 111663.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 39
+note 274 kind hold lane ground hit 111763.0 dur 0 long_ptick 110.58823529411764705882352945 long_num 0 cfg 3 LongPress double False jump False music_skipped 39
+note 275 kind hold lane ground hit 111863.0 dur 0 long_ptick 110.58823529411764705882352945 long_num 0 cfg 3 LongPress double False jump False music_skipped 39
+note 276 kind hold lane ground hit 111963.0 dur 0 long_ptick 110.58823529411764705882352945 long_num 0 cfg 3 LongPress double False jump False music_skipped 39
+note 277 kind hold lane ground hit 112055.0 dur 0 long_ptick 110.58823529411764705882352945 long_num 0 cfg 3 LongPress double False jump False music_skipped 39
+t=110612 notes=238 judged=254 brain_events=576 pending=0 music_skipped=39
+t=115627 notes=238 judged=262 brain_events=596 pending=0 music_skipped=41
+t=120631 notes=238 judged=262 brain_events=610 pending=0 music_skipped=41
+t=125645 notes=238 judged=262 brain_events=628 pending=0 music_skipped=41

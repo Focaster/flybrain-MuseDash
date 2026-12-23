@@ -1,0 +1,171 @@
+# flybrain-musedash
+
+[中文](README.md) | **English**
+
+**A frozen fruit-fly whole-central-nervous-system connectome (MaleCNS v1.0: 166,700 neurons, ~25.6 million connections) runs in a 60 fps closed loop and drives a two-lane rhythm game — both a Godot clone and the real Steam game *Muse Dash* have been cleared.**
+
+**The most important result is negative:** a "no-brain baseline" that never reads neural activity scores better (clone 85.9% vs. brain-in-the-loop 74.6–81.7%; real game 97.35% S). After randomly rewiring the connectome and **retraining** the readout, performance comes right back (0% → 85.9%). So what this project shows is that "a real connectome can drive a game in a 60 fps loop" — **not** that "the fly is playing" or that "this connectome is irreplaceable".
+
+> A personal, AI-assisted (vibe-coded) exploration log. Not peer-reviewed.
+> **Start here:** [Story for non-coders (中文)](docs/story.md) · [Docs index](docs/README.md) · [Video plan (中文)](docs/video_plan.md) · [Technical report (v0.1–v0.5)](docs/closed_loop_report.md) · [All evidence](docs/evidence/)
+>
+> Most of the detailed docs are in Chinese; this README is a complete English version of the front page.
+
+## Numbers at a glance (tiny samples: 1–4 runs)
+
+| Experiment | Result |
+|---|---|
+| Clone · intact brain · 4 runs | **4/4 cleared**, accuracy 74.6–81.7 % |
+| Clone · 7 ablations (no retraining) | 0–36 %, all fail |
+| Clone · **no-brain baseline** | **85.9 % × 3** (deterministic) → better than brain-in-the-loop |
+| Clone · randomly rewired brain + **retrained** decoder | **85.9 % × 3** (0 % without retraining) |
+| Real Muse Dash · Easy 1★ | v0.7 three runs 80.88 / 88.24 / 90.59 %; v0.9 mean 90.39 %; v0.12 best **95.88 % S** |
+| Real Muse Dash · Hard 3★ | v0.8 best **90.00 % S**; v0.9 mean 89.42 % |
+| Real Muse Dash · **no-brain baseline** (Easy) | **97.35 % S**, combo 64 → better than brain-in-the-loop |
+| Real Muse Dash · ablations (v0.7) | swap 26.76 % D; randdecoder / rewire fail mid-song (0 presses) |
+| Current default config v0.12 | Hard 3 runs 85.22 / 89.57 / 88.48 (mean 87.76); Easy 95.88 (1 run, airborne on, dives=4) |
+
+(The v0.7 three-run numbers and the "after fix" numbers of v0.8–0.12 are separated by the hold/rapid duration bug fix; details in the evidence.)
+
+## How it works
+
+```
+      Godot clone / real Muse Dash + mod
+         │ every frame: {"t": ms, "notes":[{id,lane,kind,hit_at,duration}]}
+         ▼
+  brain_clone_loop.py
+    ├─ Input encoding: 343 ALPN neurons per side, split into 4 groups (tap/hold/rapid/release)
+    │    tap: −320..0 ms ramp up to 340 Hz; hold: sustained until dur−100 ms + release pulse
+    │    rapid: 20 ms on / 30 ms off
+    ├─ Whole brain: MaleCNS LIF, dt=2 ms, 60 fps (8/8/9 steps per frame), gain=0.62, min_synapses=5
+    ├─ Readout (trained): 60 Hz spike counts of 1,314 DNs → PCA(128)
+    │    → 16-frame window + 8 differences (3,072 dims) → MLP(128) → ground / air / mash
+    │    Behaviour cloning: a rule bot's key presses are the labels; 4 random training charts,
+    │    the tutorial chart is only used for testing
+    ├─ Post-processing: 2-frame smoothing; hysteresis 0.30 press / 0.20 release;
+    │    chord alignment; mash → 50 ms period
+    ▼
+  immediately returns {"events":[{lane, action}]} → virtual Xbox controller (real game) / game input (clone)
+```
+
+The connectome never changes; what we train is the readout, and the input encoding is designed by us.
+**The brain has no camera or eyes:** the game sends the note timetable as data, and we translate that
+into ALPN stimulation. (More detail: [closed_loop_report.md](docs/closed_loop_report.md))
+
+## Three real-game bugs (v0.8–v0.12)
+
+| Version | Bug | Fix / effect |
+|---|---|---|
+| v0.8 | `long_ptick` is not an end time (≈ hit−1.075 s) → hold/rapid `dur` was always 0 | hold: merge `isLongPressStart…isLongPressEnd` (tail − head); rapid: `longPressCount×50 ms` (inferred) → Hard 85.00→90.00 % S, Easy 90.59→91.18 % S |
+| v0.10 | `isBossNote` overwrote `isMul` → boss rapid was treated as a tap | read the native `mul` flag from the message → idx268/276 went from MISS/GREAT to Perfect |
+| v0.11–12 | 0.46 s airborne, no double jump | added a state machine (want to jump while airborne → dive with ground key, jump next frame); A/B: 87.18 vs 87.76 → no gain, **off by default** (`--airborne` opt-in) |
+
+Full records: [duration_fix](docs/evidence/duration_fix.md) · [boss_mul_fix](docs/evidence/boss_mul_fix.md) · [airborne_fix](docs/evidence/airborne_fix.md) · [wrapup_validation](docs/evidence/wrapup_validation.md)
+
+## Visualization
+
+![dashboard preview](docs/visualization/dashboard_preview.gif)
+
+(40.5 s / 1600×900 / 30 fps video: [dashboard.mp4](docs/visualization/dashboard.mp4) · still: [dashboard_still.png](docs/visualization/dashboard_still.png))
+
+Left: the two-lane game; top right: 8 stimulus channels; middle right: 80 most active DNs; bottom right: the decoder's three probabilities.
+From an 81.3 % cleared run (57P/8G/12M). Data / re-render commands: [docs/visualization/README.md](docs/visualization/README.md).
+
+![3D brain point cloud](docs/visualization/brain3d/preview.png)
+
+`docs/visualization/brain3d/` is a native WebGL page (no external dependencies): a 3D point cloud of
+**139,662 neurons with coordinates**, coloured by brain region, lighting up firing neurons at 30 fps;
+drag / zoom / timeline / 0.25–4× speed. Locally:
+
+```bash
+python -m http.server 8000 -d docs/visualization/brain3d     # → http://localhost:8000/
+```
+
+**Live version** (SSE, 30 Hz): `python brain/malecns/brain_clone_loop.py --serve 8770` → `http://127.0.0.1:8770/?live=1`.
+
+## Repository layout
+
+```
+README.md           Chinese front page (this English version: README.en.md)
+brain/malecns/      brain.py (MaleCNS LIF wrapper) · encoding.py (notes → ALPN) · decoder.py (readout)
+                    train_decoder.py · brain_clone_loop.py (closed-loop client) · probe_*.py · fetch.py/build_graph.py
+                    decoder_model*.pt / decoder_artifacts*.npz (main model + no-brain / rewired controls)
+brain/tools/        render_dashboard.py · build_brain3d.py · live_server.py · no_brain_baseline.py
+brain/tests/        test_core.py (8 CPU-only unit tests)
+clone/              Godot 4.7 two-lane rhythm game (scripts/ · charts/ · 33 headless tests in tests/)
+musedash-mod/       MelonLoader mod (ReadNotesMod) · brain_adapter.py · prebuilt/ReadNotesMod.dll
+docs/               index: docs/README.md · story.md · video_plan.md · closed_loop_report.md
+                    evidence/ (experiments + raw logs) · images/ · visualization/
+```
+
+**Reading order for the code**: `brain_clone_loop.py` → `encoding.py` → `brain.py` → `decoder.py` → `train_decoder.py`.
+
+## Quick start (clone, no Muse Dash needed)
+
+Requires Python 3.11+, CUDA torch, Godot 4.7; about 3 GB of disk.
+
+```bash
+pip install -r requirements.txt
+
+# 1) MaleCNS v1.0 data (CC BY 4.0, ~1.06 GB)
+cd brain/malecns && python fetch.py && python build_graph.py && cd ../..
+
+# 2) Eon fly-brain code (GPL-2.0, not distributed here)
+#    https://github.com/philshiu/Drosophila_brain_model → brain/eon/fly-brain-main/
+#    (brain.py imports brain/eon/fly-brain-main/code/run_pytorch.py)
+
+# 3) Let Godot build its class cache once (~1 min)
+Godot_v4.7.2-stable_win64_console.exe --headless --path clone --editor --quit-after 120
+# 4) Start the clone (the clock waits until the brain connects)
+Godot_v4.7.2-stable_win64_console.exe --headless --path clone --quit-after 12000 -- --brain --headless-run
+# 5) In another terminal: the brain client
+python brain/malecns/brain_clone_loop.py
+```
+
+You should see `RESULT {... "reason":"cleared"}`.
+**Self-tests**: `python brain/tests/test_core.py -v` (8 CPU tests, no data/GPU needed);
+Godot: `Godot... --headless --path clone --script res://tests/test_core.gd --quit-after 300` (33 checks).
+**Controls**: `--ablation=swap|rewire|…`; `--baseline=drive` (no-brain); `--decoder-tag=rewire`.
+**Retrain**: `python brain/malecns/train_decoder.py` (~2–3 min; overwrites the main decoder files).
+
+## Real Muse Dash (optional)
+
+Requires Muse Dash 6.9.0 (Steam) + MelonLoader 0.7.3 + .NET 6 SDK. Steps, build and pitfalls:
+[musedash-mod/README.md](musedash-mod/README.md). Briefly:
+
+```bash
+python musedash-mod/brain_adapter.py --trigger=start.trig --timeout=480   # talks to 8766, listens on 8765
+python brain/malecns/brain_clone_loop.py --source=real                    # another terminal
+# write start.trig → the adapter presses A via a virtual Xbox controller to start the song
+```
+
+The script filters out `cfg_type=7` blue Music notes. `--airborne` is off by default (A/B showed no gain; see above).
+Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
+
+## Honest limitations (summary)
+
+- **Not "a fly learned to play"**: the connectome is frozen; what is trained is the input encoding and the readout (behaviour-cloned from a rule bot).
+- **Not "the connectome is necessary"**: the no-brain baseline is better; retraining after rewiring recovers (see [controls.md](docs/evidence/controls.md)).
+- ⚠️ Small samples (1–4 runs); Poisson noise; no significance tests.
+- ⚠️ Thresholds and chord-alignment parameters were tuned on the tutorial trace (mild test-set leakage); the readout was trained on only 4 random charts.
+- ⚠️ The clone is a lab bench with its own rules (judging / HP / scoring are custom) and differs from real Muse Dash; judge windows were never cross-checked.
+- ⚠️ Real game: one song only (Heart Message), two difficulties; the rapid `dur = lp_cnt×50 ms` is inferred.
+- ⚠️ The result screen's PERFECT/GREAT/MISS counts do not match the `[JUDGE]` logs (we cite them separately: screen for accuracy/score, logs for distribution).
+- ⚠️ v0.1's 4/4 is 4 runs; after the v0.2 cleanup another 3 runs gave 2 clears, 1 fail (same 16 misses, HP 0/1.6/7.6) → the clear rate is not 100%.
+- ⚠️ Full limitations and corrections: [docs/evidence/](docs/evidence/) and the "honest limitations" section of [closed_loop_report.md](docs/closed_loop_report.md).
+
+## Data, licences and credits
+
+- **MaleCNS v1.0** (FlyEM / HHMI Janelia) — **CC BY 4.0**, <https://male-cns.janelia.org/>; fetched by `brain/malecns/fetch.py`, not vendored in this repo.
+- **Eon Systems Drosophila_brain_model** — **GPL-2.0**, <https://github.com/philshiu/Drosophila_brain_model>; not redistributed here.
+- **Muse Dash** — (c) PeroPeroGames; no game assets in this repo; `musedash-mod/` only reads a local install and drives a virtual gamepad.
+- Original code in this repo: **MIT** (see [LICENSE](LICENSE)).
+- The dev-only `clone/addons/godot_ai` editor MCP plugin was removed from the repo; it is unrelated to the game.
+
+## Version history
+
+The public repo starts at **v1.0** (a single initial commit). v0.1–v0.12 below are local development records (old history not uploaded).
+
+`v0.1` snapshot → `v0.2` cleanup → `v0.3` dashboard → `v0.4` 3D point cloud → `v0.5` live SSE → `v0.6` controls (negative result) → `v0.7` real-game reruns / ablations / Hard → `v0.8` duration fix + real no-brain baseline → `v0.9` 3+3 post-fix runs → `v0.10` boss Mul fix → `v0.11` airborne rule → `v0.12` A/B, default off + Easy → **`v1.0` docs / repo cleanup + story + video plan**.
+
+(This repo is an AI-assisted vibe-coded personal log; trust the numbers and limits written in the docs.)

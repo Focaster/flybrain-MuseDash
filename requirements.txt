@@ -1,0 +1,10 @@
+# Tested on Windows 11, Python 3.13.9, torch 2.14.1+cu130 (CUDA build).
+# A CUDA build of torch is needed for the 60 fps closed loop.
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+scikit-learn==1.10.0
+torch==2.14.1
+
+# optional: real Muse Dash adapter (Windows + ViGEmBus); not needed for the clone loop
+vgamepad==0.2.0 ; sys_platform == "win32"

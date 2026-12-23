@@ -1,0 +1,20 @@
+v0.9 2026-12-21 22:44-22:57  修后重复验证（每档 3 局）
+Heart Message feat. Aoi Tokimori  (同一 decoder，只改 adapter；v0.8 修复)
+
+萌新 1★ (修前 3 局: 80.88 A / 88.24 A / 90.59 S, mean 86.57)
+ run 1 (v0.8): 91.18% S, combo 36, score 47470, screen 108/14/10, log 148P/111G/6M (265)
+ run 2:        92.06% S, combo 51, score 51250, screen 109/15/5,  log 149P/110G/3M (262)
+ run 3:        87.94% A, combo 78, score 51150, screen 106/19/5,  log 140P/121G/2M (263)
+ mean 90.39   range 87.94-92.06
+
+高手 3★ (修前仅 1 局: 85.00 A, combo 42, 178P/75G/7M (260))
+ run 1 (v0.8): 90.00% S, combo 161, score 85425, screen 174/18/3, log 198P/73G/2M (273)
+ run 2:        89.78% A, combo 90,  score 81245, screen 172/21/2, log 196P/76G/1M (273)
+ run 3:        88.48% A, combo 48,  score 69230, screen 171/17/8, log 195P/72G/7M (274)
+ mean 89.42   range 88.48-90.00
+
+Means improved +3.8 (easy) / +4.4 (hard); post-fix easy min 87.94 > pre-fix mean 86.57.
+n=3 per difficulty; no formal significance test.
+
+Files: easy_fixed2_*, easy_fixed3_*, hard_fixed2_*, hard_fixed3_* in this folder;
+screenshots docs/images/real_game_easy_fixed2.png ... real_game_hard_fixed3.png

@@ -1,0 +1,35 @@
+# --- Python / environment ---
+.venv/
+.venv-*/
+.uvcache/
+.uv-cache/
+wheels/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- large MaleCNS data (download with brain/malecns/fetch.py + build_graph.py) ---
+brain/malecns/*.feather
+brain/malecns/*.parquet
+brain/malecns/.simcache/
+
+# --- Eon fly-brain model code (GPL-2.0, download separately; see brain/README.md) ---
+brain/eon/
+
+# --- Godot cache ---
+clone/.godot/
+*.tmp
+
+# --- toolchain / installers / build output of the real-game mod ---
+musedash-mod/dotnet6/
+musedash-mod/dotnet-home/
+musedash-mod/ml/
+musedash-mod/nuget/
+musedash-mod/tmp/
+musedash-mod/**/bin/
+musedash-mod/**/obj/
+*.zip
+*.exe
+*.pdb
+*.log
+*.trig

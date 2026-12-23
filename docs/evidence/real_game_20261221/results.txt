@@ -1,0 +1,20 @@
+真游戏补测 2026-12-21 (v0.7)   Heart Message feat. Aoi Tokimori
+每局 [CHART] -> 最后一个 [JUDGE] 约 119 s。
+判定数来自 MelonLoader Latest.log 的 [JUDGE] 行（result 4=Perfect, 3=Great, 1=Miss）。
+
+run            difficulty   screen acc  rank  score   maxcombo  screen P/G/M  log P/G/M    total
+real1          萌新 1★      80.88%      A     39695   17        97/15/21      130/72/15    217
+real2          萌新 1★      88.24%      A     43240   26        102/20/11     140/110/6    256
+real3          萌新 1★      90.59%      S     44440   28        102/20/11     144/108/6    258
+swap           萌新 1★      26.76%      D     10020   3         5/7/110       42/19/22     83
+randdecoder    萌新 1★      FAIL (失败屏)                                       20/51/25     96
+rewire         萌新 1★      FAIL (失败屏, 0 presses)                           18/10        28
+hard           高手 3★      85.00%      A     64410   42        152/35/15     178/75/7     260
+
+hard 音符类型（adapter 全量日志）：hold 85, rapid 8, boss 52, tap 113 = 258
+（raw 293 含蓝色 Music 音符 34 被过滤）。
+全部 hold/rapid 的 dur 都是 0 —— long_ptick 不是结束时间（hold 值 39.215686…/7.058823…）。
+
+注意：结算屏的 P/G/M 与 [JUDGE] 日志对不上（结算屏总数恒 133，real2 与 real3 同为 102/20/11），
+准确率/得分/评级取截图，判定分布取日志。
+截图：docs/images/real_game_easy_run1..3.png, real_game_hard.png, real_game_swap.png

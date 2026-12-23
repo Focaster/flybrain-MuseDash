@@ -1,0 +1,16 @@
+﻿Closed-loop controls, Godot clone, tutorial chart (2026-12-21)
+
+[no-brain baseline]  --baseline=drive  (decoder_model_nobrain.pt, 192-dim drive features)
+RESULT {"accuracy":85.9,"chart":"tutorial loop","failed":false,"great":0,"hp":32.4,"max_combo":14,"miss":11,"perfect":67,"reason":"cleared","score":11044}
+RESULT {"accuracy":85.9,"chart":"tutorial loop","failed":false,"great":0,"hp":32.4,"max_combo":14,"miss":11,"perfect":67,"reason":"cleared","score":11044}
+RESULT {"accuracy":85.9,"chart":"tutorial loop","failed":false,"great":0,"hp":32.4,"max_combo":14,"miss":11,"perfect":67,"reason":"cleared","score":11044}
+busy 0.4 ms/frame, presses 172 (all three runs identical: the baseline is deterministic)
+
+[rewire + retrain]  --ablation=rewire --decoder-tag=rewire  (same seed 12345, mode perm)
+RESULT {"accuracy":85.9,"chart":"tutorial loop","failed":false,"great":0,"hp":32.4,"max_combo":14,"miss":11,"perfect":67,"reason":"cleared","score":10824}
+RESULT {"accuracy":85.9,"chart":"tutorial loop","failed":false,"great":0,"hp":32.4,"max_combo":14,"miss":11,"perfect":67,"reason":"cleared","score":11264}
+RESULT {"accuracy":85.9,"chart":"tutorial loop","failed":false,"great":0,"hp":32.4,"max_combo":14,"miss":11,"perfect":67,"reason":"cleared","score":11264}
+busy ~6.1 ms/frame, presses 176/175/176
+
+Reference (earlier): intact brain + intact decoder (4 runs): 76.1 / 78.8 / 81.7 / 74.6 %, all cleared.
+Reference (earlier): rewire brain + intact decoder (2 runs): 0 / 0 %, failed.

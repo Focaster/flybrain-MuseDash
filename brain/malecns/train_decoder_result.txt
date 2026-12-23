@@ -1,0 +1,37 @@
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314, turn L/R=2/2 (2s)
+sim tutorial: notes=74 frames=2399 meanDN=87.4 elapsed=15s
+sim random_1: notes=86 frames=2470 meanDN=87.5 elapsed=29s
+sim random_2: notes=79 frames=2462 meanDN=89.4 elapsed=42s
+sim random_3: notes=74 frames=2451 meanDN=88.7 elapsed=55s
+sim random_4: notes=73 frames=2441 meanDN=88.0 elapsed=68s
+sim random_5: notes=74 frames=2448 meanDN=84.6 elapsed=81s
+PCA done (86s), var explained=0.883
+epoch 10 loss=0.0098
+epoch 20 loss=0.0029
+epoch 30 loss=0.0021
+epoch 40 loss=0.0018
+val threshold ground = 0.75 (F1=0.84)
+val threshold air = 0.05 (F1=0.87)
+val threshold mash = 0.15 (F1=0.83)
+saved decoder_artifacts.npz + decoder_model.pt
+=== validation
+  frame ground: P=0.81 R=0.87
+  frame air: P=0.86 R=0.88
+  frame mash: P=0.87 R=0.79
+  grades: {'PERFECT': 64, 'GREAT': 5, 'MISS': 5} n= 74
+   tap: {'PERFECT': 57}
+   hold: {'GREAT': 1, 'PERFECT': 7}
+      [' held=1.00 rel=87', ' held=0.97 rel=23', ' held=0.96 rel=10', ' held=0.97 rel=13']
+   rapid: {'GREAT': 4, 'MISS': 5}
+      [' mash=0.99', ' mash=1.00', ' mash=0.73', ' mash=0.58']
+=== tutorial
+  frame ground: P=0.73 R=0.56
+  frame air: P=0.81 R=0.86
+  frame mash: P=0.79 R=0.99
+  grades: {'PERFECT': 62, 'MISS': 5, 'GREAT': 7} n= 74
+   tap: {'PERFECT': 60, 'MISS': 5}
+   hold: {'GREAT': 3, 'PERFECT': 2}
+      [' held=0.97 rel=70', ' held=1.00 rel=103', ' held=0.97 rel=37', ' held=1.00 rel=87']
+   rapid: {'GREAT': 4}
+      [' mash=0.99', ' mash=1.00', ' mash=1.00', ' mash=0.99']
+done in 89s

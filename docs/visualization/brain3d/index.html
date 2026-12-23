@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>果蝇全脑 · 3D 点云 — Muse Dash 闭环</title>
+<style>
+  :root{
+    --text:#e6edf7; --dim:#8b98ac; --line:rgba(148,163,184,.22);
+    --ground:#fbbf24; --air:#38bdf8; --mash:#c084fc;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#070c16;color:var(--text);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+  #gl.drag{cursor:grabbing}
+  header{position:fixed;left:28px;top:20px;pointer-events:none;text-shadow:0 2px 12px #000}
+  .kicker{font-size:11px;letter-spacing:.22em;color:var(--dim)}
+  h1{margin:6px 0 4px;font-size:26px;font-weight:700}
+  #sub{font-size:12.5px;color:var(--dim)}
+  aside{position:fixed;right:18px;top:18px;width:336px;padding:16px 16px 12px;
+    background:rgba(10,17,30,.84);border:1px solid var(--line);border-radius:16px;
+    backdrop-filter:blur(10px);font-size:13px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .timerow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  #time{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+  #framecount{color:var(--dim);font-size:11.5px}
+  #timeline{width:100%;accent-color:#67e8f9;margin:4px 0 10px;cursor:pointer}
+  .controls{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+  button{width:44px;height:32px;border:1px solid var(--line);border-radius:8px;background:#162033;
+    color:var(--text);font-size:15px;cursor:pointer}
+  button:hover{background:#22314d}
+  select{background:#162033;color:var(--text);border:1px solid var(--line);border-radius:8px;
+    height:32px;padding:0 6px;font-size:12px}
+  .hint{color:var(--dim);font-size:10.5px;margin-left:auto}
+  .stat{display:flex;justify-content:space-between;align-items:baseline;padding:9px 10px;
+    background:rgba(255,255,255,.04);border-radius:8px;margin-bottom:12px}
+  .stat span{font-size:11.5px;color:var(--dim)}
+  .stat b{font-size:18px;font-variant-numeric:tabular-nums;color:#fde68a}
+  .sect{color:var(--dim);font-size:11px;letter-spacing:.06em;margin:10px 0 6px}
+  .prow{display:flex;align-items:center;gap:8px;margin:5px 0}
+  .prow label{width:48px;font-size:11.5px;color:var(--text)}
+  .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:4px;transition:width .05s linear}
+  #b0{background:var(--ground)} #b1{background:var(--air)} #b2{background:var(--mash)}
+  .prow > span{width:36px;text-align:right;font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  #legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+  #legend li{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim)}
+  #legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .foot{margin-top:12px;padding-top:8px;border-top:1px solid var(--line);color:var(--dim);
+    font-size:10.5px;line-height:1.6}
+  #loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;
+    border-radius:999px;background:rgba(10,17,30,.85);border:1px solid var(--line);font-size:13px;color:var(--dim)}
+  #err{position:fixed;left:20px;bottom:20px;max-width:60vw;color:#f87171;font-size:12px;
+    white-space:pre-wrap;margin:0}
+  .hidden{display:none}
+  body.live #timeline, body.live .controls{display:none}
+  @media (max-width:900px){ aside{width:260px} h1{font-size:20px} }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<header>
+  <div class="kicker">FLY BRAIN · 3D POINT CLOUD</div>
+  <h1>果蝇全脑 · 3D 点云</h1>
+  <div id="sub">MaleCNS v1.0 · 166,700 神经元 · 克隆版 Muse Dash 闭环</div>
+</header>
+<aside>
+  <div class="timerow"><span id="time">0.0 s</span><span id="framecount">frame 0</span></div>
+  <input id="timeline" type="range" min="0" max="0" value="0" step="1" aria-label="timeline">
+  <div class="controls">
+    <button id="play" title="播放 / 暂停 (空格)">▶</button>
+    <select id="speed" title="播放速度">
+      <option value="0.25">0.25×</option>
+      <option value="0.5">0.5×</option>
+      <option value="1" selected>1×</option>
+      <option value="2">2×</option>
+      <option value="4">4×</option>
+    </select>
+    <span class="hint">空格 播放/暂停 · 拖动旋转 · 滚轮缩放</span>
+  </div>
+  <div class="stat"><span>活跃神经元（本帧 ≥1 spike）</span><b id="active">—</b></div>
+  <div class="sect">解码器读出（ground / air / mash）</div>
+  <div class="prob">
+    <div class="prow"><label>ground</label><div class="bar"><i id="b0"></i></div><span id="v0">0.00</span></div>
+    <div class="prow"><label>air</label><div class="bar"><i id="b1"></i></div><span id="v1">0.00</span></div>
+    <div class="prow"><label>mash</label><div class="bar"><i id="b2"></i></div><span id="v2">0.00</span></div>
+  </div>
+  <div class="sect">脑区（点的底色）</div>
+  <ul id="legend"></ul>
+  <div class="foot">
+    点 = 有 soma 坐标的 <span id="npts">139,662</span> 个神经元（共 <span id="nall">166,700</span>）<br>
+    亮 = 这一帧有 spike（暖色越亮越新）。连接组固定，读出的 ground/air/mash 是训练出的解码器输出。
+  </div>
+</aside>
+<div id="loading">loading…</div>
+<pre id="err"></pre>
+<script>
+window.addEventListener('error', (e) => {
+  document.getElementById('err').textContent = 'JS error: ' + e.message + ' @' + e.lineno;
+});
+</script>
+<script src="app.js"></script>
+</body>
+</html>

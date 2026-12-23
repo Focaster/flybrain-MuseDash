@@ -1,0 +1,28 @@
+v0.8 2026-12-21 晚  时长修复验证 + 真游戏无脑基线
+Heart Message feat. Aoi Tokimori
+
+时长字段（mod [EXTRA] / dnfile 读 MusicData）:
+  isLongPressStart / isLongPressEnd 界定 hold 组；
+  hold 组=头+100ms 刻度，跨度 392/588/784 ms；longPressCount(头)=段数-1
+  rapid longPressCount=12/8/14 -> dur = lp_cnt*50ms (推断)
+  long_ptick = hit_s - 1.075 (不是结束时间)
+
+验证（同一 decoder，只改 adapter）:
+  difficulty      v0.7 (pre-fix)                    v0.8 (post-fix)
+  萌新 1★         80.88 A / 88.24 A / 90.59 S       91.18% S, maxcombo 36, score 47470
+                  log 144P/108G/6M (258)            log 148P/111G/6M (265)
+  高手 3★         85.00% A, maxcombo 42, score 64410  90.00% S, maxcombo 161, score 85425
+                  log 178P/75G/7M (260)             log 198P/73G/2M (273)
+
+高手 post-fix by kind (Melon [JUDGE]):
+  hold 25P/41G/2M/17none (pre 20P/43G/5M/17none)
+  rapid 6P/2G (pre 1P/7G)
+  boss 26P/21G/2M/3none (pre 36P/7G/1M/8none)
+  rapid durations logged: 400 / 600 / 700 ms
+
+真游戏无脑基线: --source=real --baseline=drive, 萌新 1★
+  97.35% S, maxcombo 64, score 55060, screen 121P/5G/7M, log 163P/107G/2M (272)
+  busy 0.5 ms/frame
+
+Post-fix log files: hard_fixed_*, easy_fixed_*, easy_nobrain_*
+Screenshots: docs/images/real_game_hard_fixed.png, real_game_easy_fixed.png, real_game_easy_nobrain.png

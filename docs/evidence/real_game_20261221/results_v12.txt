@@ -1,0 +1,18 @@
+v0.12 wrap-up validation  2026-12-21 23:28-23:39   Heart Message, real Muse Dash
+
+A/B airborne rule (高手 3★; same config otherwise: v0.8 durations + v0.10 boss-mul)
+ WITH airborne (--airborne / v0.11 default): hard_airlock 87.61% A (dives 53), hard_airlock2 86.74% A (dives 45) -> mean 87.18
+ WITHOUT airborne (v0.10 default / hard_noair): hard_bosmul 85.22% A, hard_bosmul2 89.57% A, hard_noair 88.48% A (dives 0) -> mean 87.76
+ -> no gain; flag changed to --airborne (opt-in, default off).
+
+easy after v0.10 boss-mul fix (easy_airlock, airborne default was on, dives=4):
+ 95.88% S, combo 74, score 55615, screen 116/12/2, log 157P/114G/0M (271)
+ easy BossMul2 idx268 = 4 (Perfect)   [easy_fixed2/3 before fix: 1, 1]
+ easy previous v0.9: 91.18 / 92.06 / 87.94 (mean 90.39)
+
+new runs detail:
+ hard_noair:    88.48% A combo 65 score 73650 screen 165/27/6  log 190/79/3 (272) dives 0
+ hard_airlock2: 86.74% A combo 50 score 68760 screen 161/27/10 log 186/82/6 (274) dives 45
+ easy_airlock:  95.88% S combo 74 score 55615 screen 116/12/2  log 157/114/0 (271) dives 4
+
+Current default config (v0.12): 高手 85.22/89.57/88.48 mean 87.76 (3 runs); 萌新 95.88 (1 run).

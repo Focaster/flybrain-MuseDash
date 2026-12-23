@@ -1,0 +1,22 @@
+v0.10 2026-12-21 23:10-23:17  Boss Mul (boss rapid) fix validation, 高手 3★
+
+Fix: adapter uses the mod's "mul" flag for kind boss,
+  dur = lp_cnt*50ms; build_vis kind -> "rapid" (rapid channel + mash).
+
+ run           acc      rank combo score  screen P/G/M  log P/G/M        idx268 idx276
+ hard_bosmul   85.22%   A    92    75540  154/38/5      177/90/2 (269)    4      4
+ hard_bosmul2  89.57%   A    60    73090  170/20/6      196/75/4 (275)    4      4
+
+Pre-fix (same chart window, hard):
+  hard_fixed2  idx268=4, idx276=3
+  hard_fixed3  idx268=1, idx276=3
+  (hard_fixed first run's Melon log was overwritten by restart)
+
+Easy chart also has a boss-mul: easy idx268 = BossMul2 (different note from hard 268);
+  easy_fixed2 / easy_fixed3 -> result 1 (miss) both. Not re-run after this fix.
+
+Correction: previous chat claim "4 runs hard idx268=1,1,4,1 / 276=3,3,3,3" was from grepping the whole
+log (mixed easy and hard indices). Window-based counts above are correct.
+
+Post-fix two-run mean 87.40 vs v0.9 (pre-fix) three-run mean 89.42 -> within noise, n=2.
+Target metric: both boss-mul notes now Perfect in both runs (4/4).

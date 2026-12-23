@@ -1,0 +1,31 @@
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+brain + decoder loaded (2s) W=16 D=8
+connected to real
+frames=312 fps=62.2 busy=9.1ms presses=0 last_t=40
+frames=628 fps=62.6 busy=9.6ms presses=0 last_t=1335
+frames=944 fps=62.7 busy=10.4ms presses=0 last_t=6348
+frames=1259 fps=62.8 busy=10.9ms presses=17 last_t=11353
+frames=1574 fps=62.8 busy=11.1ms presses=36 last_t=16363
+frames=1888 fps=62.8 busy=11.3ms presses=49 last_t=21370
+frames=2197 fps=62.6 busy=11.4ms presses=72 last_t=26373
+frames=2511 fps=62.7 busy=11.5ms presses=85 last_t=31374
+frames=2828 fps=62.7 busy=11.6ms presses=98 last_t=36386
+frames=3138 fps=62.6 busy=11.6ms presses=110 last_t=41399
+frames=3447 fps=62.6 busy=11.7ms presses=127 last_t=46402
+frames=3749 fps=62.4 busy=11.7ms presses=169 last_t=51407
+frames=4063 fps=62.4 busy=11.7ms presses=180 last_t=56419
+frames=4377 fps=62.4 busy=11.8ms presses=192 last_t=61433
+frames=4688 fps=62.4 busy=11.9ms presses=210 last_t=66443
+frames=5001 fps=62.4 busy=11.9ms presses=222 last_t=71447
+frames=5307 fps=62.3 busy=11.8ms presses=250 last_t=76454
+frames=5617 fps=62.3 busy=11.9ms presses=267 last_t=81453
+frames=5932 fps=62.3 busy=11.9ms presses=273 last_t=86459
+frames=6250 fps=62.4 busy=11.9ms presses=290 last_t=91478
+frames=6557 fps=62.3 busy=11.9ms presses=300 last_t=96493
+frames=6869 fps=62.3 busy=11.9ms presses=339 last_t=101495
+frames=7179 fps=62.3 busy=11.9ms presses=383 last_t=106504
+frames=7486 fps=62.3 busy=11.9ms presses=406 last_t=111516
+frames=7797 fps=62.3 busy=11.8ms presses=415 last_t=116537
+frames=8115 fps=62.3 busy=11.9ms presses=432 last_t=121551
+frames=8432 fps=62.3 busy=11.9ms presses=448 last_t=126564
+frames=8745 fps=62.3 busy=12.0ms presses=466 last_t=131570

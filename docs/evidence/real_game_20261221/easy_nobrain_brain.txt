@@ -1,0 +1,32 @@
+no-brain baseline decoder loaded (0s)
+brain + decoder loaded (0s) W=16 D=8
+connected to real
+frames=316 fps=63.1 busy=0.5ms presses=0 last_t=184980
+frames=635 fps=63.5 busy=0.5ms presses=0 last_t=32
+frames=949 fps=63.2 busy=0.5ms presses=0 last_t=4798
+frames=1266 fps=63.2 busy=0.5ms presses=3 last_t=9802
+frames=1581 fps=63.2 busy=0.5ms presses=22 last_t=14805
+frames=1894 fps=63.1 busy=0.5ms presses=28 last_t=19809
+frames=2210 fps=63.1 busy=0.5ms presses=35 last_t=24820
+frames=2526 fps=63.1 busy=0.5ms presses=49 last_t=29831
+frames=2841 fps=63.1 busy=0.5ms presses=55 last_t=34834
+frames=3154 fps=63.0 busy=0.5ms presses=61 last_t=39846
+frames=3466 fps=62.9 busy=0.5ms presses=68 last_t=44855
+frames=3779 fps=62.9 busy=0.5ms presses=84 last_t=49860
+frames=4095 fps=62.9 busy=0.5ms presses=100 last_t=54861
+frames=4413 fps=63.0 busy=0.5ms presses=107 last_t=59875
+frames=4729 fps=63.0 busy=0.5ms presses=114 last_t=64882
+frames=5043 fps=63.0 busy=0.5ms presses=121 last_t=69887
+frames=5356 fps=62.9 busy=0.5ms presses=132 last_t=74894
+frames=5669 fps=62.9 busy=0.5ms presses=137 last_t=79905
+frames=5986 fps=62.9 busy=0.5ms presses=143 last_t=84910
+frames=6300 fps=62.9 busy=0.5ms presses=149 last_t=89921
+frames=6619 fps=63.0 busy=0.5ms presses=155 last_t=94925
+frames=6932 fps=62.9 busy=0.5ms presses=176 last_t=99936
+frames=7246 fps=62.9 busy=0.5ms presses=177 last_t=104937
+frames=7559 fps=62.9 busy=0.5ms presses=193 last_t=109941
+frames=7871 fps=62.9 busy=0.5ms presses=198 last_t=114948
+frames=8189 fps=62.9 busy=0.5ms presses=198 last_t=119948
+frames=8505 fps=62.9 busy=0.5ms presses=198 last_t=124950
+frames=8825 fps=63.0 busy=0.5ms presses=198 last_t=129960
+done: frames=9013 presses=198 elapsed=143s

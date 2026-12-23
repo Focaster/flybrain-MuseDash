@@ -1,0 +1,46 @@
+# evidence/ — 原始日志与实验记录
+
+这个目录保存「凭什么这么说」的材料。文档版本按时间排序：
+
+- `controls.md` — v0.6：无脑基线 / 重连后重训
+- `real_game.md` — v0.7：真游戏复跑、真游戏消融、高手 3★ 的 hold/rapid/boss
+- `duration_fix.md` — v0.8：hold/rapid 时长修复 + 真游戏无脑基线
+- `boss_mul_fix.md` — v0.10：boss Mul 连打修复（附 idx 混用的勘误）
+- `airborne_fix.md` — v0.11：空中滞空状态机
+- `wrapup_validation.md` — v0.12：airborne A/B、easy 修后补跑
+- `real_game_20261221/` — 2026-12-21 真游戏实验的原始 stdout 与汇总
+
+## real_game_20261221/ 文件命名
+
+| 名字 | 是什么 |
+|---|---|
+| `real1..3` | v0.7 萌新 1★ 的 3 局复跑 |
+| `swap`, `randdecoder`, `rewire` | v0.7 真游戏消融 |
+| `hard` | v0.7 高手 3★ 的一局 |
+| `hard_extra` | 发现 `lp_start/lp_end/lp_cnt` 字段的排查局（修前） |
+| `hard_fixed`, `easy_fixed` | v0.8 修时长后各 1 局 |
+| `easy_nobrain` | v0.8 真游戏无脑基线（萌新） |
+| `hard_fixed2/3`, `easy_fixed2/3` | v0.9 修后重复（每档 3 局） |
+| `hard_bosmul`, `hard_bosmul2` | v0.10 boss-mul 修后 2 局 |
+| `hard_airlock` | v0.11 airborne 开后 1 局 |
+| `hard_airlock2`, `hard_noair`, `easy_airlock` | v0.12 收尾验证（airborne A/B + easy） |
+
+每个 run 通常有两份文字日志（`<run>_adapter.txt` 与 `<run>_brain.txt`）：
+adapter 的 log 里有 note 的 kind/lane/hit/dur/long_ptick 与每 5 秒的计数；
+brain 的 log 里有 `frames/fps/busy/presses/last_t/dives`。`results_v*.txt` 是人工汇总，
+逐版本的总结见各自的 md 文档。
+
+## 数字口径
+
+- **准确率 / 评级 / 得分 / 最大连击**：来自游戏结算屏截图（`images/real_game_*.png`）。
+- **P / G / M 分布**：来自 MelonLoader `Latest.log` 的 `[JUDGE]` 行；用 `[CHART]` 事件时间切窗。
+  结算屏显示的 P/G/M 与日志计数**对不上**（总数常是 133 等），原因不明 → 两边分开引用。
+- 「判定结束约 119 s」= `[CHART]` 到最后一个 `[JUDGE]`；「190.7 s」是 chart→stage_end 墙钟。
+- 每次真游戏的 `[JUDGE]` 行数不等于音符数（hold 的每个 tick 也会各有一条），所以只用来做分布与相对比较。
+
+## 复现这些日志
+
+真游戏需要：Muse Dash 6.9.0 + MelonLoader 0.7.3 + `musedash-mod/ReadNotesMod` 编译后的 dll，
+`brain_adapter.py` + `brain_clone_loop.py --source=real`。见根 README 的「真 Muse Dash」。
+克隆版的对照（v0.6）日志在根 `docs/evidence/` 下：
+`no_brain_result.txt`、`rewire_retrain_result.txt`、`closedloop_results.txt`。

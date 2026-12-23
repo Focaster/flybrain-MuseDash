@@ -1,0 +1,29 @@
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314, turn L/R=2/2 (3s)
+=== both: n=60 dim=7884
+    lane accuracy  = 100.0%  (chance 50.0%)
+    type accuracy  = 100.0%  (chance 33.3%)
+    joint accuracy = 100.0%  (chance 16.7%)
+    shuffled-type null =  28.8%
+    logistic type (C=0.01) = 100.0%
+    elapsed 39s
+=== channel: n=60 dim=7884
+    lane accuracy  = 100.0%  (chance 50.0%)
+    type accuracy  =  88.3%  (chance 33.3%)
+    joint accuracy =  93.3%  (chance 16.7%)
+    shuffled-type null =  28.5%
+    logistic type (C=0.01) =  88.3%
+    elapsed 66s
+=== temporal: n=60 dim=7884
+    lane accuracy  = 100.0%  (chance 50.0%)
+    type accuracy  =  50.0%  (chance 33.3%)
+    joint accuracy =  51.7%  (chance 16.7%)
+    shuffled-type null =  31.5%
+    logistic type (C=0.01) =  58.3%
+    elapsed 90s
+=== blind: n=60 dim=7884
+    lane accuracy  = 100.0%  (chance 50.0%)
+    type accuracy  =   0.0%  (chance 33.3%)
+    joint accuracy =   0.0%  (chance 16.7%)
+    shuffled-type null =  30.5%
+    logistic type (C=0.01) =   0.0%
+    elapsed 111s

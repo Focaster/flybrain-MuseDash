@@ -1,0 +1,74 @@
+connected to mod
+listening for brain on 8765
+t=149302 notes=0 judged=0 brain_events=0 pending=0 music_skipped=0
+brain connected
+trigger: pressed A
+t=154303 notes=0 judged=0 brain_events=90 pending=0 music_skipped=0
+stage start
+t=0 notes=0 judged=0 brain_events=286 pending=6 music_skipped=0
+t=3701 notes=0 judged=5 brain_events=480 pending=1 music_skipped=8
+note 16 kind tap lane ground hit 8134.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 15
+note 17 kind tap lane ground hit 8918.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 15
+note 18 kind tap lane air hit 9702.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 15
+t=8711 notes=3 judged=9 brain_events=677 pending=1 music_skipped=15
+note 19 kind tap lane air hit 10487.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 15
+note 20 kind rapid lane ground hit 11075.0 dur 0 long_ptick 0 long_num 0 cfg 8 Mul double False jump False music_skipped 15
+note 24 kind tap lane ground hit 14408.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+t=13714 notes=6 judged=13 brain_events=873 pending=1 music_skipped=18
+note 25 kind tap lane ground hit 15193.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 26 kind tap lane air hit 15977.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 27 kind tap lane air hit 16761.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 28 kind tap lane ground hit 17546.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 29 kind tap lane ground hit 18330.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 30 kind tap lane air hit 19114.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+note 31 kind tap lane air hit 19899.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 18
+t=18723 notes=13 judged=16 brain_events=1071 pending=1 music_skipped=18
+note 32 kind tap lane ground hit 20683.0 dur 0 long_ptick 0 long_num 0 cfg 1 Large1 double False jump False music_skipped 18
+note 33 kind tap lane air hit 21467.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium2Normal double False jump False music_skipped 18
+note 34 kind tap lane ground hit 22251.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium2Normal double False jump False music_skipped 18
+note 35 kind tap lane air hit 23036.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium2Normal double False jump False music_skipped 18
+note 36 kind tap lane ground hit 23820.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium2Normal double False jump False music_skipped 18
+note 37 kind tap lane air hit 24604.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium2Normal double False jump False music_skipped 18
+t=23725 notes=19 judged=20 brain_events=1270 pending=1 music_skipped=18
+note 38 kind rapid lane ground hit 25389.0 dur 0 long_ptick 0 long_num 0 cfg 8 Mul double False jump False music_skipped 18
+note 39 kind tap lane air hit 26957.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 40 kind tap lane air hit 27742.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 41 kind tap lane ground hit 28526.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 42 kind tap lane ground hit 29310.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 43 kind tap lane air hit 30095.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+t=28739 notes=25 judged=24 brain_events=1465 pending=1 music_skipped=18
+note 44 kind tap lane air hit 30879.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 45 kind tap lane ground hit 31663.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 18
+note 49 kind tap lane ground hit 33232.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+note 50 kind tap lane air hit 34016.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+note 51 kind tap lane ground hit 34800.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+t=33753 notes=30 judged=28 brain_events=1656 pending=1 music_skipped=21
+note 52 kind tap lane air hit 35585.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+note 53 kind tap lane ground hit 36369.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+note 54 kind tap lane air hit 37153.0 dur 0 long_ptick 0 long_num 0 cfg 1 SmallNormal double False jump False music_skipped 21
+note 55 kind tap lane ground hit 37938.0 dur 0 long_ptick 0 long_num 0 cfg 1 Large2 double False jump False music_skipped 21
+note 56 kind tap lane ground hit 38722.0 dur 0 long_ptick 0 long_num 0 cfg 1 Large2 double False jump False music_skipped 21
+note 57 kind tap lane ground hit 39506.0 dur 0 long_ptick 0 long_num 0 cfg 1 Medium1Normal double False jump False music_skipped 21
+t=38753 notes=36 judged=34 brain_events=1850 pending=1 music_skipped=21
+note 58 kind hold lane ground hit 40291.0 dur 0 long_ptick 0 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 59 kind hold lane ground hit 40391.0 dur 0 long_ptick 39.215686274509803921568627450 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 60 kind hold lane ground hit 40491.0 dur 0 long_ptick 39.215686274509803921568627450 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+note 61 kind hold lane ground hit 40591.0 dur 0 long_ptick 39.215686274509803921568627450 long_num 0 cfg 3 LongPress double False jump False music_skipped 21
+t=43758 notes=65 judged=39 brain_events=2045 pending=1 music_skipped=21
+t=48758 notes=86 judged=45 brain_events=2241 pending=1 music_skipped=21
+t=53764 notes=91 judged=48 brain_events=2436 pending=1 music_skipped=21
+t=58779 notes=107 judged=54 brain_events=2633 pending=1 music_skipped=21
+t=63785 notes=128 judged=59 brain_events=2831 pending=1 music_skipped=21
+t=68786 notes=161 judged=65 brain_events=3032 pending=1 music_skipped=21
+t=73788 notes=165 judged=71 brain_events=3228 pending=1 music_skipped=28
+t=78789 notes=182 judged=75 brain_events=3426 pending=1 music_skipped=30
+t=83795 notes=192 judged=80 brain_events=3626 pending=1 music_skipped=30
+t=88806 notes=205 judged=84 brain_events=3822 pending=1 music_skipped=30
+t=93807 notes=219 judged=90 brain_events=4016 pending=1 music_skipped=30
+t=98808 notes=226 judged=93 brain_events=4214 pending=1 music_skipped=30
+t=101762 notes=227 judged=93 brain_events=4413 pending=5 music_skipped=33
+t=101727 notes=227 judged=93 brain_events=4612 pending=6 music_skipped=33
+t=101745 notes=227 judged=93 brain_events=4810 pending=3 music_skipped=33
+t=101724 notes=227 judged=93 brain_events=5009 pending=6 music_skipped=33
+t=101756 notes=227 judged=93 brain_events=5209 pending=8 music_skipped=33
+t=101724 notes=227 judged=93 brain_events=5407 pending=10 music_skipped=33

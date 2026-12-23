@@ -1,0 +1,18 @@
+Closed-loop ablation results (Godot clone, tutorial chart)
+Final model (60 Hz, hold stimulus ends 100 ms early); press threshold 0.3/0.3, release 0.2, chord align.
+
+Normal (4 independent runs): 76.1 / 78.8 / 81.7 / 74.6 % accuracy, all cleared; HP 24.8 / 25.2 / 32.0 / 4.0.
+  run 1: 48P 14G 14M; run 2: 53P 11G 13M; run 3: 58P 7G 12M; run 4: 47P 16G 15M
+
+Ablations (2 runs each):
+  swap (L/R stimulation channels exchanged):       27.8 %, 33.6 %  (failed)
+  rewire_perm (random target/weight permutation):   0.0 %,  0.0 %  (failed, 0 presses)
+  rewire_swap (degree-preserving double-edge swap): 14.2 %, 18.5 %  (failed)
+  randdecoder (random decoder weights):             25.2 %, 25.2 %  (failed)
+  silence (DN counts zeroed before decoder):         0.0 %,  0.0 %  (failed, 0 presses)
+  shuf_time (random recent DN frame instead of current): 32.7 %, 19.5 % (failed)
+  swap_out (decoder ground/air output exchanged):   36.0 %, 25.2 %  (failed)
+
+Notes: one ablation run per condition 2x; normal 4x. Failure = HP 0 before the chart ended.
+The rewire/silence variants fail without producing presses; swap/randdecoder/swap_out/shuf_time keep
+activity/decoder but break alignment. See closed_loop_report.md.

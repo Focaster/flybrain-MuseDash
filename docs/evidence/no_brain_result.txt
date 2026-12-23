@@ -1,0 +1,37 @@
+﻿drive tutorial: notes=74 frames=2399 active_channels=5/8
+drive random_1: notes=86 frames=2470 active_channels=8/8
+drive random_2: notes=79 frames=2462 active_channels=8/8
+drive random_3: notes=74 frames=2451 active_channels=8/8
+drive random_4: notes=73 frames=2441 active_channels=8/8
+drive random_5: notes=74 frames=2448 active_channels=8/8
+features: torch.Size([9821, 192]) (8 channels x 16+8 frames -> 192 dims)
+epoch 10 loss=0.0679
+epoch 20 loss=0.0396
+epoch 30 loss=0.0319
+epoch 40 loss=0.0279
+val threshold ground = 0.05 (F1=0.98)
+val threshold air = 0.80 (F1=0.96)
+val threshold mash = 0.60 (F1=0.98)
+saved decoder_model_nobrain.pt + decoder_artifacts_nobrain.npz
+=== validation
+  frame ground: P=0.97 R=0.98
+  frame air: P=0.95 R=0.97
+  frame mash: P=0.97 R=1.00
+  grades: {'PERFECT': 65, 'GREAT': 9} n= 74
+   tap: {'PERFECT': 57}
+   hold: {'PERFECT': 8}
+      [' held=1.00 rel=3', ' held=0.97 rel=7', ' held=1.00 rel=10', ' held=1.00 rel=13']
+   rapid: {'GREAT': 9}
+      [' mash=1.00', ' mash=1.00', ' mash=1.00', ' mash=0.99']
+=== tutorial
+  frame ground: P=0.81 R=0.81
+  frame air: P=0.89 R=0.91
+  frame mash: P=0.92 R=0.99
+  grades: {'PERFECT': 70, 'GREAT': 4} n= 74
+   tap: {'PERFECT': 65}
+   hold: {'PERFECT': 5}
+      [' held=1.00 rel=3', ' held=1.00 rel=3', ' held=1.00 rel=3', ' held=1.00 rel=3']
+   rapid: {'GREAT': 4}
+      [' mash=0.99', ' mash=0.99', ' mash=0.99', ' mash=0.99']
+thresholds [0.05, 0.7999999999999999, 0.6]
+done in 3s
