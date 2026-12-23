@@ -22,6 +22,7 @@
 | [boss_mul_fix.md](evidence/boss_mul_fix.md) | v0.10 | boss 连打被当 tap（isBossNote 覆盖 isMul）→ 用 mul 字段修 |
 | [airborne_fix.md](evidence/airborne_fix.md) | v0.11 | 滞空 0.46 s 规则的状态机（后来 A/B 无收益 → 默认关） |
 | [wrapup_validation.md](evidence/wrapup_validation.md) | v0.12 | airborne A/B（87.18 vs 87.76 → 默认关）；easy 修后 95.88 % S |
+| [learning.md](evidence/learning.md) | v1.1 | **负面结论**：KC→MBON 33,496 边三因子可塑性（Stage1 机制 + Stage2 clone 31.72 vs 29.58 → 没学会） |
 
 `evidence/real_game_20261221/` 是 2026-12-21 真游戏那一批的**原始日志**：
 

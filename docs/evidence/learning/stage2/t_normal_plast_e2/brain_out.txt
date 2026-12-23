@@ -1,0 +1,16 @@
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+plastic weights loaded from <learning>/w_normal_plast_e1.npz
+brain + decoder loaded (2s) W=16 D=8
+connected to clone
+frames=302 fps=60.4 busy=6.4ms presses=7 last_t=5033
+frames=603 fps=60.2 busy=6.6ms presses=18 last_t=10050
+frames=903 fps=60.1 busy=6.9ms presses=54 last_t=15050
+frames=1203 fps=60.1 busy=7.1ms presses=92 last_t=20050
+frames=1504 fps=60.1 busy=7.1ms presses=104 last_t=25067
+frames=1805 fps=60.1 busy=7.1ms presses=146 last_t=30083
+frames=2105 fps=60.0 busy=7.1ms presses=169 last_t=35083
+frames=2406 fps=60.0 busy=7.1ms presses=196 last_t=40100
+learning: rewards=61/7/14 (pos/zero/neg) da_sum=45.0 |dw|_1=22827.1 changed=29190 w_mean=8.428
+plastic weights -> <learning>/w_normal_plast_e2.npz
+done: frames=2429 presses=196 dives=0 elapsed=43s

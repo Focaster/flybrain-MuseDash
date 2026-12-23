@@ -1,0 +1,7 @@
+ABLATION MODE: swap
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+brain + decoder loaded (2s) W=16 D=8
+connected to clone
+frames=304 fps=60.5 busy=6.3ms presses=9 last_t=5067
+frames=605 fps=60.3 busy=6.2ms presses=19 last_t=10083
+done: frames=758 presses=51 dives=0 elapsed=15s

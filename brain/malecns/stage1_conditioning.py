@@ -1,0 +1,117 @@
+"""Stage 1: isolated three-factor conditioning test (no game).
+
+A single ALPN channel is the CS (340 Hz for 200 ms).  A paired trial ends with
+a scalar dopamine reward of +1 -- the only factor that can change weights.
+Controls: the same CS with no reward, and the same reward delivered 500 ms
+after the CS ends (eligibility should have mostly decayed).
+
+Before and after training, CS-only probes measure the MBON response and the
+KC->MBON weights.  Repeat with several torch seeds; the printed JSON is the
+evidence file.
+
+    python brain/malecns/stage1_conditioning.py --out docs/evidence/learning/stage1_conditioning.json
+"""
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from brain import Brain  # noqa: E402
+
+CS_STEPS = 100          # 100 x 2 ms = 200 ms at 340 Hz, left tap ALPN group
+REST_STEPS = 300        # 600 ms between trials
+PRE_PROBES = 5
+HABITUATION = 3
+MODES = ("paired", "cs_only", "unpaired")
+
+
+def run_one(mode, seed, trials, eta, decay, device="cuda"):
+    torch.manual_seed(seed)
+    b = Brain(dt=2.0, device=device, gain=0.62, min_synapses=5,
+              plasticity=True, eta=eta, trace_decay=decay)
+    g0 = torch.as_tensor(np.array_split(b.alpn_l, 4)[0], device=b.device)
+    mb = (b.neur["class"].fillna("") == "MBON").to_numpy()
+
+    def cs():
+        c = b.step({g0: 340.0}, CS_STEPS)
+        return int(c[mb].sum()), int(c[b.dn].sum())
+
+    for _ in range(HABITUATION):
+        cs()
+        b.step({}, REST_STEPS)
+    pre = [cs() for _ in range(PRE_PROBES)]
+    w0 = b.plastic_weights()
+    for _ in range(trials):
+        cs()
+        if mode == "paired":
+            b.reward(1.0)
+            b.step({}, REST_STEPS)
+        elif mode == "cs_only":
+            b.step({}, REST_STEPS)
+        elif mode == "unpaired":
+            b.step({}, 250)      # 500 ms after CS end
+            b.reward(1.0)
+            b.step({}, 50)
+        else:
+            raise ValueError(mode)
+    # probe calls have no reward, so they cannot change weights
+    post = [cs() for _ in range(PRE_PROBES)]
+    w1 = b.plastic_weights()
+    d = w1.astype(np.float64) - w0.astype(np.float64)
+    pre_mb = float(np.mean([x[0] for x in pre]))
+    post_mb = float(np.mean([x[0] for x in post]))
+    out = {
+        "mode": mode, "seed": seed, "trials": trials, "eta": eta, "decay": decay,
+        "pre_mbon": [x[0] for x in pre], "post_mbon": [x[0] for x in post],
+        "pre_dn": [x[1] for x in pre], "post_dn": [x[1] for x in post],
+        "pre_mbon_mean": pre_mb, "post_mbon_mean": post_mb,
+        "mbon_change_pct": 100.0 * (post_mb / pre_mb - 1.0),
+        "dw_abs_sum": float(np.abs(d).sum()), "dw_mean": float(d.mean()),
+        "changed_edges": int((d != 0).sum()),
+        "reward_updates": int(b.plastic_updates), "da_sum": float(b.plastic_da_sum),
+    }
+    print(f"{mode:8s} seed={seed} MBON {pre_mb:.0f}->{post_mb:.0f} "
+          f"({out['mbon_change_pct']:+.2f}%) |dw|_1={out['dw_abs_sum']:.1f}", flush=True)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    ap.add_argument("--trials", type=int, default=20)
+    ap.add_argument("--eta", type=float, default=0.01)
+    ap.add_argument("--decay", type=float, default=0.99)
+    ap.add_argument("--out", default=str(HERE / "stage1_conditioning.json"))
+    ap.add_argument("--device", default="cuda")
+    args = ap.parse_args()
+    t0 = time.time()
+    rows = [run_one(m, s, args.trials, args.eta, args.decay, args.device)
+            for s in args.seeds for m in MODES]
+    summary = {}
+    for m in MODES:
+        rr = [r for r in rows if r["mode"] == m]
+        summary[m] = {
+            "mbon_change_pct_mean": float(np.mean([r["mbon_change_pct"] for r in rr])),
+            "mbon_change_pct_sd": float(np.std([r["mbon_change_pct"] for r in rr], ddof=1))
+                                  if len(rr) > 1 else 0.0,
+            "dw_abs_sum_mean": float(np.mean([r["dw_abs_sum"] for r in rr])),
+        }
+    out = {"config": {"seeds": args.seeds, "trials": args.trials, "eta": args.eta,
+                      "decay": args.decay, "cs": "left tap ALPN group, 340Hz, 200ms",
+                      "rest_ms": 600, "pre_probes": PRE_PROBES,
+                      "habituation": HABITUATION},
+           "rows": rows, "summary": summary, "elapsed_s": round(time.time() - t0, 1)}
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps(out, indent=2), encoding="utf-8")
+    print(json.dumps(summary, indent=2), flush=True)
+    print(f"wrote {args.out} ({time.time()-t0:.0f}s)", flush=True)
+
+
+if __name__ == "__main__":
+    main()

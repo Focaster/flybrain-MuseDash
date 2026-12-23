@@ -1,0 +1,460 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[godot_ai game_helper] registered mcp capture (debugger active=false, logger=true)
+chart: tutorial loop  notes=77  bpm=120
+display server: headless  font=true
+BrainLink: listening on 127.0.0.1:8765
+BrainLink: brain connected
+EVENT {"action":"press","lane":0.0} at 3033.33333333333
+JUDGE {"at_ms":3033.33333333333,"complete":false,"delta":33.333333333328,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"press","lane":1.0} at 3033.33333333333
+JUDGE {"at_ms":3033.33333333333,"complete":false,"delta":33.333333333328,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 3099.99999999999
+EVENT {"action":"release","lane":1.0} at 3099.99999999999
+EVENT {"action":"press","lane":1.0} at 3483.33333333332
+JUDGE {"at_ms":3483.33333333332,"complete":false,"delta":-16.6666666666761,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 3599.99999999999
+EVENT {"action":"press","lane":0.0} at 4049.99999999999
+JUDGE {"at_ms":4049.99999999999,"complete":false,"delta":49.9999999999854,"grade":1,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 4099.99999999999
+EVENT {"action":"press","lane":1.0} at 4466.66666666666
+JUDGE {"at_ms":4466.66666666666,"complete":false,"delta":-33.3333333333412,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 4499.99999999999
+EVENT {"action":"press","lane":1.0} at 4549.99999999999
+EVENT {"action":"release","lane":1.0} at 4599.99999999999
+EVENT {"action":"press","lane":0.0} at 5016.66666666667
+JUDGE {"at_ms":5016.66666666667,"complete":false,"delta":16.6666666666688,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"press","lane":1.0} at 5016.66666666667
+JUDGE {"at_ms":5016.66666666667,"complete":false,"delta":16.6666666666688,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 5100.0
+EVENT {"action":"release","lane":1.0} at 5100.0
+EVENT {"action":"press","lane":1.0} at 5466.66666666668
+JUDGE {"at_ms":5466.66666666668,"complete":false,"delta":-33.333333333323,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 5583.33333333335
+EVENT {"action":"press","lane":0.0} at 6016.66666666669
+JUDGE {"at_ms":6016.66666666669,"complete":false,"delta":16.666666666687,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 6100.00000000002
+EVENT {"action":"press","lane":1.0} at 6516.6666666667
+JUDGE {"at_ms":6516.6666666667,"complete":false,"delta":16.6666666666961,"grade":0,"hits":0,"kind":1,"lane":1,"reason":"hold_start","required":0}
+EVENT {"action":"press","lane":0.0} at 6966.6666666667
+JUDGE {"at_ms":6983.33333333337,"complete":false,"delta":0.0,"grade":0,"hits":0,"kind":1,"lane":1,"reason":"hold_complete","required":0}
+EVENT {"action":"release","lane":0.0} at 7083.33333333337
+EVENT {"action":"release","lane":1.0} at 7100.00000000004
+JUDGE {"at_ms":7133.33333333337,"complete":false,"delta":133.333333333374,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+JUDGE {"at_ms":7133.33333333337,"complete":false,"delta":133.333333333374,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 7533.33333333338
+JUDGE {"at_ms":7533.33333333338,"complete":false,"delta":33.3333333333812,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 7583.33333333338
+EVENT {"action":"press","lane":0.0} at 8016.66666666672
+JUDGE {"at_ms":8016.66666666672,"complete":false,"delta":16.6666666667234,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 8083.33333333339
+JUDGE {"at_ms":8500.00000000005,"complete":false,"delta":0.0,"grade":2,"hits":0,"kind":3,"lane":0,"reason":"trap_hit","required":0}
+EVENT {"action":"press","lane":1.0} at 8516.66666666672
+JUDGE {"at_ms":8516.66666666672,"complete":false,"delta":16.6666666667152,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 8583.33333333338
+EVENT {"action":"press","lane":0.0} at 8966.6666666667
+JUDGE {"at_ms":8966.6666666667,"complete":false,"delta":-33.3333333333012,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"press","lane":1.0} at 9000.00000000003
+JUDGE {"at_ms":9000.00000000003,"complete":false,"delta":0.0000000000309228198602796,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 9066.6666666667
+EVENT {"action":"release","lane":1.0} at 9083.33333333336
+EVENT {"action":"press","lane":1.0} at 9500.00000000001
+JUDGE {"at_ms":9500.00000000001,"complete":false,"delta":0.000000000012732925824821,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 9583.33333333334
+EVENT {"action":"press","lane":0.0} at 9999.99999999999
+JUDGE {"at_ms":9999.99999999999,"complete":false,"delta":-0.00000000000545696821063757,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 10016.6666666667
+EVENT {"action":"press","lane":0.0} at 10033.3333333333
+EVENT {"action":"release","lane":0.0} at 10083.3333333333
+EVENT {"action":"press","lane":1.0} at 10433.3333333333
+EVENT {"action":"release","lane":1.0} at 10466.6666666666
+EVENT {"action":"press","lane":1.0} at 10483.3333333333
+EVENT {"action":"release","lane":1.0} at 10516.6666666666
+EVENT {"action":"press","lane":1.0} at 10533.3333333333
+EVENT {"action":"release","lane":1.0} at 10566.6666666666
+EVENT {"action":"press","lane":1.0} at 10583.3333333333
+EVENT {"action":"release","lane":1.0} at 10616.6666666666
+EVENT {"action":"press","lane":1.0} at 10633.3333333333
+EVENT {"action":"release","lane":1.0} at 10666.6666666666
+EVENT {"action":"press","lane":1.0} at 10683.3333333333
+EVENT {"action":"release","lane":1.0} at 10716.6666666666
+EVENT {"action":"press","lane":1.0} at 10733.3333333333
+EVENT {"action":"release","lane":1.0} at 10766.6666666666
+EVENT {"action":"press","lane":1.0} at 10783.3333333333
+EVENT {"action":"release","lane":1.0} at 10816.6666666666
+EVENT {"action":"press","lane":1.0} at 10833.3333333333
+EVENT {"action":"release","lane":1.0} at 10866.6666666666
+EVENT {"action":"press","lane":1.0} at 10883.3333333333
+EVENT {"action":"release","lane":1.0} at 10916.6666666666
+EVENT {"action":"press","lane":1.0} at 10933.3333333333
+EVENT {"action":"release","lane":1.0} at 10966.6666666666
+EVENT {"action":"press","lane":1.0} at 10983.3333333333
+EVENT {"action":"release","lane":1.0} at 11016.6666666666
+EVENT {"action":"press","lane":1.0} at 11033.3333333333
+EVENT {"action":"release","lane":1.0} at 11066.6666666666
+EVENT {"action":"press","lane":1.0} at 11083.3333333333
+EVENT {"action":"release","lane":1.0} at 11116.6666666666
+EVENT {"action":"press","lane":1.0} at 11133.3333333333
+EVENT {"action":"release","lane":1.0} at 11166.6666666666
+EVENT {"action":"press","lane":1.0} at 11183.3333333333
+EVENT {"action":"release","lane":1.0} at 11216.6666666666
+EVENT {"action":"press","lane":1.0} at 11233.3333333333
+EVENT {"action":"release","lane":1.0} at 11266.6666666666
+EVENT {"action":"press","lane":1.0} at 11283.3333333333
+EVENT {"action":"release","lane":1.0} at 11316.6666666666
+EVENT {"action":"press","lane":1.0} at 11333.3333333333
+EVENT {"action":"release","lane":1.0} at 11366.6666666666
+EVENT {"action":"press","lane":1.0} at 11383.3333333333
+EVENT {"action":"release","lane":1.0} at 11416.6666666666
+EVENT {"action":"press","lane":1.0} at 11433.3333333333
+EVENT {"action":"release","lane":1.0} at 11466.6666666666
+EVENT {"action":"press","lane":1.0} at 11483.3333333333
+EVENT {"action":"release","lane":1.0} at 11516.6666666666
+EVENT {"action":"press","lane":1.0} at 11533.3333333333
+EVENT {"action":"release","lane":1.0} at 11566.6666666666
+EVENT {"action":"press","lane":1.0} at 11583.3333333333
+EVENT {"action":"release","lane":1.0} at 11616.6666666666
+EVENT {"action":"press","lane":1.0} at 11633.3333333333
+EVENT {"action":"release","lane":1.0} at 11666.6666666666
+EVENT {"action":"press","lane":1.0} at 11683.3333333333
+JUDGE {"at_ms":11683.3333333333,"complete":true,"delta":0.0,"grade":-1,"hits":24,"kind":"","lane":-1,"reason":"","required":24}
+EVENT {"action":"release","lane":1.0} at 11716.6666666666
+EVENT {"action":"press","lane":1.0} at 11733.3333333333
+EVENT {"action":"release","lane":1.0} at 11766.6666666666
+EVENT {"action":"press","lane":1.0} at 11783.3333333333
+EVENT {"action":"release","lane":1.0} at 11816.6666666666
+EVENT {"action":"press","lane":1.0} at 12516.6666666666
+JUDGE {"at_ms":12516.6666666666,"complete":false,"delta":16.6666666665697,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 12599.9999999999
+EVENT {"action":"press","lane":1.0} at 13016.6666666666
+JUDGE {"at_ms":13016.6666666666,"complete":false,"delta":16.6666666665515,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"press","lane":0.0} at 13033.3333333332
+EVENT {"action":"release","lane":0.0} at 13099.9999999999
+EVENT {"action":"release","lane":1.0} at 13099.9999999999
+JUDGE {"at_ms":13133.3333333332,"complete":false,"delta":133.333333333214,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 13533.3333333332
+JUDGE {"at_ms":13533.3333333332,"complete":false,"delta":33.3333333331993,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 13599.9999999999
+EVENT {"action":"press","lane":0.0} at 14033.3333333332
+JUDGE {"at_ms":14033.3333333332,"complete":false,"delta":33.3333333331811,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 14066.6666666665
+EVENT {"action":"press","lane":1.0} at 14449.9999999998
+JUDGE {"at_ms":14449.9999999998,"complete":false,"delta":-50.0000000001673,"grade":1,"hits":0,"kind":1,"lane":1,"reason":"hold_start","required":0}
+EVENT {"action":"press","lane":0.0} at 14983.3333333331
+JUDGE {"at_ms":14983.3333333331,"complete":false,"delta":0.0,"grade":0,"hits":0,"kind":1,"lane":1,"reason":"hold_complete","required":0}
+EVENT {"action":"release","lane":0.0} at 15016.6666666665
+EVENT {"action":"press","lane":0.0} at 15033.3333333331
+EVENT {"action":"release","lane":0.0} at 15116.6666666665
+EVENT {"action":"release","lane":1.0} at 15116.6666666665
+JUDGE {"at_ms":15133.3333333331,"complete":false,"delta":133.333333333141,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"expired","required":0}
+JUDGE {"at_ms":15133.3333333331,"complete":false,"delta":133.333333333141,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 15549.9999999998
+JUDGE {"at_ms":15549.9999999998,"complete":false,"delta":49.9999999997926,"grade":1,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 15599.9999999998
+EVENT {"action":"press","lane":0.0} at 15983.3333333331
+JUDGE {"at_ms":15983.3333333331,"complete":false,"delta":-16.6666666668898,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 16099.9999999998
+EVENT {"action":"press","lane":1.0} at 16533.3333333331
+JUDGE {"at_ms":16533.3333333331,"complete":false,"delta":33.3333333331066,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 16599.9999999998
+EVENT {"action":"press","lane":0.0} at 17049.9999999998
+JUDGE {"at_ms":17049.9999999998,"complete":false,"delta":49.9999999998108,"grade":1,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"press","lane":1.0} at 17049.9999999998
+JUDGE {"at_ms":17049.9999999998,"complete":false,"delta":49.9999999998108,"grade":1,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 17099.9999999998
+EVENT {"action":"release","lane":1.0} at 17099.9999999998
+EVENT {"action":"press","lane":1.0} at 17516.6666666665
+JUDGE {"at_ms":17516.6666666665,"complete":false,"delta":16.6666666665114,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 17599.9999999999
+EVENT {"action":"press","lane":0.0} at 18049.9999999999
+JUDGE {"at_ms":18049.9999999999,"complete":false,"delta":49.9999999998836,"grade":1,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 18083.3333333332
+EVENT {"action":"press","lane":1.0} at 18349.9999999999
+EVENT {"action":"release","lane":1.0} at 18383.3333333332
+EVENT {"action":"press","lane":1.0} at 18449.9999999999
+EVENT {"action":"release","lane":1.0} at 18483.3333333332
+EVENT {"action":"press","lane":1.0} at 18499.9999999999
+EVENT {"action":"release","lane":1.0} at 18533.3333333333
+EVENT {"action":"press","lane":1.0} at 18549.9999999999
+EVENT {"action":"release","lane":1.0} at 18583.3333333333
+EVENT {"action":"press","lane":1.0} at 18599.9999999999
+EVENT {"action":"release","lane":1.0} at 18633.3333333333
+EVENT {"action":"press","lane":1.0} at 18649.9999999999
+EVENT {"action":"release","lane":1.0} at 18683.3333333333
+EVENT {"action":"press","lane":1.0} at 18699.9999999999
+EVENT {"action":"release","lane":1.0} at 18733.3333333333
+EVENT {"action":"press","lane":1.0} at 18749.9999999999
+EVENT {"action":"release","lane":1.0} at 18783.3333333333
+EVENT {"action":"press","lane":1.0} at 18799.9999999999
+EVENT {"action":"release","lane":1.0} at 18833.3333333333
+EVENT {"action":"press","lane":1.0} at 19000.0
+EVENT {"action":"release","lane":1.0} at 19033.3333333333
+EVENT {"action":"press","lane":1.0} at 19050.0
+EVENT {"action":"release","lane":1.0} at 19083.3333333333
+EVENT {"action":"press","lane":1.0} at 19100.0
+EVENT {"action":"release","lane":1.0} at 19133.3333333333
+EVENT {"action":"press","lane":1.0} at 19150.0
+EVENT {"action":"release","lane":1.0} at 19183.3333333333
+EVENT {"action":"press","lane":1.0} at 19200.0
+EVENT {"action":"release","lane":1.0} at 19233.3333333333
+EVENT {"action":"press","lane":1.0} at 19250.0
+EVENT {"action":"release","lane":1.0} at 19283.3333333333
+EVENT {"action":"press","lane":1.0} at 19300.0
+EVENT {"action":"release","lane":1.0} at 19333.3333333333
+EVENT {"action":"press","lane":1.0} at 19350.0
+EVENT {"action":"release","lane":1.0} at 19383.3333333333
+EVENT {"action":"press","lane":1.0} at 19400.0
+EVENT {"action":"release","lane":1.0} at 19433.3333333333
+EVENT {"action":"press","lane":1.0} at 19450.0
+EVENT {"action":"release","lane":1.0} at 19483.3333333333
+EVENT {"action":"press","lane":1.0} at 19500.0
+EVENT {"action":"release","lane":1.0} at 19533.3333333333
+EVENT {"action":"press","lane":1.0} at 19550.0
+EVENT {"action":"release","lane":1.0} at 19583.3333333333
+EVENT {"action":"press","lane":1.0} at 19600.0
+EVENT {"action":"release","lane":1.0} at 19633.3333333333
+EVENT {"action":"press","lane":1.0} at 19650.0
+EVENT {"action":"release","lane":1.0} at 19683.3333333333
+EVENT {"action":"press","lane":1.0} at 19700.0
+JUDGE {"at_ms":19700.0,"complete":false,"delta":0.0,"grade":-1,"hits":20,"kind":"","lane":-1,"reason":"","required":24}
+EVENT {"action":"release","lane":1.0} at 19733.3333333333
+EVENT {"action":"press","lane":1.0} at 19750.0
+EVENT {"action":"release","lane":1.0} at 19783.3333333333
+EVENT {"action":"press","lane":1.0} at 19800.0
+EVENT {"action":"release","lane":1.0} at 19833.3333333333
+EVENT {"action":"press","lane":1.0} at 19850.0
+EVENT {"action":"release","lane":1.0} at 19883.3333333334
+EVENT {"action":"press","lane":1.0} at 19900.0
+EVENT {"action":"release","lane":1.0} at 19933.3333333334
+EVENT {"action":"press","lane":1.0} at 19950.0
+EVENT {"action":"release","lane":1.0} at 19983.3333333334
+EVENT {"action":"press","lane":1.0} at 20150.0
+EVENT {"action":"release","lane":1.0} at 20183.3333333334
+EVENT {"action":"press","lane":1.0} at 20200.0
+EVENT {"action":"release","lane":1.0} at 20233.3333333334
+JUDGE {"at_ms":20500.0000000001,"complete":false,"delta":0.0,"grade":2,"hits":0,"kind":3,"lane":0,"reason":"trap_hit","required":0}
+EVENT {"action":"press","lane":1.0} at 20533.3333333334
+JUDGE {"at_ms":20533.3333333334,"complete":false,"delta":33.3333333333976,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 20583.3333333334
+EVENT {"action":"press","lane":1.0} at 21016.6666666668
+JUDGE {"at_ms":21016.6666666668,"complete":false,"delta":16.6666666667661,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"press","lane":0.0} at 21033.3333333334
+EVENT {"action":"release","lane":0.0} at 21083.3333333334
+EVENT {"action":"release","lane":1.0} at 21100.0000000001
+JUDGE {"at_ms":21133.3333333334,"complete":false,"delta":133.333333333441,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 21516.6666666668
+JUDGE {"at_ms":21516.6666666668,"complete":false,"delta":16.6666666668025,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 21583.3333333335
+EVENT {"action":"press","lane":0.0} at 22016.6666666668
+JUDGE {"at_ms":22016.6666666668,"complete":false,"delta":16.6666666668389,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 22083.3333333335
+EVENT {"action":"press","lane":1.0} at 22466.6666666669
+JUDGE {"at_ms":22466.6666666669,"complete":false,"delta":-33.3333333331284,"grade":0,"hits":0,"kind":1,"lane":1,"reason":"hold_start","required":0}
+JUDGE {"at_ms":22983.3333333336,"complete":false,"delta":0.0,"grade":0,"hits":0,"kind":1,"lane":1,"reason":"hold_complete","required":0}
+EVENT {"action":"press","lane":0.0} at 23033.3333333336
+EVENT {"action":"release","lane":0.0} at 23083.3333333336
+EVENT {"action":"release","lane":1.0} at 23100.0000000003
+JUDGE {"at_ms":23133.3333333336,"complete":false,"delta":133.333333333587,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+JUDGE {"at_ms":23133.3333333336,"complete":false,"delta":133.333333333587,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 23533.3333333336
+JUDGE {"at_ms":23533.3333333336,"complete":false,"delta":33.3333333336159,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 23583.3333333336
+EVENT {"action":"press","lane":0.0} at 23983.3333333336
+JUDGE {"at_ms":23983.3333333336,"complete":false,"delta":-16.6666666663514,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 24083.3333333337
+EVENT {"action":"press","lane":1.0} at 24483.3333333337
+JUDGE {"at_ms":24483.3333333337,"complete":false,"delta":-16.666666666315,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 24500.0000000004
+EVENT {"action":"press","lane":1.0} at 24516.666666667
+EVENT {"action":"release","lane":1.0} at 24600.0000000004
+EVENT {"action":"press","lane":0.0} at 25033.3333333337
+JUDGE {"at_ms":25033.3333333337,"complete":false,"delta":33.333333333725,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"press","lane":1.0} at 25033.3333333337
+JUDGE {"at_ms":25033.3333333337,"complete":false,"delta":33.333333333725,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 25083.3333333337
+EVENT {"action":"release","lane":1.0} at 25100.0000000004
+EVENT {"action":"press","lane":1.0} at 25533.3333333338
+JUDGE {"at_ms":25533.3333333338,"complete":false,"delta":33.3333333337614,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 25583.3333333338
+EVENT {"action":"press","lane":0.0} at 25983.3333333338
+JUDGE {"at_ms":25983.3333333338,"complete":false,"delta":-16.6666666662059,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 26083.3333333338
+EVENT {"action":"press","lane":1.0} at 26433.3333333338
+EVENT {"action":"release","lane":1.0} at 26466.6666666672
+EVENT {"action":"press","lane":1.0} at 26483.3333333338
+EVENT {"action":"release","lane":1.0} at 26516.6666666672
+EVENT {"action":"press","lane":1.0} at 26533.3333333338
+EVENT {"action":"release","lane":1.0} at 26566.6666666672
+EVENT {"action":"press","lane":1.0} at 26583.3333333338
+EVENT {"action":"release","lane":1.0} at 26616.6666666672
+EVENT {"action":"press","lane":1.0} at 26633.3333333338
+EVENT {"action":"release","lane":1.0} at 26666.6666666672
+EVENT {"action":"press","lane":1.0} at 26700.0000000005
+EVENT {"action":"release","lane":1.0} at 26716.6666666672
+EVENT {"action":"press","lane":1.0} at 26733.3333333338
+EVENT {"action":"release","lane":1.0} at 26766.6666666672
+EVENT {"action":"press","lane":1.0} at 26800.0000000005
+EVENT {"action":"release","lane":1.0} at 26816.6666666672
+EVENT {"action":"press","lane":1.0} at 26833.3333333339
+EVENT {"action":"release","lane":1.0} at 26866.6666666672
+EVENT {"action":"press","lane":1.0} at 26883.3333333339
+EVENT {"action":"release","lane":1.0} at 26916.6666666672
+EVENT {"action":"press","lane":1.0} at 26933.3333333339
+EVENT {"action":"release","lane":1.0} at 26966.6666666672
+EVENT {"action":"press","lane":1.0} at 26983.3333333339
+EVENT {"action":"release","lane":1.0} at 27016.6666666672
+EVENT {"action":"press","lane":1.0} at 27033.3333333339
+EVENT {"action":"release","lane":1.0} at 27066.6666666672
+EVENT {"action":"press","lane":1.0} at 27083.3333333339
+EVENT {"action":"release","lane":1.0} at 27116.6666666672
+EVENT {"action":"press","lane":1.0} at 27133.3333333339
+EVENT {"action":"release","lane":1.0} at 27166.6666666672
+EVENT {"action":"press","lane":1.0} at 27183.3333333339
+EVENT {"action":"release","lane":1.0} at 27216.6666666672
+EVENT {"action":"press","lane":1.0} at 27233.3333333339
+EVENT {"action":"release","lane":1.0} at 27266.6666666672
+EVENT {"action":"press","lane":1.0} at 27283.3333333339
+EVENT {"action":"release","lane":1.0} at 27316.6666666672
+EVENT {"action":"press","lane":1.0} at 27350.0000000006
+EVENT {"action":"release","lane":1.0} at 27366.6666666672
+EVENT {"action":"press","lane":1.0} at 27383.3333333339
+EVENT {"action":"release","lane":1.0} at 27416.6666666672
+EVENT {"action":"press","lane":1.0} at 27433.3333333339
+EVENT {"action":"release","lane":1.0} at 27466.6666666672
+EVENT {"action":"press","lane":1.0} at 27483.3333333339
+EVENT {"action":"release","lane":1.0} at 27516.6666666672
+EVENT {"action":"press","lane":1.0} at 27533.3333333339
+EVENT {"action":"release","lane":1.0} at 27566.6666666672
+EVENT {"action":"press","lane":1.0} at 27583.3333333339
+EVENT {"action":"release","lane":1.0} at 27616.6666666672
+EVENT {"action":"press","lane":1.0} at 27633.3333333339
+EVENT {"action":"release","lane":1.0} at 27666.6666666673
+EVENT {"action":"press","lane":1.0} at 27683.3333333339
+JUDGE {"at_ms":27683.3333333339,"complete":true,"delta":0.0,"grade":-1,"hits":24,"kind":"","lane":-1,"reason":"","required":24}
+EVENT {"action":"release","lane":1.0} at 27716.6666666673
+EVENT {"action":"press","lane":1.0} at 27733.3333333339
+EVENT {"action":"release","lane":1.0} at 27766.6666666673
+EVENT {"action":"press","lane":1.0} at 27783.3333333339
+EVENT {"action":"release","lane":1.0} at 27816.6666666673
+EVENT {"action":"press","lane":1.0} at 27833.3333333339
+EVENT {"action":"release","lane":1.0} at 27866.6666666673
+EVENT {"action":"press","lane":1.0} at 28516.6666666673
+JUDGE {"at_ms":28516.6666666673,"complete":false,"delta":16.6666666673118,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 28583.333333334
+EVENT {"action":"press","lane":1.0} at 28983.333333334
+JUDGE {"at_ms":28983.333333334,"complete":false,"delta":-16.6666666659876,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 29016.6666666673
+EVENT {"action":"press","lane":0.0} at 29033.333333334
+JUDGE {"at_ms":29033.333333334,"complete":false,"delta":33.3333333340161,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"press","lane":1.0} at 29033.333333334
+EVENT {"action":"release","lane":0.0} at 29083.333333334
+EVENT {"action":"release","lane":1.0} at 29083.333333334
+EVENT {"action":"press","lane":1.0} at 29500.0000000007
+JUDGE {"at_ms":29500.0000000007,"complete":false,"delta":0.000000000716681824997067,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 29583.3333333341
+EVENT {"action":"press","lane":0.0} at 30000.0000000008
+JUDGE {"at_ms":30000.0000000008,"complete":false,"delta":0.000000000753061613067985,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 30066.6666666674
+EVENT {"action":"press","lane":1.0} at 30383.3333333341
+JUDGE {"at_ms":30383.3333333341,"complete":false,"delta":-116.666666665886,"grade":2,"hits":0,"kind":1,"lane":1,"reason":"hold_start","required":0}
+EVENT {"action":"release","lane":1.0} at 30416.6666666675
+JUDGE {"at_ms":30416.6666666675,"complete":false,"delta":-563.33333333255,"grade":2,"hits":0,"kind":1,"lane":1,"reason":"hold_released_early","required":0}
+EVENT {"action":"press","lane":1.0} at 30500.0000000008
+EVENT {"action":"press","lane":0.0} at 31016.6666666675
+EVENT {"action":"release","lane":0.0} at 31083.3333333342
+EVENT {"action":"release","lane":1.0} at 31100.0000000008
+JUDGE {"at_ms":31133.3333333342,"complete":false,"delta":133.333333334169,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+JUDGE {"at_ms":31133.3333333342,"complete":false,"delta":133.333333334169,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 31533.3333333342
+JUDGE {"at_ms":31533.3333333342,"complete":false,"delta":33.333333334198,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 31583.3333333342
+EVENT {"action":"press","lane":0.0} at 32016.6666666676
+JUDGE {"at_ms":32016.6666666676,"complete":false,"delta":16.6666666675665,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 32066.6666666676
+JUDGE {"at_ms":32500.0000000009,"complete":false,"delta":0.0,"grade":2,"hits":0,"kind":3,"lane":0,"reason":"trap_hit","required":0}
+EVENT {"action":"press","lane":1.0} at 32516.6666666676
+JUDGE {"at_ms":32516.6666666676,"complete":false,"delta":16.6666666676028,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 32583.3333333343
+EVENT {"action":"press","lane":0.0} at 32950.0000000009
+JUDGE {"at_ms":32950.0000000009,"complete":false,"delta":-49.9999999990687,"grade":1,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 32983.3333333343
+EVENT {"action":"press","lane":0.0} at 33033.3333333343
+EVENT {"action":"press","lane":1.0} at 33033.3333333343
+JUDGE {"at_ms":33033.3333333343,"complete":false,"delta":33.3333333342525,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 33083.3333333342
+EVENT {"action":"release","lane":0.0} at 33100.0000000009
+EVENT {"action":"press","lane":1.0} at 33516.6666666675
+JUDGE {"at_ms":33516.6666666675,"complete":false,"delta":16.6666666675155,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 33583.3333333342
+EVENT {"action":"press","lane":0.0} at 34016.6666666674
+JUDGE {"at_ms":34016.6666666674,"complete":false,"delta":16.6666666674428,"grade":0,"hits":0,"kind":0,"lane":0,"reason":"tap","required":0}
+EVENT {"action":"release","lane":0.0} at 34066.6666666674
+EVENT {"action":"press","lane":1.0} at 34450.0000000007
+EVENT {"action":"release","lane":1.0} at 34483.333333334
+EVENT {"action":"press","lane":1.0} at 34500.0000000007
+EVENT {"action":"release","lane":1.0} at 34533.333333334
+EVENT {"action":"press","lane":1.0} at 34550.0000000007
+EVENT {"action":"release","lane":1.0} at 34583.333333334
+EVENT {"action":"press","lane":1.0} at 34600.0000000007
+EVENT {"action":"release","lane":1.0} at 34633.333333334
+EVENT {"action":"press","lane":1.0} at 34650.0000000007
+EVENT {"action":"release","lane":1.0} at 34683.333333334
+EVENT {"action":"press","lane":1.0} at 34700.0000000007
+EVENT {"action":"release","lane":1.0} at 34733.333333334
+EVENT {"action":"press","lane":1.0} at 34766.6666666673
+EVENT {"action":"release","lane":1.0} at 34783.333333334
+EVENT {"action":"press","lane":1.0} at 34800.0000000007
+EVENT {"action":"release","lane":1.0} at 34833.333333334
+EVENT {"action":"press","lane":1.0} at 34850.0000000007
+EVENT {"action":"release","lane":1.0} at 34883.333333334
+EVENT {"action":"press","lane":1.0} at 34900.0000000006
+EVENT {"action":"release","lane":1.0} at 34933.333333334
+EVENT {"action":"press","lane":1.0} at 34950.0000000006
+EVENT {"action":"release","lane":1.0} at 34983.333333334
+EVENT {"action":"press","lane":1.0} at 35000.0000000006
+EVENT {"action":"release","lane":1.0} at 35033.333333334
+EVENT {"action":"press","lane":1.0} at 35050.0000000006
+EVENT {"action":"release","lane":1.0} at 35083.333333334
+EVENT {"action":"press","lane":1.0} at 35100.0000000006
+EVENT {"action":"release","lane":1.0} at 35133.3333333339
+EVENT {"action":"press","lane":1.0} at 35166.6666666673
+EVENT {"action":"release","lane":1.0} at 35183.3333333339
+EVENT {"action":"press","lane":1.0} at 35216.6666666673
+EVENT {"action":"release","lane":1.0} at 35233.3333333339
+EVENT {"action":"press","lane":1.0} at 35266.6666666673
+EVENT {"action":"release","lane":1.0} at 35283.3333333339
+EVENT {"action":"press","lane":1.0} at 35316.6666666673
+EVENT {"action":"release","lane":1.0} at 35333.3333333339
+EVENT {"action":"press","lane":1.0} at 35366.6666666672
+EVENT {"action":"release","lane":1.0} at 35383.3333333339
+EVENT {"action":"press","lane":1.0} at 35416.6666666672
+EVENT {"action":"release","lane":1.0} at 35433.3333333339
+EVENT {"action":"press","lane":1.0} at 35466.6666666672
+EVENT {"action":"release","lane":1.0} at 35483.3333333339
+EVENT {"action":"press","lane":1.0} at 35516.6666666672
+EVENT {"action":"release","lane":1.0} at 35533.3333333339
+EVENT {"action":"press","lane":1.0} at 35566.6666666672
+EVENT {"action":"release","lane":1.0} at 35583.3333333339
+EVENT {"action":"press","lane":1.0} at 35616.6666666672
+EVENT {"action":"release","lane":1.0} at 35633.3333333339
+EVENT {"action":"press","lane":1.0} at 35666.6666666672
+JUDGE {"at_ms":35666.6666666672,"complete":true,"delta":0.0,"grade":-1,"hits":24,"kind":"","lane":-1,"reason":"","required":24}
+EVENT {"action":"release","lane":1.0} at 35700.0000000005
+EVENT {"action":"press","lane":1.0} at 35716.6666666672
+EVENT {"action":"release","lane":1.0} at 35733.3333333339
+EVENT {"action":"press","lane":1.0} at 35766.6666666672
+EVENT {"action":"release","lane":1.0} at 35783.3333333339
+EVENT {"action":"press","lane":1.0} at 35816.6666666672
+EVENT {"action":"release","lane":1.0} at 35833.3333333338
+EVENT {"action":"press","lane":1.0} at 35866.6666666672
+EVENT {"action":"release","lane":1.0} at 35883.3333333338
+EVENT {"action":"press","lane":1.0} at 36533.3333333337
+JUDGE {"at_ms":36533.3333333337,"complete":false,"delta":33.3333333337432,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 36566.6666666671
+EVENT {"action":"press","lane":1.0} at 37016.666666667
+JUDGE {"at_ms":37016.666666667,"complete":false,"delta":16.6666666670062,"grade":0,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"press","lane":0.0} at 37050.0000000003
+EVENT {"action":"release","lane":0.0} at 37083.3333333337
+EVENT {"action":"release","lane":1.0} at 37083.3333333337
+JUDGE {"at_ms":37133.3333333337,"complete":false,"delta":133.333333333656,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+RESULT {"accuracy":75.5,"chart":"tutorial loop","failed":true,"great":7,"hp":0.0,"max_combo":12,"miss":16,"perfect":51,"reason":"failed","score":9679}

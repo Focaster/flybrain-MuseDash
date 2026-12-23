@@ -67,6 +67,7 @@ var scroll_ms := 1300.0
 
 var held := {0: false, 1: false}
 var pending: Array = []   # timestamped actions waiting for their moment
+var brain_feedback: Array = []   # judgements since the last state message
 var airborne := false
 var char_y := LANE_Y[1]
 var recorded: Array = []
@@ -195,6 +196,14 @@ func _physics_process(delta: float) -> void:
 func _apply(events: Array) -> void:
 	for e in events:
 		var etype: String = e.get("type", "")
+		if etype in ["judge", "rapid_end"]:
+			brain_feedback.append({
+				"kind": etype,
+				"note_id": e.get("note_id", -1),
+				"grade": e.get("grade", -1),
+				"complete": e.get("complete", false),
+				"lane": e.get("lane", 0),
+			})
 		if headless_run and etype in ["judge", "rapid_end"]:
 			print("JUDGE ", JSON.stringify({
 				"kind": e.get("kind", ""), "lane": e.get("lane", 0),
@@ -276,7 +285,8 @@ func _drive_brain() -> void:
 	if brain_link == null:
 		return
 	brain_link.accept()
-	brain_link.send_state(now_ms, source.visible_payload(now_ms))
+	brain_link.send_state(now_ms, source.visible_payload(now_ms), brain_feedback)
+	brain_feedback.clear()
 	for e in brain_link.poll_events():
 		if headless_run:
 			print("EVENT ", JSON.stringify(e), " at ", now_ms)

@@ -1,0 +1,12 @@
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+brain + decoder loaded (2s) W=16 D=8
+connected to clone
+frames=304 fps=60.7 busy=6.4ms presses=6 last_t=5067
+frames=604 fps=60.3 busy=6.3ms presses=17 last_t=10067
+frames=905 fps=60.2 busy=6.3ms presses=51 last_t=15083
+frames=1205 fps=60.2 busy=6.3ms presses=87 last_t=20083
+frames=1506 fps=60.1 busy=6.2ms presses=101 last_t=25100
+frames=1807 fps=60.1 busy=6.2ms presses=136 last_t=30117
+frames=2107 fps=60.1 busy=6.2ms presses=159 last_t=35117
+frames=2408 fps=60.1 busy=6.2ms presses=182 last_t=40133
+done: frames=2429 presses=182 dives=0 elapsed=43s

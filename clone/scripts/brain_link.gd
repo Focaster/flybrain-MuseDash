@@ -7,7 +7,9 @@ extends RefCounted
 ## means fewer actions this frame, which is visible in the latency log.
 ##
 ## protocol (one JSON object per line):
-##   game -> brain  {"t": 1234.5, "notes": [{"id","lane","kind","hit_at","duration","hits"}]}
+##   game -> brain  {"t": 1234.5, "notes": [{"id","lane","kind","hit_at","duration","hits"}],
+##                   "feedback": [{"kind","note_id","grade","complete","lane"}]}
+##   feedback is optional and only present after a judgement since the last frame
 ##   brain -> game  {"events": [{"lane": 0, "action": "press"|"release"}]}
 
 var server: TCPServer
@@ -45,7 +47,7 @@ func accept() -> void:
 	print("BrainLink: brain connected")
 
 
-func send_state(now_ms: float, notes: Array) -> void:
+func send_state(now_ms: float, notes: Array, feedback: Array = []) -> void:
 	if not connected:
 		return
 	peer.poll()
@@ -53,6 +55,8 @@ func send_state(now_ms: float, notes: Array) -> void:
 		_disconnect()
 		return
 	var payload := {"t": now_ms, "notes": notes}
+	if not feedback.is_empty():
+		payload["feedback"] = feedback
 	var line := JSON.stringify(payload) + "\n"
 	peer.put_data(line.to_utf8_buffer())
 	_sent += 1

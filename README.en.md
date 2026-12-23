@@ -11,7 +11,7 @@
 >
 > Most of the detailed docs are in Chinese; this README is a complete English version of the front page.
 
-## Numbers at a glance (tiny samples: 1–4 runs)
+## Numbers at a glance (tiny samples: 1–6 runs)
 
 | Experiment | Result |
 |---|---|
@@ -24,6 +24,7 @@
 | Real Muse Dash · **no-brain baseline** (Easy) | **97.35 % S**, combo 64 → better than brain-in-the-loop |
 | Real Muse Dash · ablations (v0.7) | swap 26.76 % D; randdecoder / rewire fail mid-song (0 presses) |
 | Current default config v0.12 | Hard 3 runs 85.22 / 89.57 / 88.48 (mean 87.76); Easy 95.88 (1 run, airborne on, dives=4) |
+| Learning attempt v1.1 · clone tutorial | Three-factor plasticity on 33,496 KC→MBON edges: swap 6 runs 31.72 % vs no-plasticity 29.58 % → did not learn; 1/3 normal clears (no-plasticity 5/5) |
 
 (The v0.7 three-run numbers and the "after fix" numbers of v0.8–0.12 are separated by the hold/rapid duration bug fix; details in the evidence.)
 
@@ -48,7 +49,7 @@
   immediately returns {"events":[{lane, action}]} → virtual Xbox controller (real game) / game input (clone)
 ```
 
-The connectome never changes; what we train is the readout, and the input encoding is designed by us.
+In the default configuration the connectome never changes (v1.1 plasticity is opt-in, see below); what we train is the readout, and the input encoding is designed by us.
 **The brain has no camera or eyes:** the game sends the note timetable as data, and we translate that
 into ALPN stimulation. (More detail: [closed_loop_report.md](docs/closed_loop_report.md))
 
@@ -61,6 +62,20 @@ into ALPN stimulation. (More detail: [closed_loop_report.md](docs/closed_loop_re
 | v0.11–12 | 0.46 s airborne, no double jump | added a state machine (want to jump while airborne → dive with ground key, jump next frame); A/B: 87.18 vs 87.76 → no gain, **off by default** (`--airborne` opt-in) |
 
 Full records: [duration_fix](docs/evidence/duration_fix.md) · [boss_mul_fix](docs/evidence/boss_mul_fix.md) · [airborne_fix](docs/evidence/airborne_fix.md) · [wrapup_validation](docs/evidence/wrapup_validation.md)
+
+## Learning attempt (v1.1, negative result)
+
+After v1.0, the `learning` branch added **optional** three-factor plasticity on just 33,496 KC→MBON
+edges: eligibility `e ← 0.99·e + pre·post`, a weight update only when DA arrives
+(`w += η·da·e`, η=0.01, clamped to 0.05–4×w0); DA comes from clone Perfect/Great/Miss (+1/0/−1)
+and rapid completion (±0.5).
+
+- **Stage 1 (conditioning without a game)**: paired |Δw|₁ = 10,248, cs_only = 0, unpaired = 3,979;
+  but the MBON spike-count change is only paired +0.63 ± 1.28 % (3 seeds) → mechanism signal, behaviour not significant.
+- **Stage 2 (clone tutorial, swapped input)**: 6 plasticity runs 31.72 ± 3.39 vs 29.58 ± 5.45 no-plasticity (all failed);
+  random-DA control 33.0; normal input + plasticity 1/3 cleared vs 5/5 no-plasticity → **it did not learn**.
+- Off by default (`--plasticity` opt-in; `--plastic-load/--plastic-save` continue a snapshot across runs).
+  Details: [learning.md](docs/evidence/learning.md) · raw logs: [docs/evidence/learning/](docs/evidence/learning/).
 
 ## Visualization
 
@@ -91,7 +106,7 @@ brain/malecns/      brain.py (MaleCNS LIF wrapper) · encoding.py (notes → ALP
                     train_decoder.py · brain_clone_loop.py (closed-loop client) · probe_*.py · fetch.py/build_graph.py
                     decoder_model*.pt / decoder_artifacts*.npz (main model + no-brain / rewired controls)
 brain/tools/        render_dashboard.py · build_brain3d.py · live_server.py · no_brain_baseline.py
-brain/tests/        test_core.py (8 CPU-only unit tests)
+brain/tests/        test_core.py (8 CPU-only unit tests) · test_plasticity.py (6 KC→MBON tests, needs data)
 clone/              Godot 4.7 two-lane rhythm game (scripts/ · charts/ · 33 headless tests in tests/)
 musedash-mod/       MelonLoader mod (ReadNotesMod) · brain_adapter.py · prebuilt/ReadNotesMod.dll
 docs/               index: docs/README.md · story.md · video_plan.md · closed_loop_report.md
@@ -144,7 +159,7 @@ Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
 
 ## Honest limitations (summary)
 
-- **Not "a fly learned to play"**: the connectome is frozen; what is trained is the input encoding and the readout (behaviour-cloned from a rule bot).
+- **Not "a fly learned to play"**: the connectome is frozen by default; what is trained is the input encoding and the readout (behaviour-cloned from a rule bot); v1.1's plasticity did not learn either.
 - **Not "the connectome is necessary"**: the no-brain baseline is better; retraining after rewiring recovers (see [controls.md](docs/evidence/controls.md)).
 - ⚠️ Small samples (1–4 runs); Poisson noise; no significance tests.
 - ⚠️ Thresholds and chord-alignment parameters were tuned on the tutorial trace (mild test-set leakage); the readout was trained on only 4 random charts.
@@ -152,6 +167,7 @@ Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
 - ⚠️ Real game: one song only (Heart Message), two difficulties; the rapid `dur = lp_cnt×50 ms` is inferred.
 - ⚠️ The result screen's PERFECT/GREAT/MISS counts do not match the `[JUDGE]` logs (we cite them separately: screen for accuracy/score, logs for distribution).
 - ⚠️ v0.1's 4/4 is 4 runs; after the v0.2 cleanup another 3 runs gave 2 clears, 1 fail (same 16 misses, HP 0/1.6/7.6) → the clear rate is not 100%.
+- ⚠️ v1.1's KC→MBON three-factor plasticity changed weights but did not learn (swap 6 runs 31.72 vs 29.58 no-plasticity; normal 1/3 cleared); off by default.
 - ⚠️ Full limitations and corrections: [docs/evidence/](docs/evidence/) and the "honest limitations" section of [closed_loop_report.md](docs/closed_loop_report.md).
 
 ## Data, licences and credits
@@ -166,6 +182,6 @@ Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
 
 The public repo starts at **v1.0** (a single initial commit). v0.1–v0.12 below are local development records (old history not uploaded).
 
-`v0.1` snapshot → `v0.2` cleanup → `v0.3` dashboard → `v0.4` 3D point cloud → `v0.5` live SSE → `v0.6` controls (negative result) → `v0.7` real-game reruns / ablations / Hard → `v0.8` duration fix + real no-brain baseline → `v0.9` 3+3 post-fix runs → `v0.10` boss Mul fix → `v0.11` airborne rule → `v0.12` A/B, default off + Easy → **`v1.0` docs / repo cleanup + story + video plan**.
+`v0.1` snapshot → `v0.2` cleanup → `v0.3` dashboard → `v0.4` 3D point cloud → `v0.5` live SSE → `v0.6` controls (negative result) → `v0.7` real-game reruns / ablations / Hard → `v0.8` duration fix + real no-brain baseline → `v0.9` 3+3 post-fix runs → `v0.10` boss Mul fix → `v0.11` airborne rule → `v0.12` A/B, default off + Easy → **`v1.0` docs / repo cleanup + story + video plan** → **`v1.1` (local `learning` branch, not pushed) learning attempt: KC→MBON three-factor plasticity, negative result**.
 
 (This repo is an AI-assisted vibe-coded personal log; trust the numbers and limits written in the docs.)

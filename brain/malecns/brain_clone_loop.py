@@ -62,6 +62,15 @@ def parse_args():
     ap.add_argument("--airborne", action="store_true",
                     help="real source only: apply the Muse Dash airborne-state rule (dive then jump); "
                          "A/B 2026-12-21 showed no gain -> off by default")
+    ap.add_argument("--plasticity", action="store_true",
+                    help="three-factor plasticity on KC->MBON, driven by clone JUDGE feedback")
+    ap.add_argument("--eta", type=float, default=0.01, help="plasticity learning rate")
+    ap.add_argument("--trace-decay", type=float, default=0.99,
+                    help="eligibility trace decay per 2ms substep")
+    ap.add_argument("--plastic-load", default=None, help="load a KC->MBON weight snapshot (.npz)")
+    ap.add_argument("--plastic-save", default=None, help="save the KC->MBON weight snapshot on exit")
+    ap.add_argument("--random-reward", action="store_true",
+                    help="control: draw DA (+1/0/-1) randomly instead of from the grade")
     return ap.parse_args()
 
 
@@ -121,6 +130,8 @@ def main():
     ablation, real = args.ablation, args.source == "real"
     baseline = args.baseline == "drive"
     t0 = time.time()
+    if args.plasticity and (real or baseline):
+        raise SystemExit("--plasticity needs the clone (it consumes clone JUDGE feedback)")
     if ablation != "none":
         print(f"ABLATION MODE: {ablation}", flush=True)
 
@@ -135,8 +146,16 @@ def main():
     else:
         b = Brain(dt=DT, device="cuda", gain=GAIN, min_synapses=MIN_SYNAPSES,
                   rewire_seed=REWIRE_SEED if ablation in ("rewire", "rewire_swap") else None,
-                  rewire_mode="edge_swap" if ablation == "rewire_swap" else "perm")
+                  rewire_mode="edge_swap" if ablation == "rewire_swap" else "perm",
+                  plasticity=args.plasticity, eta=args.eta,
+                  trace_decay=args.trace_decay)
         device = b.device
+        if args.plasticity and args.plastic_load:
+            snap = np.load(args.plastic_load)
+            if not np.array_equal(snap["pre"], b.plastic_pre.cpu().numpy()):
+                raise SystemExit("plastic weight snapshot does not match this connectome")
+            b.set_plastic_weights(snap["values"])
+            print(f"plastic weights loaded from {args.plastic_load}", flush=True)
         model, art = load_decoder(HERE / f"decoder_model{'_' + args.decoder_tag if args.decoder_tag else ''}.pt",
                                   HERE / f"decoder_artifacts{'_' + args.decoder_tag if args.decoder_tag else ''}.npz",
                                   device)
@@ -195,6 +214,10 @@ def main():
     last_log = time.time()
     ts_start = time.time()
     busy = 0.0
+    plastic_w0 = b.plastic_weights().astype(np.float64) if args.plasticity else None
+    reward_counts = [0, 0, 0]      # positive / zero / negative dopamine events
+    reward_rng = np.random.default_rng(0)
+    reward_da_sum = 0.0
     trace = open(HERE / "loop_trace.txt", "w", encoding="utf-8")
     try:
         while True:
@@ -246,6 +269,21 @@ def main():
                     n_steps = 9 if (frames + 1) % 3 == 2 else 8
                 last_t = t
                 counts = b.step(drive, n_steps)
+                if args.plasticity:
+                    for fb in msg.get("feedback", []):
+                        if fb.get("kind") == "judge":
+                            da = (1.0, 0.0, -1.0)[int(fb.get("grade", 2))]
+                        elif fb.get("kind") == "rapid_end":
+                            da = 0.5 if fb.get("complete") else -0.5
+                            # rapid hits are per-note partial credit; the judgement
+                            # that matters is whether the standoff was completed.
+                        else:
+                            continue
+                        if args.random_reward:
+                            da = float(reward_rng.choice([1.0, 0.0, -1.0]))
+                        reward_counts[0 if da > 0 else (2 if da < 0 else 1)] += 1
+                        reward_da_sum += da
+                        b.reward(da)
                 if brain_rec is not None:
                     brain_rec.append(np.packbits(counts > 0))
                 live_frame = None
@@ -356,6 +394,16 @@ def main():
         np.save(args.record_brain, np.stack(brain_rec))
         print(f"recorded whole-brain bitmask {len(brain_rec)} x {len(brain_rec[0]) * 8} "
               f"-> {args.record_brain}", flush=True)
+    if args.plasticity:
+        d = b.plastic_weights().astype(np.float64) - plastic_w0
+        print(f"learning: rewards={reward_counts[0]}/{reward_counts[1]}/{reward_counts[2]} "
+              f"(pos/zero/neg) da_sum={reward_da_sum:.1f} "
+              f"|dw|_1={np.abs(d).sum():.1f} changed={int((d != 0).sum())} "
+              f"w_mean={b.plastic_weights().mean():.3f}", flush=True)
+        if args.plastic_save:
+            np.savez(args.plastic_save, values=b.plastic_weights(),
+                     pre=b.plastic_pre.cpu().numpy(), post=b.plastic_post.cpu().numpy())
+            print(f"plastic weights -> {args.plastic_save}", flush=True)
     print(f"done: frames={frames} presses={presses} dives={dives} elapsed={time.time()-t0:.0f}s", flush=True)
 
 

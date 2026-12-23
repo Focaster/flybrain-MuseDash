@@ -1,0 +1,65 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[godot_ai game_helper] registered mcp capture (debugger active=false, logger=true)
+chart: brain test  notes=40  bpm=120
+display server: headless  font=true
+BrainLink: listening on 127.0.0.1:8765
+BrainLink: brain connected
+EVENT {"action":"press","lane":1.0} at 3016.66666666666
+EVENT {"action":"release","lane":1.0} at 3099.99999999999
+JUDGE {"at_ms":3133.33333333333,"complete":false,"delta":133.333333333327,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+EVENT {"action":"press","lane":0.0} at 3533.33333333332
+EVENT {"action":"release","lane":0.0} at 3599.99999999999
+JUDGE {"at_ms":3633.33333333332,"complete":false,"delta":133.333333333323,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 3966.66666666665
+EVENT {"action":"release","lane":1.0} at 3999.99999999999
+EVENT {"action":"press","lane":1.0} at 4049.99999999999
+EVENT {"action":"release","lane":1.0} at 4099.99999999999
+JUDGE {"at_ms":4133.33333333332,"complete":false,"delta":133.333333333319,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+EVENT {"action":"press","lane":0.0} at 4516.66666666666
+EVENT {"action":"release","lane":0.0} at 4599.99999999999
+JUDGE {"at_ms":4633.33333333333,"complete":false,"delta":133.333333333328,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 5050.0
+EVENT {"action":"release","lane":1.0} at 5100.0
+JUDGE {"at_ms":5133.33333333334,"complete":false,"delta":133.333333333338,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+EVENT {"action":"press","lane":0.0} at 5516.66666666668
+EVENT {"action":"release","lane":0.0} at 5583.33333333335
+JUDGE {"at_ms":5633.33333333335,"complete":false,"delta":133.333333333347,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 6033.33333333335
+EVENT {"action":"release","lane":1.0} at 6083.33333333335
+JUDGE {"at_ms":6133.33333333336,"complete":false,"delta":133.333333333356,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+EVENT {"action":"press","lane":0.0} at 6466.6666666667
+EVENT {"action":"release","lane":0.0} at 6566.6666666667
+JUDGE {"at_ms":6633.33333333336,"complete":false,"delta":133.333333333365,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 7016.66666666671
+EVENT {"action":"release","lane":1.0} at 7083.33333333337
+JUDGE {"at_ms":7133.33333333337,"complete":false,"delta":133.333333333374,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+EVENT {"action":"press","lane":0.0} at 7533.33333333338
+EVENT {"action":"release","lane":0.0} at 7583.33333333338
+EVENT {"action":"press","lane":1.0} at 7616.66666666672
+JUDGE {"at_ms":7616.66666666672,"complete":false,"delta":116.666666666716,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"tap","required":0}
+EVENT {"action":"release","lane":1.0} at 7650.00000000005
+EVENT {"action":"press","lane":1.0} at 8000.00000000006
+EVENT {"action":"release","lane":1.0} at 8066.66666666672
+JUDGE {"at_ms":8133.33333333339,"complete":false,"delta":133.333333333392,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+EVENT {"action":"press","lane":0.0} at 8450.00000000005
+EVENT {"action":"release","lane":0.0} at 8600.00000000005
+JUDGE {"at_ms":8633.33333333338,"complete":false,"delta":133.333333333378,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 9033.33333333336
+EVENT {"action":"release","lane":1.0} at 9083.33333333336
+JUDGE {"at_ms":9133.33333333336,"complete":false,"delta":133.333333333359,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+EVENT {"action":"press","lane":0.0} at 9533.33333333334
+EVENT {"action":"release","lane":0.0} at 9566.66666666668
+JUDGE {"at_ms":9633.33333333334,"complete":false,"delta":133.333333333341,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 10033.3333333333
+EVENT {"action":"release","lane":1.0} at 10116.6666666667
+JUDGE {"at_ms":10133.3333333333,"complete":false,"delta":133.333333333323,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+EVENT {"action":"press","lane":0.0} at 10466.6666666666
+EVENT {"action":"release","lane":0.0} at 10500.0
+EVENT {"action":"press","lane":0.0} at 10516.6666666666
+EVENT {"action":"release","lane":0.0} at 10600.0
+JUDGE {"at_ms":10633.3333333333,"complete":false,"delta":133.333333333305,"grade":2,"hits":0,"kind":0,"lane":1,"reason":"expired","required":0}
+EVENT {"action":"press","lane":1.0} at 11050.0
+EVENT {"action":"release","lane":1.0} at 11100.0
+JUDGE {"at_ms":11133.3333333333,"complete":false,"delta":133.333333333287,"grade":2,"hits":0,"kind":0,"lane":0,"reason":"expired","required":0}
+RESULT {"accuracy":0.0,"chart":"brain test","failed":true,"great":0,"hp":0.0,"max_combo":0,"miss":17,"perfect":0,"reason":"failed","score":0}

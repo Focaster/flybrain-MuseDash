@@ -9,7 +9,7 @@
 > 个人、AI 辅助（vibe coding）的探索记录，不是同行评审工作。
 > **先读：** [给普通人的故事](docs/story.md) · [文档索引](docs/README.md) · [视频方案](docs/video_plan.md) · [技术报告 (v0.1–v0.5)](docs/closed_loop_report.md) · [全部证据](docs/evidence/)
 
-## 数字速览（样本都很小，1–4 局）
+## 数字速览（样本都很小，1–6 局）
 
 | 实验 | 结果 |
 |---|---|
@@ -22,6 +22,7 @@
 | 真 Muse Dash · **无脑基线**（萌新） | **97.35 % S**，连击 64 → 比脑在环还好 |
 | 真 Muse Dash · 消融（v0.7） | swap 26.76 % D；randdecoder / rewire 中途失败（0 按键） |
 | 当前默认配置 v0.12 | 高手 3 局 85.22 / 89.57 / 88.48（均 87.76）；萌新 95.88（1 局，airborne 开、dives=4） |
+| 学习尝试 v1.1 · clone tutorial | KC→MBON 33,496 边三因子可塑性：swap 6 局 31.72 % vs 无塑性 29.58 % → 未学会；正常 1/3 通关（无塑性 5/5） |
 
 （v0.7 的三局和 v0.8–0.12 的「修后」数字之间修了 hold/rapid 时长的 bug；细节在 evidence。）
 
@@ -44,7 +45,7 @@
   立即回传 {"events":[{lane, action}]} → 虚拟 Xbox 手柄（真游戏）/ 游戏输入（克隆版）
 ```
 
-连接组始终不动；我们训练的是读出层，输入编码也是我们设计的。**大脑没有摄像头/视觉**：
+默认配置里连接组始终不动（v1.1 的可塑性是 opt-in，见下）；我们训练的是读出层，输入编码也是我们设计的。**大脑没有摄像头/视觉**：
 游戏把音符的时间表以数据送进来，我们把它翻译成 ALPN 上的刺激。
 （更多细节：[closed_loop_report.md](docs/closed_loop_report.md)）
 
@@ -57,6 +58,19 @@
 | v0.11–12 | 空中 0.46 s 不能二段跳 | 加了状态机（滞空想跳 → 先按地面急降再跳）；A/B：87.18 vs 87.76 → 无收益，**默认关**（`--airborne` opt-in） |
 
 详细记录：[duration_fix](docs/evidence/duration_fix.md) · [boss_mul_fix](docs/evidence/boss_mul_fix.md) · [airborne_fix](docs/evidence/airborne_fix.md) · [wrapup_validation](docs/evidence/wrapup_validation.md)
+
+## 学习尝试（v1.1，负结果）
+
+v1.0 之后，`learning` 分支加了**可选**的三因子可塑性：只有 KC→MBON 的 33,496 条边有 eligibility
+（`e ← 0.99·e + pre·post`），收到 DA 才更新（`w += η·da·e`，η=0.01，钳位 0.05–4×w0）；
+DA 来自 clone 的 Perfect/Great/Miss（+1/0/−1）与 rapid 完成（±0.5）。
+
+- **Stage 1（无游戏条件反射）**：paired 的 |Δw|₁ = 10,248，cs_only = 0，unpaired = 3,979；
+  但 MBON spike 计数改变只有 paired +0.63 ± 1.28 %（3 seeds）→ 机制有信号，行为侧不显著。
+- **Stage 2（clone tutorial，swap 反向输入）**：6 局塑性 31.72 ± 3.39 vs 无塑性 29.58 ± 5.45（全 failed）；
+  随机 DA 对照 33.0；正常输入 + 塑性 3 局 1/3 cleared vs 无塑性 5/5 → **没学会**。
+- 默认关闭（`--plasticity` opt-in；每局 `--plastic-load/--plastic-save` 可接续）。
+  详见 [learning.md](docs/evidence/learning.md)，原始日志 [docs/evidence/learning/](docs/evidence/learning/)。
 
 ## 可视化
 
@@ -86,7 +100,7 @@ brain/malecns/     brain.py（MaleCNS LIF 包装）· encoding.py（音符→ALP
                    train_decoder.py · brain_clone_loop.py（闭环客户端）· probe_*.py · fetch.py/build_graph.py
                    decoder_model*.pt / decoder_artifacts*.npz（主模型 + 无脑/重训对照）
 brain/tools/       render_dashboard.py · build_brain3d.py · live_server.py · no_brain_baseline.py
-brain/tests/       test_core.py（8 项 CPU 单元测试）
+brain/tests/       test_core.py（8 项 CPU 单元测试）· test_plasticity.py（6 项 KC→MBON 可塑性，需数据）
 clone/             Godot 4.7 两轨音游（脚本 scripts/ · 谱面 charts/ · 33 项无头测试 tests/）
 musedash-mod/      MelonLoader mod（ReadNotesMod）· brain_adapter.py · prebuilt/ReadNotesMod.dll
 docs/              索引 docs/README.md · story.md · video_plan.md · closed_loop_report.md
@@ -139,7 +153,7 @@ python brain/malecns/brain_clone_loop.py --source=real                    # 另�
 
 ## 诚实边界（摘要）
 
-- **不是「果蝇学会了打游戏」**：连接组冻结，训练的是输入编码与读出层（行为克隆自规则 bot）。
+- **不是「果蝇学会了打游戏」**：默认连接组冻结，训练的是输入编码与读出层（行为克隆自规则 bot）；v1.1 的可塑性也还没学会。
 - **不是「连接组必要」**：无脑基线更好；重连后重训恢复（见 [controls.md](docs/evidence/controls.md)）。
 - ⚠️ 样本小（1–4 局）；泊松噪声；未做显著性检验。
 - ⚠️ 阈值与双押对齐参数在 tutorial trace 上调过（轻微测试集泄漏）；读出层只用 4 张随机谱训练。
@@ -147,6 +161,7 @@ python brain/malecns/brain_clone_loop.py --source=real                    # 另�
 - ⚠️ 真游戏只有一首 Heart Message、两个难度；rapid 的 `dur = lp_cnt×50 ms` 是推断。
 - ⚠️ 结算屏的 PERFECT/GREAT/MISS 计数与 [JUDGE] 日志对不上（我们分别引用：分数看屏、分布看日志）。
 - ⚠️ v0.1 的 4/4 是 4 局；v0.2 清理后另跑 3 局是 2 通 1 败（同样 16 Miss，HP 0/1.6/7.6）→ 成功率不是 100%。
+- ⚠️ v1.1 的 KC→MBON 三因子可塑性改了权重但没学会（swap 6 局 31.72 vs 无塑性 29.58；正常 1/3 cleared），默认关。
 - ⚠️ 更完整的边界与更正见 [docs/evidence/](docs/evidence/) 与 [closed_loop_report.md](docs/closed_loop_report.md) 的「诚实边界」。
 
 ## 数据、许可与出处
@@ -161,6 +176,6 @@ python brain/malecns/brain_clone_loop.py --source=real                    # 另�
 
 公开仓库从 **v1.0** 开始（单个初始提交）。下面 v0.1–v0.12 是本地开发期间的版本记录（旧历史未上传）。
 
-`v0.1` 快照 → `v0.2` 清理 → `v0.3` dashboard → `v0.4` 3D 点云 → `v0.5` SSE 实时 → `v0.6` 对照（负结果）→ `v0.7` 真游戏复跑/消融/高手 → `v0.8` 时长修复+真游戏无脑基线 → `v0.9` 修后 3+3 局 → `v0.10` boss Mul 修复 → `v0.11` 滞空规则 → `v0.12` A/B 默认关+easy → **`v1.0` 文档/仓库整理 + 故事 + 视频方案**。
+`v0.1` 快照 → `v0.2` 清理 → `v0.3` dashboard → `v0.4` 3D 点云 → `v0.5` SSE 实时 → `v0.6` 对照（负结果）→ `v0.7` 真游戏复跑/消融/高手 → `v0.8` 时长修复+真游戏无脑基线 → `v0.9` 修后 3+3 局 → `v0.10` boss Mul 修复 → `v0.11` 滞空规则 → `v0.12` A/B 默认关+easy → **`v1.0` 文档/仓库整理 + 故事 + 视频方案** → **`v1.1`（本地 `learning` 分支，未推送）学习尝试：KC→MBON 三因子可塑性，负结果**。
 
 （这个仓库是 AI 辅助的 vibe coding 个人记录；请以文档里的数字与边界为准。）

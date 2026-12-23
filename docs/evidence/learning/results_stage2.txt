@@ -1,0 +1,25 @@
+Stage 2 clone (tutorial, 77 notes) - raw values parsed from godot_out.txt RESULT lines
+accuracy = accuracy % ; dw fields from the final 'learning:' line of brain_out.txt
+group	run	accuracy	perfect	great	miss	max_combo	score	hp	cleared	reward_pos	reward_zero	reward_neg	da_sum	dw_l1	changed_edges	w_mean
+pilot	test1_swap_base	0.0	0	0	17	0	0	0.0	failed							
+pilot	test2_swap_plast	0.0	0	0	17	0	0	0.0	failed	0	0	16	-16.0	5160.1	28160	7.303
+swap_base	t_swap_base1	22.4	4	1	16	2	1145	0.0	failed							
+swap_base	t_swap_base2	36.0	9	0	16	2	1593	0.0	failed							
+swap_base	t_swap_base3	23.8	5	0	16	2	1186	0.0	failed							
+swap_base	t_swap_base4	33.6	7	2	16	2	1511	0.0	failed							
+swap_base	t_swap_base5	29.6	5	3	16	2	1368	0.0	failed							
+swap_base	t_swap_base6	32.1	7	1	16	2	1450	0.0	failed							
+swap_plast	t_swap_plast_e1	36.0	9	0	16	2	1373	0.0	failed	9	0	16	-6.5	2498.9	28780	7.476
+swap_plast	t_swap_plast_e2	33.3	8	0	16	2	1271	0.0	failed	8	0	16	-7.5	2507.1	28838	7.458
+swap_plast	t_swap_plast_e3	29.1	6	1	16	2	1108	0.0	failed	6	1	16	-9.5	2296.1	28702	7.415
+swap_plast	t_swap_plast_e4	26.5	4	3	16	2	1266	0.0	failed	5	3	15	-10.5	2224.3	28737	7.354
+swap_plast	t_swap_plast_e5	32.1	7	1	16	2	1190	0.0	failed	7	1	16	-8.5	2294.0	28749	7.316
+swap_plast	t_swap_plast_e6	33.3	8	0	16	2	1491	0.0	failed	9	0	15	-6.5	1764.8	28675	7.335
+swap_rand	t_swap_rand_e1	33.3	8	0	16	2	1191	0.0	failed	8	8	8	0.0	760.0	28638	7.458
+swap_rand	t_swap_rand_e2	33.3	8	0	16	2	1211	0.0	failed	8	8	8	0.0	821.4	28629	7.447
+swap_rand	t_swap_rand_e3	32.4	6	3	16	2	1250	0.0	failed	8	9	8	0.0	852.0	28772	7.451
+normal_base	t_normal_base1	79.0	56	8	14	14	10338	13.2	cleared							
+normal_plast	t_normal_plast_e1	68.9	35	15	16	10	7348	0.0	failed	36	15	17	19.5	9764.8	29188	7.747
+normal_plast	t_normal_plast_e2	79.4	57	7	14	14	10408	12.8	cleared	61	7	14	45.0	22827.1	29190	8.428
+normal_plast	t_normal_plast_e3	75.5	51	7	16	12	9679	0.0	failed	54	7	16	37.0	19039.5	29170	8.996
+smoke_after_clampfix	clampfix_smoke	30.8	6	2	16	2	1409	0.0	failed	7	2	15	-8.5	2250.7	28735	7.287
