@@ -9,7 +9,7 @@ seed's 1,314-unit vector together.  BH-FDR and Bonferroni are also reported.
 
     python brain/malecns/stage1_single_dn.py \
         --input docs/evidence/learning/stage1_dn_raw.json.gz \
-        --out docs/evidence/learning/stage1_single_dn.json
+        --out docs/evidence/learning/stage1_mbon_dn_single_dn.json
 """
 import argparse
 import gzip

@@ -1,0 +1,45 @@
+﻿three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=0 MBON 1345->1365 (+1.46%) |dw|_1=9780.1
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=0 MBON 1345->1330 (-1.12%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=0 MBON 1345->1360 (+1.12%) |dw|_1=3571.3
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=1 MBON 1364->1382 (+1.28%) |dw|_1=10084.8
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=1 MBON 1364->1363 (-0.12%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=1 MBON 1364->1371 (+0.48%) |dw|_1=3908.4
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=2 MBON 1402->1391 (-0.84%) |dw|_1=10879.5
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=2 MBON 1402->1365 (-2.65%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=2 MBON 1402->1382 (-1.43%) |dw|_1=4458.1
+{
+  "paired": {
+    "mbon_change_pct_mean": 0.630435719193038,
+    "mbon_change_pct_sd": 1.2778960967155588,
+    "dw_abs_sum_mean": 10248.13052368164
+  },
+  "cs_only": {
+    "mbon_change_pct_mean": -1.2950406805885513,
+    "mbon_change_pct_sd": 1.2771827795263595,
+    "dw_abs_sum_mean": 0.0
+  },
+  "unpaired": {
+    "mbon_change_pct_mean": 0.05763834165443127,
+    "mbon_change_pct_sd": 1.3231963256645733,
+    "dw_abs_sum_mean": 3979.2719382445016
+  }
+}
+wrote <scratch>/stage1_after_clamp.json (77s)

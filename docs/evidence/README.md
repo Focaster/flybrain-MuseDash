@@ -15,6 +15,8 @@
 - `stage1_mbon_dn_readout.md` — v1.6：换靶点 MBON→DN（151 条边）30 seeds 读出、1,314 个单 DN 扫描、单通道→单 DN 最小闭环（**全部阴性**；`learning/stage1_mbon_dn_*`、`learning/stage1_reflex.json`）
 - `real_game_20261221/` — 2026-12-21 真游戏实验的原始 stdout 与汇总
 
+**v1.7 清理**：删除 164 个 0 字节的 `brain_err.txt` / `godot_err.txt`（空 stderr 占位），补入被 `*.log` 规则漏掉的 `learning/stage1_conditioning.log`，并修正文档笔误与 lint；没有改动任何实验数据或数字。
+
 ## real_game_20261221/ 文件命名
 
 | 名字 | 是什么 |

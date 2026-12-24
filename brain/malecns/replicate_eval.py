@@ -40,7 +40,7 @@ sys.path.insert(0, str(HERE.parent / "tools"))
 
 import no_brain_baseline as NB  # noqa: E402
 import train_decoder as T  # noqa: E402
-from decoder import D, Decoder, W, window_features  # noqa: E402
+from decoder import Decoder, W, window_features  # noqa: E402
 
 
 SEEDS = list(range(10))
@@ -184,7 +184,7 @@ def main():
         Xtr, Ytr = cat(X, TRAIN_NAMES), cat(Y, TRAIN_NAMES)
         Xva, Yva = X[VAL_NAME], Y[VAL_NAME].numpy()
         runs = []
-        for si, seed in enumerate(SEEDS):
+        for seed in SEEDS:
             th, val_f1, preds = train_and_predict(
                 Xtr, Ytr, Xva, Yva, {n: X[n] for n in test_names}, seed, args.device)
             by_chart = {n: chart_grades(data[n][0], preds[n]) for n in test_names}

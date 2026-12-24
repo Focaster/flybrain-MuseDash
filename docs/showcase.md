@@ -37,7 +37,7 @@
 |---|---|---|
 | v1.1–v1.2 | KC→MBON 三因子可塑性；swap 反向任务 60 局（含探索/RPE） | 30.66 → 30.78 %，0/60 通关；没学会 |
 | v1.3–v1.5 | 修复阈值泄漏；10 seeds × 10 新谱；MBON 读出、DN 读出 | 脑 90.68 % vs 无脑 96.93 %；DN 读出配对不优于对照 → KC→MBON 线停止 |
-| v1.6 | 换靶点 MBON→DN（151 条边）；1,314 个单 DN 扫描；单通道→单 DN 最小闭环 | 全部阴性；没有 operant优于random，没有单个 DN 过关 |
+| v1.6 | 换靶点 MBON→DN（151 条边）；1,314 个单 DN 扫描；单通道→单 DN 最小闭环 | 全部阴性：operant 不优于 random，也没有单个 DN 过关 |
 
 想看清全部数字：[stage1_mbon_dn_readout.md](evidence/stage1_mbon_dn_readout.md) · [learning.md](evidence/learning.md) · [replication_v13.md](evidence/replication_v13.md) · [stage1_readout.md](evidence/stage1_readout.md) · [stage1_dn_readout.md](evidence/stage1_dn_readout.md)
 

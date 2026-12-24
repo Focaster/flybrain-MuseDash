@@ -32,4 +32,6 @@ musedash-mod/**/obj/
 *.exe
 *.pdb
 *.log
+# Evidence logs are linked from docs/evidence/learning.md and must ship with the repo.
+!docs/evidence/learning/*.log
 *.trig

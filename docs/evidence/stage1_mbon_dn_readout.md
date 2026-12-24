@@ -134,7 +134,7 @@ python brain/malecns/stage1_reflex.py --seeds 0 1 ... 29 --out <reflex.json>
 - `stage1_reflex.json/.log`
 
 测试：`python brain/tests/test_plasticity.py`（8 项）· `test_stage1_readout.py`（5 项）·
-`test_stage1_single_dn.py`（3 项）· `test_stage_core.py`（8 项）；
+`test_stage1_single_dn.py`（3 项）· `test_core.py`（8 项）；
 Godot 端 33 项。核心 CPU 测试全部通过。
 
 ## 6. 结论与下一步

@@ -28,7 +28,7 @@ class Stage1SingleDNTest(unittest.TestCase):
 
     def test_one_sample_t_and_bh_are_ordered(self):
         diff = np.array([[1.0, 2.0], [2.0, 2.0], [3.0, 2.0]])
-        t, mean, se = one_sample_t(diff)
+        t, mean, _ = one_sample_t(diff)
         np.testing.assert_allclose(mean, [2.0, 2.0])
         self.assertAlmostEqual(t[0], 2.0 / (1.0 / np.sqrt(3)))
         self.assertEqual(t[1], 0.0)  # zero variance -> 0 rather than nan
