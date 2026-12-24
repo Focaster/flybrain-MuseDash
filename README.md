@@ -103,6 +103,15 @@ DA 来自 clone 的 Perfect/Great/Miss（+1/0/−1）与 rapid 完成（±0.5）
 
 ## 可视化
 
+![real-game showcase poster](docs/visualization/showcase/real_game_showcase_poster.png)
+
+**v1.8 · 同一局真游戏 showcase**：[real_game_showcase.mp4](docs/visualization/showcase/real_game_showcase.mp4)
+（2560×1440 · 30 fps · 120.8 s · 无声）。左边是真 Muse Dash，右上是同一局全脑记录，
+下方四卡是同一帧的 ALPN 刺激 / DN / 读出层概率 / 手柄按键。这局是 Heart Message 高手，
+结算屏 94.35 % S（164 P / 31 G / 1 M；日志 190 P / 86 G / 0 M）— 展示局，不进此前均值与显著性。
+数据 [real_game_record.npz](docs/visualization/showcase/real_game_record.npz) ·
+说明 [showcase_recording.md](docs/evidence/showcase_recording.md)。
+
 ![dashboard preview](docs/visualization/dashboard_preview.gif)
 
 （40.5 s / 1600×900 / 30 fps 视频：[dashboard.mp4](docs/visualization/dashboard.mp4) · 静帧 [dashboard_still.png](docs/visualization/dashboard_still.png)）
@@ -130,7 +139,7 @@ brain/malecns/     brain.py（MaleCNS LIF 包装）· encoding.py（音符→ALP
                    stage1_single_dn.py · stage1_reflex.py · replicate_eval.py
                    probe_*.py · fetch.py/build_graph.py
                    decoder_model*.pt / decoder_artifacts*.npz（主模型 + 无脑/重训对照）
-brain/tools/       render_dashboard.py · build_brain3d.py · live_server.py · no_brain_baseline.py
+brain/tools/       render_dashboard.py · render_showcase.py · build_brain3d.py · live_server.py · no_brain_baseline.py
 brain/tests/       test_core.py（8 项 CPU 单元测试）· test_plasticity.py（8 项可塑性测试，需数据）
                    · test_stage1_readout.py（5 项 Stage1.5–1.6 读出检查）· test_stage1_single_dn.py（3 项单 DN 扫描检查）
 clone/             Godot 4.7 两轨音游（脚本 scripts/ · 谱面 charts/ · 33 项无头测试 tests/）
@@ -211,6 +220,6 @@ python brain/malecns/brain_clone_loop.py --source=real                    # 另�
 
 公开仓库从 **v1.0** 开始（单个初始提交）。下面 v0.1–v0.12 是本地开发期间的版本记录（旧历史未上传）。
 
-`v0.1` 快照 → `v0.2` 清理 → `v0.3` dashboard → `v0.4` 3D 点云 → `v0.5` SSE 实时 → `v0.6` 对照（负结果）→ `v0.7` 真游戏复跑/消融/高手 → `v0.8` 时长修复+真游戏无脑基线 → `v0.9` 修后 3+3 局 → `v0.10` boss Mul 修复 → `v0.11` 滞空规则 → `v0.12` A/B 默认关+easy → **`v1.0` 文档/仓库整理 + 故事 + 视频方案** → **`v1.1`（`learning` 分支）学习尝试：KC→MBON 三因子可塑性，负结果** → **`v1.2` 30 局曲线 + 探索/RPE：还是没学会** → **`v1.3` 无泄漏多 seed 复现 + Stage1 30 seeds** → **`v1.4` Stage1.5：配对后 MBON 状态更可分（对照也有漂移；仍非游戏学习）** → **`v1.5` Stage1.6：DN 读出阴性，KC→MBON 线停止** → **`v1.6` 换靶点 MBON→DN + 单 DN 扫描 + 单通道最小闭环：全阴，学习线暂停** → **`v1.7` 仓库收尾：删 164 个 0 字节日志、补回缺失的证据日志、清理 lint/文档笔误**。
+`v0.1` 快照 → `v0.2` 清理 → `v0.3` dashboard → `v0.4` 3D 点云 → `v0.5` SSE 实时 → `v0.6` 对照（负结果）→ `v0.7` 真游戏复跑/消融/高手 → `v0.8` 时长修复+真游戏无脑基线 → `v0.9` 修后 3+3 局 → `v0.10` boss Mul 修复 → `v0.11` 滞空规则 → `v0.12` A/B 默认关+easy → **`v1.0` 文档/仓库整理 + 故事 + 视频方案** → **`v1.1`（`learning` 分支）学习尝试：KC→MBON 三因子可塑性，负结果** → **`v1.2` 30 局曲线 + 探索/RPE：还是没学会** → **`v1.3` 无泄漏多 seed 复现 + Stage1 30 seeds** → **`v1.4` Stage1.5：配对后 MBON 状态更可分（对照也有漂移；仍非游戏学习）** → **`v1.5` Stage1.6：DN 读出阴性，KC→MBON 线停止** → **`v1.6` 换靶点 MBON→DN + 单 DN 扫描 + 单通道最小闭环：全阴，学习线暂停** → **`v1.7` 仓库收尾：删 164 个 0 字节日志、补回缺失的证据日志、清理 lint/文档笔误** → **`v1.8` 同一局真游戏 showcase：屏幕 + 全脑 + 读出层 + 手柄逐帧合成**。
 
 （这个仓库是 AI 辅助的 vibe coding 个人记录；请以文档里的数字与边界为准。）

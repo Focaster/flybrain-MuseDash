@@ -13,9 +13,13 @@
 - `stage1_readout.md` — v1.4：Stage1.5 离线读出检验（30 seeds 的 97 维 MBON vector → 平衡留一对最近质心；`learning/stage1_readout_raw.json` / `stage1_readout_summary.json`）
 - `stage1_dn_readout.md` — v1.5：Stage1.6 DN 读出检验（30 seeds 的 1,314 维 DN vector → 平衡留一对最近质心；paired 不优于对照，**阴性**；`learning/stage1_dn_raw.json.gz` / `stage1_dn_summary.json`）
 - `stage1_mbon_dn_readout.md` — v1.6：换靶点 MBON→DN（151 条边）30 seeds 读出、1,314 个单 DN 扫描、单通道→单 DN 最小闭环（**全部阴性**；`learning/stage1_mbon_dn_*`、`learning/stage1_reflex.json`）
+- `showcase_recording.md` — v1.8：同一局真游戏 showcase 录制（高手 94.35 % S；屏幕 + `--record-brain` 全脑 + 解码器/刺激/手柄逐帧合成；**展示局，不是新实验**）
 - `real_game_20261221/` — 2026-12-21 真游戏实验的原始 stdout 与汇总
 
 **v1.7 清理**：删除 164 个 0 字节的 `brain_err.txt` / `godot_err.txt`（空 stderr 占位），补入被 `*.log` 规则漏掉的 `learning/stage1_conditioning.log`，并修正文档笔误与 lint；没有改动任何实验数据或数字。
+
+**v1.8 展示**：`../visualization/showcase/` 是同一局真游戏 showcase（成片 + poster + `real_game_record.npz`）。
+它只追加了一局展示局，不改任何已有均值或统计结论；详见 [`showcase_recording.md`](showcase_recording.md)。
 
 ## real_game_20261221/ 文件命名
 

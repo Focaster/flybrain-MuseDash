@@ -114,6 +114,16 @@ and rapid completion (±0.5).
 
 ## Visualization
 
+![real-game showcase poster](docs/visualization/showcase/real_game_showcase_poster.png)
+
+**v1.8 · same-run real-game showcase** — [real_game_showcase.mp4](docs/visualization/showcase/real_game_showcase.mp4)
+(2560×1440 · 30 fps · 120.8 s · silent). Real Muse Dash on the left; the same run's whole-brain
+recording top right; the same frame's ALPN stimulus / DN / readout probabilities / controller below.
+This is Heart Message (Hard): 94.35 % S on the result screen (164 P / 31 G / 1 M; log 190 P / 86 G / 0 M).
+It is a showcase run, not part of the earlier averages or significance claims.
+Data [real_game_record.npz](docs/visualization/showcase/real_game_record.npz) ·
+notes [showcase_recording.md](docs/evidence/showcase_recording.md).
+
 ![dashboard preview](docs/visualization/dashboard_preview.gif)
 
 (40.5 s / 1600×900 / 30 fps video: [dashboard.mp4](docs/visualization/dashboard.mp4) · still: [dashboard_still.png](docs/visualization/dashboard_still.png))
@@ -142,7 +152,7 @@ brain/malecns/      brain.py (MaleCNS LIF wrapper) · encoding.py (notes → ALP
                     stage1_single_dn.py · stage1_reflex.py · replicate_eval.py
                     probe_*.py · fetch.py/build_graph.py
                     decoder_model*.pt / decoder_artifacts*.npz (main model + no-brain / rewired controls)
-brain/tools/        render_dashboard.py · build_brain3d.py · live_server.py · no_brain_baseline.py
+brain/tools/        render_dashboard.py · render_showcase.py · build_brain3d.py · live_server.py · no_brain_baseline.py
 brain/tests/        test_core.py (8 CPU-only unit tests) · test_plasticity.py (8 plasticity tests, needs data)
                     · test_stage1_readout.py (5 Stage1.5–1.6 readout checks) · test_stage1_single_dn.py (3 single-DN scan checks)
 clone/              Godot 4.7 two-lane rhythm game (scripts/ · charts/ · 33 headless tests in tests/)
@@ -223,6 +233,6 @@ Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
 
 The public repo starts at **v1.0** (a single initial commit). v0.1–v0.12 below are local development records (old history not uploaded).
 
-`v0.1` snapshot → `v0.2` cleanup → `v0.3` dashboard → `v0.4` 3D point cloud → `v0.5` live SSE → `v0.6` controls (negative result) → `v0.7` real-game reruns / ablations / Hard → `v0.8` duration fix + real no-brain baseline → `v0.9` 3+3 post-fix runs → `v0.10` boss Mul fix → `v0.11` airborne rule → `v0.12` A/B, default off + Easy → **`v1.0` docs / repo cleanup + story + video plan** → **`v1.1` (`learning` branch) learning attempt: KC→MBON three-factor plasticity, negative result** → **`v1.2` 30-episode curves + exploration/RPE: still no learning** → **`v1.3` leak-free multi-seed replication + Stage1 30 seeds** → **`v1.4` Stage1.5: paired MBON state is more separable (controls also drift; still not game learning)** → **`v1.5` Stage1.6: DN readout negative, the KC→MBON line stops** → **`v1.6` new target MBON→DN + single-DN scan + single-channel minimal loop: all negative, learning line paused** → **`v1.7` repository cleanup: deleted 164 zero-byte logs, restored the missing evidence log, fixed lint and doc typos**.
+`v0.1` snapshot → `v0.2` cleanup → `v0.3` dashboard → `v0.4` 3D point cloud → `v0.5` live SSE → `v0.6` controls (negative result) → `v0.7` real-game reruns / ablations / Hard → `v0.8` duration fix + real no-brain baseline → `v0.9` 3+3 post-fix runs → `v0.10` boss Mul fix → `v0.11` airborne rule → `v0.12` A/B, default off + Easy → **`v1.0` docs / repo cleanup + story + video plan** → **`v1.1` (`learning` branch) learning attempt: KC→MBON three-factor plasticity, negative result** → **`v1.2` 30-episode curves + exploration/RPE: still no learning** → **`v1.3` leak-free multi-seed replication + Stage1 30 seeds** → **`v1.4` Stage1.5: paired MBON state is more separable (controls also drift; still not game learning)** → **`v1.5` Stage1.6: DN readout negative, the KC→MBON line stops** → **`v1.6` new target MBON→DN + single-DN scan + single-channel minimal loop: all negative, learning line paused** → **`v1.7` repository cleanup: deleted 164 zero-byte logs, restored the missing evidence log, fixed lint and doc typos** → **`v1.8` same-run real-game showcase: screen + whole brain + readout + controller composed frame by frame**.
 
 (This repo is an AI-assisted vibe-coded personal log; trust the numbers and limits written in the docs.)

@@ -46,6 +46,7 @@
 
 **已有（仓库里）**
 
+- `docs/visualization/showcase/real_game_showcase.mp4`（v1.8，2560×1440 / 30 fps / 120.8 s：同一局真游戏屏幕 + 全脑 + 解码器 + 手柄；poster 与 record 也在同目录）
 - `docs/visualization/dashboard.mp4`（40.5 s / 1600×900 / 30 fps，含 dashboard 全片）与 `dashboard_still.png`、`dashboard_preview.gif`
 - `docs/visualization/brain3d/preview.png`、`live_preview.png`；网页本身在 `docs/visualization/brain3d/`（可录屏）
 - `docs/images/`：`real_game_93s.png`、`real_game_190s.png`（第一次真游戏）
@@ -53,11 +54,10 @@
   `real_game_easy_nobrain.png`（97.35 % S）、`real_game_swap.png`（26.76 % D）等
 - 训练/消融数字都在 `docs/evidence/` 与 README
 
-**需要新录的（半天）**
+**还可补的镜头（可选）**
 
-1. OBS / 屏幕录制：一局真游戏或克隆版 + 旁边开 `http://127.0.0.1:8770/?live=1`（`--serve 8770` 的实时 3D）——最能打动非技术观众的画面。
-2. 3D 点云网页在浏览器里的一段：慢慢转、拖时间轴到最活跃的一秒。
-3. 打开 README 的镜头（可选）。
+1. 3D 点云网页在浏览器里的一段：慢慢转、拖时间轴到最活跃的一秒（也可以从 showcase 右上角裁）。
+2. 打开 README 的镜头（可选）。
 
 **音乐**：不要用 Muse Dash 原曲（版权）。用克隆版自带的 `clone/audio/tutorial.wav`（程序生成、自有）或免版权 BGM。
 **数字图表**：用 PPT / matplotlib 做 3 张大柱状图（正常 vs 无脑 vs 重训；真游戏 脑 vs 无脑）。
