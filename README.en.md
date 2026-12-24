@@ -11,7 +11,7 @@
 >
 > Most of the detailed docs are in Chinese; this README is a complete English version of the front page.
 
-## Numbers at a glance (mostly 1–6 runs; learning curves 30 each)
+## Numbers at a glance (mostly 1–6 runs; learning curves 30 each; v1.3 is offline, 10 seeds)
 
 | Experiment | Result |
 |---|---|
@@ -26,6 +26,7 @@
 | Current default config v0.12 | Hard 3 runs 85.22 / 89.57 / 88.48 (mean 87.76); Easy 95.88 (1 run, airborne on, dives=4) |
 | Learning attempt v1.1 · clone tutorial | Three-factor plasticity on 33,496 KC→MBON edges: swap 6 runs 31.72 % vs no-plasticity 29.58 % → did not learn; 1/3 normal clears (no-plasticity 5/5) |
 | Learning extended v1.2 · clone tutorial | swap 30-episode chain 30.66 ± 4.28 (slope −0.06/episode); plus σ=0.1 exploration noise + RPE, 30 episodes 30.78 ± 3.33 (slope +0.03) → still no learning, 0/60 cleared |
+| Replication v1.3 · offline, no threshold leakage | 10 seeds × 10 new held-out charts (782 notes): brain 90.68 ± 0.81 % vs no-brain 96.93 ± 0.07 %; paired difference −6.25 pp (95% CI −6.85…−5.65, p 2×10⁻⁹) → 0/10 seeds favour brain; Stage1 30 seeds: paired−cs_only +1.99 pp (CI 1.57–2.40) |
 
 (The v0.7 three-run numbers and the "after fix" numbers of v0.8–0.12 are separated by the hold/rapid duration bug fix; details in the evidence.)
 
@@ -64,20 +65,27 @@ into ALPN stimulation. (More detail: [closed_loop_report.md](docs/closed_loop_re
 
 Full records: [duration_fix](docs/evidence/duration_fix.md) · [boss_mul_fix](docs/evidence/boss_mul_fix.md) · [airborne_fix](docs/evidence/airborne_fix.md) · [wrapup_validation](docs/evidence/wrapup_validation.md)
 
-## Learning attempt (v1.1–v1.2, negative result)
+## Learning attempt (v1.1–v1.3, negative result)
 
 After v1.0, the `learning` branch added **optional** three-factor plasticity on just 33,496 KC→MBON
 edges: eligibility `e ← 0.99·e + pre·post`, a weight update only when DA arrives
 (`w += η·da·e`, η=0.01, clamped to 0.05–4×w0); DA comes from clone Perfect/Great/Miss (+1/0/−1)
 and rapid completion (±0.5).
 
-- **Stage 1 (conditioning without a game)**: paired |Δw|₁ = 10,248, cs_only = 0, unpaired = 3,979;
-  but the MBON spike-count change is only paired +0.63 ± 1.28 % (3 seeds) → mechanism signal, behaviour not significant.
+- **Stage 1 (conditioning without a game)**: in v1.1's 3 seeds paired |Δw|₁ = 10,248, cs_only = 0,
+  unpaired = 3,979; the MBON spike-count change was +0.63 ± 1.28 % (not significant then).
+  **v1.3 extended this to 30 seeds**: paired +1.67 ± 1.01 %, cs_only −0.31 %, unpaired +0.72 %;
+  paired−cs_only = +1.99 pp (95% CI 1.57–2.40, p 1.1×10⁻¹⁰) → a real but small behavioural-readout signal for pairing.
 - **Stage 2 (clone tutorial, swapped input)**: 6 plasticity runs 31.72 ± 3.39 vs 29.58 ± 5.45 no-plasticity (all failed);
   random-DA control 33.0; normal input + plasticity 1/3 cleared vs 5/5 no-plasticity → **it did not learn**.
 - **v1.2 longer run + exploration**: 30 chained swap episodes 30.66 ± 4.28 (slope −0.057/episode, t −0.62, 0/30 cleared);
   another 30 with σ=0.1 exploration noise + RPE (α=0.05) gave 30.78 ± 3.33 (slope +0.029, t 0.41, 0/30 cleared),
   vs 29.58 ± 5.45 no-plasticity → **still did not learn** (all 60 had 16 Miss).
+- **v1.3 replication**: thresholds are now selected on validation chart `random_3` only, and 10 readout
+  seeds × 10 new held-out charts (782 notes) were evaluated: brain 90.68 ± 0.81 % vs no-brain
+  96.93 ± 0.07 %; paired per-seed difference −6.25 pp (95% CI −6.85…−5.65), with brain better in
+  0/10 seeds and 0/10 charts → "no-brain is better" is neither threshold leakage nor a lucky seed.
+  This is an **offline note-level** metric, not the game-result accuracy; see [replication_v13.md](docs/evidence/replication_v13.md).
 - Off by default (`--plasticity` opt-in; `--plastic-load/--plastic-save` continue a snapshot across runs).
   Details: [learning.md](docs/evidence/learning.md) · raw logs: [docs/evidence/learning/](docs/evidence/learning/).
 
@@ -165,8 +173,8 @@ Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
 
 - **Not "a fly learned to play"**: the connectome is frozen by default; what is trained is the input encoding and the readout (behaviour-cloned from a rule bot); v1.1–v1.2 plasticity did not learn either.
 - **Not "the connectome is necessary"**: the no-brain baseline is better; retraining after rewiring recovers (see [controls.md](docs/evidence/controls.md)).
-- ⚠️ Small real-game samples (1–4 runs); the learning curves have 30 runs each but are single-seed chains; Poisson noise; no significance tests.
-- ⚠️ Thresholds and chord-alignment parameters were tuned on the tutorial trace (mild test-set leakage); the readout was trained on only 4 random charts.
+- ⚠️ Small real-game samples (1–4 runs); the learning curves have 30 runs each but are single-seed chains; Poisson noise. v1.3 adds a 10-seed × 11-chart offline readout replication and a 30-seed Stage1 with CIs; closed-loop and real-game results still have no significance tests.
+- ⚠️ v1.0's closed-loop thresholds and chord-alignment parameters were tuned on the tutorial trace (mild test-set leakage); v1.3 selects thresholds on validation only, but only for the offline evaluation. The readout was trained on only 4 random charts.
 - ⚠️ The clone is a lab bench with its own rules (judging / HP / scoring are custom) and differs from real Muse Dash; judge windows were never cross-checked.
 - ⚠️ Real game: one song only (Heart Message), two difficulties; the rapid `dur = lp_cnt×50 ms` is inferred.
 - ⚠️ The result screen's PERFECT/GREAT/MISS counts do not match the `[JUDGE]` logs (we cite them separately: screen for accuracy/score, logs for distribution).
@@ -186,6 +194,6 @@ Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
 
 The public repo starts at **v1.0** (a single initial commit). v0.1–v0.12 below are local development records (old history not uploaded).
 
-`v0.1` snapshot → `v0.2` cleanup → `v0.3` dashboard → `v0.4` 3D point cloud → `v0.5` live SSE → `v0.6` controls (negative result) → `v0.7` real-game reruns / ablations / Hard → `v0.8` duration fix + real no-brain baseline → `v0.9` 3+3 post-fix runs → `v0.10` boss Mul fix → `v0.11` airborne rule → `v0.12` A/B, default off + Easy → **`v1.0` docs / repo cleanup + story + video plan** → **`v1.1` (`learning` branch) learning attempt: KC→MBON three-factor plasticity, negative result** → **`v1.2` 30-episode curves + exploration/RPE: still no learning**.
+`v0.1` snapshot → `v0.2` cleanup → `v0.3` dashboard → `v0.4` 3D point cloud → `v0.5` live SSE → `v0.6` controls (negative result) → `v0.7` real-game reruns / ablations / Hard → `v0.8` duration fix + real no-brain baseline → `v0.9` 3+3 post-fix runs → `v0.10` boss Mul fix → `v0.11` airborne rule → `v0.12` A/B, default off + Easy → **`v1.0` docs / repo cleanup + story + video plan** → **`v1.1` (`learning` branch) learning attempt: KC→MBON three-factor plasticity, negative result** → **`v1.2` 30-episode curves + exploration/RPE: still no learning** → **`v1.3` leak-free multi-seed replication + Stage1 30 seeds**.
 
 (This repo is an AI-assisted vibe-coded personal log; trust the numbers and limits written in the docs.)

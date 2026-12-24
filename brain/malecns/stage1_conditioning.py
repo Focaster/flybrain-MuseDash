@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from scipy import stats
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -81,6 +82,29 @@ def run_one(mode, seed, trials, eta, decay, device="cuda"):
     return out
 
 
+def mean_ci(values):
+    n = len(values)
+    mean = float(np.mean(values))
+    sd = float(np.std(values, ddof=1)) if n > 1 else 0.0
+    half = float(stats.t.ppf(0.975, n - 1) * sd / np.sqrt(n)) if n > 1 else 0.0
+    return {"n": n, "mean": mean, "sd": sd, "ci95": [mean - half, mean + half]}
+
+
+def paired_contrast(rows, a, b, key):
+    """Paired (same seed) difference a - b across seeds, with two-sided t CI."""
+    va = {r["seed"]: r[key] for r in rows if r["mode"] == a}
+    vb = {r["seed"]: r[key] for r in rows if r["mode"] == b}
+    seeds = sorted(set(va) & set(vb))
+    d = np.array([va[s] - vb[s] for s in seeds], dtype=float)
+    m = mean_ci(d)
+    if m["sd"] == 0:
+        m.update({"t": None, "p": None})
+    else:
+        tt = stats.ttest_rel([va[s] for s in seeds], [vb[s] for s in seeds])
+        m.update({"t": float(tt.statistic), "p": float(tt.pvalue)})
+    return m
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
@@ -102,14 +126,25 @@ def main():
                                   if len(rr) > 1 else 0.0,
             "dw_abs_sum_mean": float(np.mean([r["dw_abs_sum"] for r in rr])),
         }
+        if len(rr) > 1:
+            summary[m]["mbon_change_pct"] = mean_ci([r["mbon_change_pct"] for r in rr])
+            summary[m]["dw_abs_sum"] = mean_ci([r["dw_abs_sum"] for r in rr])
+    contrasts = {}
+    for key in ("mbon_change_pct", "dw_abs_sum"):
+        contrasts[key] = {
+            "paired_minus_cs_only": paired_contrast(rows, "paired", "cs_only", key),
+            "paired_minus_unpaired": paired_contrast(rows, "paired", "unpaired", key),
+        }
     out = {"config": {"seeds": args.seeds, "trials": args.trials, "eta": args.eta,
                       "decay": args.decay, "cs": "left tap ALPN group, 340Hz, 200ms",
                       "rest_ms": 600, "pre_probes": PRE_PROBES,
                       "habituation": HABITUATION},
-           "rows": rows, "summary": summary, "elapsed_s": round(time.time() - t0, 1)}
+           "rows": rows, "summary": summary, "contrasts": contrasts,
+           "elapsed_s": round(time.time() - t0, 1)}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2), flush=True)
+    print(json.dumps(contrasts, indent=2), flush=True)
     print(f"wrote {args.out} ({time.time()-t0:.0f}s)", flush=True)
 
 

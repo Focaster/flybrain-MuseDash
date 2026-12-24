@@ -7,7 +7,7 @@
 | 完全不懂代码，想听人话版的故事 | [story.md](story.md) |
 | 项目现在能说什么、不能说什么 | [../README.md](../README.md) 的「诚实边界」；[evidence/](evidence/) |
 | 完整技术报告（v0.1–v0.5 阶段） | [closed_loop_report.md](closed_loop_report.md) |
-| 后面对照 & 真游戏实验（v0.6–v0.12） | 下表 + [evidence/](evidence/) |
+| 后面对照、真游戏实验、学习与复现（v0.6–v1.3） | 下表 + [evidence/](evidence/) |
 | 怎么拍视频 | [video_plan.md](video_plan.md) |
 | 可视化（dashboard / 3D 点云 / 实时网页） | [visualization/README.md](visualization/README.md) · [visualization/brain3d/README.md](visualization/brain3d/README.md) |
 | 截图 | [images/](images/) |
@@ -23,6 +23,7 @@
 | [airborne_fix.md](evidence/airborne_fix.md) | v0.11 | 滞空 0.46 s 规则的状态机（后来 A/B 无收益 → 默认关） |
 | [wrapup_validation.md](evidence/wrapup_validation.md) | v0.12 | airborne A/B（87.18 vs 87.76 → 默认关）；easy 修后 95.88 % S |
 | [learning.md](evidence/learning.md) | v1.1–v1.2 | **负面结论**：KC→MBON 33,496 边三因子可塑性（Stage1 机制 + Stage2 clone 31.72 vs 29.58；v1.2 30 局曲线 30.66、探索+RPE 30.78 → 没学会） |
+| [replication_v13.md](evidence/replication_v13.md) | v1.3 | 无阈值泄漏的 10 seeds × 10 新 held-out 谱复现：脑 90.68 ± 0.81 % vs 无脑 96.93 ± 0.07 %（0/10 seeds 脑更好）；Stage1 扩到 30 seeds，paired−cs_only +1.99 pp（CI 1.57–2.40） |
 
 `evidence/real_game_20261221/` 是 2026-12-21 真游戏那一批的**原始日志**：
 

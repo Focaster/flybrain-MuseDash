@@ -9,6 +9,7 @@
 - `airborne_fix.md` — v0.11：空中滞空状态机
 - `wrapup_validation.md` — v0.12：airborne A/B、easy 修后补跑
 - `learning.md` — v1.1–v1.2：KC→MBON 三因子可塑性（Stage1 机制，Stage2 clone 负结果；v1.2 30 局曲线 + 探索/RPE；原始日志 `learning/stage2/` 与 `learning/curve30/`）
+- `replication_v13.md` — v1.3：无阈值泄漏的 10-seed × 10 新 held-out 谱离线复现（`learning/replicate_eval.json`）+ Stage1 30 seeds 置信区间（`learning/stage1_conditioning_30.json`）
 - `real_game_20261221/` — 2026-12-21 真游戏实验的原始 stdout 与汇总
 
 ## real_game_20261221/ 文件命名

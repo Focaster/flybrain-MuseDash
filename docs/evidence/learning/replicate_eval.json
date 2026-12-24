@@ -1,0 +1,2043 @@
+{
+ "protocol": {
+  "script": "brain/malecns/replicate_eval.py",
+  "readout_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "heldout_generator_seeds": [
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110
+  ],
+  "test_charts": [
+   "tutorial",
+   "random_101",
+   "random_102",
+   "random_103",
+   "random_104",
+   "random_105",
+   "random_106",
+   "random_107",
+   "random_108",
+   "random_109",
+   "random_110"
+  ],
+  "train_charts": [
+   "random_1",
+   "random_2",
+   "random_4",
+   "random_5"
+  ],
+  "validation_chart": "random_3",
+  "thresholds": "per-head frame-F1 maximizer on random_3 only (19-point grid)",
+  "epochs": 40,
+  "batch_size": 256,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "weighted_accuracy": "(perfect + 0.7*great) / n (train_decoder.grade_note_abs)",
+  "note": "Offline note-level replication; the brain noise seed stays 11 as in train_decoder.simulate, so seeds vary readout init + training only."
+ },
+ "conditions": {
+  "brain": {
+   "runs": [
+    {
+     "seed": 0,
+     "thresholds": [
+      0.15,
+      0.05,
+      0.1
+     ],
+     "val_f1": [
+      0.8549222797927462,
+      0.8622448979591837,
+      0.7669452181987001
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 59,
+       "great": 8,
+       "miss": 7,
+       "weighted_accuracy_pct": 87.297
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 67,
+       "great": 10,
+       "miss": 3,
+       "weighted_accuracy_pct": 92.5
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 61,
+       "great": 11,
+       "miss": 5,
+       "weighted_accuracy_pct": 89.221
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 65,
+       "great": 6,
+       "miss": 6,
+       "weighted_accuracy_pct": 89.87
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 71,
+       "great": 6,
+       "miss": 7,
+       "weighted_accuracy_pct": 89.524
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 60,
+       "great": 8,
+       "miss": 3,
+       "weighted_accuracy_pct": 92.394
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 60,
+       "great": 9,
+       "miss": 8,
+       "weighted_accuracy_pct": 86.104
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 61,
+       "great": 13,
+       "miss": 3,
+       "weighted_accuracy_pct": 91.039
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 68,
+       "great": 10,
+       "miss": 3,
+       "weighted_accuracy_pct": 92.593
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 62,
+       "great": 9,
+       "miss": 6,
+       "weighted_accuracy_pct": 88.701
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 67,
+       "great": 9,
+       "miss": 5,
+       "weighted_accuracy_pct": 90.494
+      }
+     },
+     "heldout_mean_weighted": 90.244,
+     "tutorial_weighted": 87.297
+    },
+    {
+     "seed": 1,
+     "thresholds": [
+      0.9,
+      0.49999999999999994,
+      0.05
+     ],
+     "val_f1": [
+      0.8421052631578947,
+      0.8635235732009926,
+      0.7933271547729379
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 61,
+       "great": 10,
+       "miss": 3,
+       "weighted_accuracy_pct": 91.892
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 69,
+       "great": 7,
+       "miss": 4,
+       "weighted_accuracy_pct": 92.375
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 64,
+       "great": 10,
+       "miss": 3,
+       "weighted_accuracy_pct": 92.208
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 67,
+       "great": 2,
+       "miss": 8,
+       "weighted_accuracy_pct": 88.831
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 68,
+       "great": 9,
+       "miss": 7,
+       "weighted_accuracy_pct": 88.452
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 60,
+       "great": 8,
+       "miss": 3,
+       "weighted_accuracy_pct": 92.394
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 65,
+       "great": 8,
+       "miss": 4,
+       "weighted_accuracy_pct": 91.688
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 61,
+       "great": 11,
+       "miss": 5,
+       "weighted_accuracy_pct": 89.221
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 69,
+       "great": 10,
+       "miss": 2,
+       "weighted_accuracy_pct": 93.827
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 67,
+       "great": 7,
+       "miss": 3,
+       "weighted_accuracy_pct": 93.377
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 67,
+       "great": 7,
+       "miss": 7,
+       "weighted_accuracy_pct": 88.765
+      }
+     },
+     "heldout_mean_weighted": 91.1138,
+     "tutorial_weighted": 91.892
+    },
+    {
+     "seed": 2,
+     "thresholds": [
+      0.7,
+      0.05,
+      0.05
+     ],
+     "val_f1": [
+      0.8707124010554089,
+      0.8527918781725888,
+      0.8
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 59,
+       "great": 6,
+       "miss": 9,
+       "weighted_accuracy_pct": 85.405
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 66,
+       "great": 8,
+       "miss": 6,
+       "weighted_accuracy_pct": 89.5
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 63,
+       "great": 9,
+       "miss": 5,
+       "weighted_accuracy_pct": 90.0
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 66,
+       "great": 3,
+       "miss": 8,
+       "weighted_accuracy_pct": 88.442
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 71,
+       "great": 5,
+       "miss": 8,
+       "weighted_accuracy_pct": 88.69
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 62,
+       "great": 7,
+       "miss": 2,
+       "weighted_accuracy_pct": 94.225
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 62,
+       "great": 7,
+       "miss": 8,
+       "weighted_accuracy_pct": 86.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 61,
+       "great": 12,
+       "miss": 4,
+       "weighted_accuracy_pct": 90.13
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 67,
+       "great": 10,
+       "miss": 4,
+       "weighted_accuracy_pct": 91.358
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 63,
+       "great": 8,
+       "miss": 6,
+       "weighted_accuracy_pct": 89.091
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 66,
+       "great": 7,
+       "miss": 8,
+       "weighted_accuracy_pct": 87.531
+      }
+     },
+     "heldout_mean_weighted": 89.585,
+     "tutorial_weighted": 85.405
+    },
+    {
+     "seed": 3,
+     "thresholds": [
+      0.9,
+      0.15,
+      0.1
+     ],
+     "val_f1": [
+      0.8206388206388207,
+      0.871536523929471,
+      0.7888138862102217
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 57,
+       "great": 7,
+       "miss": 10,
+       "weighted_accuracy_pct": 83.649
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 69,
+       "great": 6,
+       "miss": 5,
+       "weighted_accuracy_pct": 91.5
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 63,
+       "great": 9,
+       "miss": 5,
+       "weighted_accuracy_pct": 90.0
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 67,
+       "great": 4,
+       "miss": 6,
+       "weighted_accuracy_pct": 90.649
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 73,
+       "great": 4,
+       "miss": 7,
+       "weighted_accuracy_pct": 90.238
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 59,
+       "great": 9,
+       "miss": 3,
+       "weighted_accuracy_pct": 91.972
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 62,
+       "great": 7,
+       "miss": 8,
+       "weighted_accuracy_pct": 86.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 61,
+       "great": 15,
+       "miss": 1,
+       "weighted_accuracy_pct": 92.857
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 70,
+       "great": 11,
+       "miss": 0,
+       "weighted_accuracy_pct": 95.926
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 65,
+       "great": 6,
+       "miss": 6,
+       "weighted_accuracy_pct": 89.87
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 67,
+       "great": 5,
+       "miss": 9,
+       "weighted_accuracy_pct": 87.037
+      }
+     },
+     "heldout_mean_weighted": 90.6932,
+     "tutorial_weighted": 83.649
+    },
+    {
+     "seed": 4,
+     "thresholds": [
+      0.9,
+      0.85,
+      0.2
+     ],
+     "val_f1": [
+      0.8115942028985508,
+      0.8337129840546698,
+      0.772093023255814
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 59,
+       "great": 10,
+       "miss": 5,
+       "weighted_accuracy_pct": 89.189
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 70,
+       "great": 6,
+       "miss": 4,
+       "weighted_accuracy_pct": 92.75
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 61,
+       "great": 10,
+       "miss": 6,
+       "weighted_accuracy_pct": 88.312
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 65,
+       "great": 6,
+       "miss": 6,
+       "weighted_accuracy_pct": 89.87
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 70,
+       "great": 7,
+       "miss": 7,
+       "weighted_accuracy_pct": 89.167
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 60,
+       "great": 9,
+       "miss": 2,
+       "weighted_accuracy_pct": 93.38
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 62,
+       "great": 9,
+       "miss": 6,
+       "weighted_accuracy_pct": 88.701
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 64,
+       "great": 11,
+       "miss": 2,
+       "weighted_accuracy_pct": 93.117
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 67,
+       "great": 12,
+       "miss": 2,
+       "weighted_accuracy_pct": 93.086
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 63,
+       "great": 11,
+       "miss": 3,
+       "weighted_accuracy_pct": 91.818
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 67,
+       "great": 10,
+       "miss": 4,
+       "weighted_accuracy_pct": 91.358
+      }
+     },
+     "heldout_mean_weighted": 91.1559,
+     "tutorial_weighted": 89.189
+    },
+    {
+     "seed": 5,
+     "thresholds": [
+      0.9,
+      0.05,
+      0.15
+     ],
+     "val_f1": [
+      0.8444444444444444,
+      0.8668280871670703,
+      0.7887323943661971
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 56,
+       "great": 7,
+       "miss": 11,
+       "weighted_accuracy_pct": 82.297
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 71,
+       "great": 6,
+       "miss": 3,
+       "weighted_accuracy_pct": 94.0
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 60,
+       "great": 10,
+       "miss": 7,
+       "weighted_accuracy_pct": 87.013
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 66,
+       "great": 4,
+       "miss": 7,
+       "weighted_accuracy_pct": 89.351
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 72,
+       "great": 6,
+       "miss": 6,
+       "weighted_accuracy_pct": 90.714
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 59,
+       "great": 10,
+       "miss": 2,
+       "weighted_accuracy_pct": 92.958
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 65,
+       "great": 7,
+       "miss": 5,
+       "weighted_accuracy_pct": 90.779
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 59,
+       "great": 15,
+       "miss": 3,
+       "weighted_accuracy_pct": 90.26
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 68,
+       "great": 11,
+       "miss": 2,
+       "weighted_accuracy_pct": 93.457
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 61,
+       "great": 11,
+       "miss": 5,
+       "weighted_accuracy_pct": 89.221
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 67,
+       "great": 4,
+       "miss": 10,
+       "weighted_accuracy_pct": 86.173
+      }
+     },
+     "heldout_mean_weighted": 90.3926,
+     "tutorial_weighted": 82.297
+    },
+    {
+     "seed": 6,
+     "thresholds": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "val_f1": [
+      0.8563829787234043,
+      0.8585858585858586,
+      0.7973484848484849
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 56,
+       "great": 9,
+       "miss": 9,
+       "weighted_accuracy_pct": 84.189
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 66,
+       "great": 7,
+       "miss": 7,
+       "weighted_accuracy_pct": 88.625
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 62,
+       "great": 10,
+       "miss": 5,
+       "weighted_accuracy_pct": 89.61
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 65,
+       "great": 5,
+       "miss": 7,
+       "weighted_accuracy_pct": 88.961
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 70,
+       "great": 6,
+       "miss": 8,
+       "weighted_accuracy_pct": 88.333
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 59,
+       "great": 8,
+       "miss": 4,
+       "weighted_accuracy_pct": 90.986
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 61,
+       "great": 9,
+       "miss": 7,
+       "weighted_accuracy_pct": 87.403
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 61,
+       "great": 13,
+       "miss": 3,
+       "weighted_accuracy_pct": 91.039
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 65,
+       "great": 11,
+       "miss": 5,
+       "weighted_accuracy_pct": 89.753
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 63,
+       "great": 7,
+       "miss": 7,
+       "weighted_accuracy_pct": 88.182
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 67,
+       "great": 9,
+       "miss": 5,
+       "weighted_accuracy_pct": 90.494
+      }
+     },
+     "heldout_mean_weighted": 89.3386,
+     "tutorial_weighted": 84.189
+    },
+    {
+     "seed": 7,
+     "thresholds": [
+      0.6,
+      0.3,
+      0.15
+     ],
+     "val_f1": [
+      0.8452088452088452,
+      0.8646080760095012,
+      0.789423984891407
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 57,
+       "great": 8,
+       "miss": 9,
+       "weighted_accuracy_pct": 84.595
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 70,
+       "great": 6,
+       "miss": 4,
+       "weighted_accuracy_pct": 92.75
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 64,
+       "great": 9,
+       "miss": 4,
+       "weighted_accuracy_pct": 91.299
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 67,
+       "great": 2,
+       "miss": 8,
+       "weighted_accuracy_pct": 88.831
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 73,
+       "great": 6,
+       "miss": 5,
+       "weighted_accuracy_pct": 91.905
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 64,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.042
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 64,
+       "great": 7,
+       "miss": 6,
+       "weighted_accuracy_pct": 89.481
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 61,
+       "great": 14,
+       "miss": 2,
+       "weighted_accuracy_pct": 91.948
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 66,
+       "great": 11,
+       "miss": 4,
+       "weighted_accuracy_pct": 90.988
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 63,
+       "great": 10,
+       "miss": 4,
+       "weighted_accuracy_pct": 90.909
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 69,
+       "great": 6,
+       "miss": 6,
+       "weighted_accuracy_pct": 90.37
+      }
+     },
+     "heldout_mean_weighted": 91.5523,
+     "tutorial_weighted": 84.595
+    },
+    {
+     "seed": 8,
+     "thresholds": [
+      0.95,
+      0.95,
+      0.05
+     ],
+     "val_f1": [
+      0.7510917030567685,
+      0.8311111111111111,
+      0.7843833185448092
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 61,
+       "great": 8,
+       "miss": 5,
+       "weighted_accuracy_pct": 90.0
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 69,
+       "great": 8,
+       "miss": 3,
+       "weighted_accuracy_pct": 93.25
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 61,
+       "great": 13,
+       "miss": 3,
+       "weighted_accuracy_pct": 91.039
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 67,
+       "great": 4,
+       "miss": 6,
+       "weighted_accuracy_pct": 90.649
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 70,
+       "great": 7,
+       "miss": 7,
+       "weighted_accuracy_pct": 89.167
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 62,
+       "great": 7,
+       "miss": 2,
+       "weighted_accuracy_pct": 94.225
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 63,
+       "great": 9,
+       "miss": 5,
+       "weighted_accuracy_pct": 90.0
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 61,
+       "great": 13,
+       "miss": 3,
+       "weighted_accuracy_pct": 91.039
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 70,
+       "great": 10,
+       "miss": 1,
+       "weighted_accuracy_pct": 95.062
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 65,
+       "great": 10,
+       "miss": 2,
+       "weighted_accuracy_pct": 93.506
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 68,
+       "great": 8,
+       "miss": 5,
+       "weighted_accuracy_pct": 90.864
+      }
+     },
+     "heldout_mean_weighted": 91.8801,
+     "tutorial_weighted": 90.0
+    },
+    {
+     "seed": 9,
+     "thresholds": [
+      0.9,
+      0.95,
+      0.05
+     ],
+     "val_f1": [
+      0.8246913580246914,
+      0.8528678304239401,
+      0.8060768543342269
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 60,
+       "great": 8,
+       "miss": 6,
+       "weighted_accuracy_pct": 88.649
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 70,
+       "great": 8,
+       "miss": 2,
+       "weighted_accuracy_pct": 94.5
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 61,
+       "great": 9,
+       "miss": 7,
+       "weighted_accuracy_pct": 87.403
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 65,
+       "great": 4,
+       "miss": 8,
+       "weighted_accuracy_pct": 88.052
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 72,
+       "great": 6,
+       "miss": 6,
+       "weighted_accuracy_pct": 90.714
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 59,
+       "great": 9,
+       "miss": 3,
+       "weighted_accuracy_pct": 91.972
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 63,
+       "great": 8,
+       "miss": 6,
+       "weighted_accuracy_pct": 89.091
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 62,
+       "great": 13,
+       "miss": 2,
+       "weighted_accuracy_pct": 92.338
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 70,
+       "great": 10,
+       "miss": 1,
+       "weighted_accuracy_pct": 95.062
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 62,
+       "great": 10,
+       "miss": 5,
+       "weighted_accuracy_pct": 89.61
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 66,
+       "great": 9,
+       "miss": 6,
+       "weighted_accuracy_pct": 89.259
+      }
+     },
+     "heldout_mean_weighted": 90.8001,
+     "tutorial_weighted": 88.649
+    }
+   ],
+   "heldout_seed_mean": 90.676,
+   "heldout_seed_sd": 0.81,
+   "heldout_seed_min": 89.339,
+   "heldout_seed_max": 91.88,
+   "tutorial_seed_mean": 86.716
+  },
+  "nobrain": {
+   "runs": [
+    {
+     "seed": 0,
+     "thresholds": [
+      0.05,
+      0.7999999999999999,
+      0.6
+     ],
+     "val_f1": [
+      0.9765013054830287,
+      0.9609756097560975,
+      0.9848078641644326
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 70,
+       "great": 4,
+       "miss": 0,
+       "weighted_accuracy_pct": 98.378
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 73,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.375
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 71,
+       "great": 6,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.662
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 77,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.5
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 64,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.042
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 70,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.273
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 73,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.037
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 71,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.296
+      }
+     },
+     "heldout_mean_weighted": 96.9276,
+     "tutorial_weighted": 98.378
+    },
+    {
+     "seed": 1,
+     "thresholds": [
+      0.05,
+      0.2,
+      0.9
+     ],
+     "val_f1": [
+      0.9765013054830287,
+      0.9586374695863747,
+      0.9865711727842436
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 70,
+       "great": 4,
+       "miss": 0,
+       "weighted_accuracy_pct": 98.378
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 73,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.375
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 71,
+       "great": 6,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.662
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 77,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.5
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 64,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.042
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 70,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.273
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 73,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.037
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 71,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.296
+      }
+     },
+     "heldout_mean_weighted": 96.9276,
+     "tutorial_weighted": 98.378
+    },
+    {
+     "seed": 2,
+     "thresholds": [
+      0.9,
+      0.5499999999999999,
+      0.85
+     ],
+     "val_f1": [
+      0.9765013054830287,
+      0.9611650485436893,
+      0.9865711727842436
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 70,
+       "great": 4,
+       "miss": 0,
+       "weighted_accuracy_pct": 98.378
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 73,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.375
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 71,
+       "great": 6,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.662
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 77,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.5
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 64,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.042
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 70,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.273
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 73,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.037
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 71,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.296
+      }
+     },
+     "heldout_mean_weighted": 97.0055,
+     "tutorial_weighted": 98.378
+    },
+    {
+     "seed": 3,
+     "thresholds": [
+      0.05,
+      0.75,
+      0.95
+     ],
+     "val_f1": [
+      0.9765013054830287,
+      0.9586374695863747,
+      0.9856887298747764
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 70,
+       "great": 4,
+       "miss": 0,
+       "weighted_accuracy_pct": 98.378
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 73,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.375
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 71,
+       "great": 6,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.662
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 77,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.5
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 64,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.042
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 70,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.273
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 73,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.037
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 71,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.296
+      }
+     },
+     "heldout_mean_weighted": 96.9276,
+     "tutorial_weighted": 98.378
+    },
+    {
+     "seed": 4,
+     "thresholds": [
+      0.15,
+      0.95,
+      0.7999999999999999
+     ],
+     "val_f1": [
+      0.9765013054830287,
+      0.9609756097560975,
+      0.9830508474576272
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 70,
+       "great": 4,
+       "miss": 0,
+       "weighted_accuracy_pct": 98.378
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 73,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.375
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 71,
+       "great": 6,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.662
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 77,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.5
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 64,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.042
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 70,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.273
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 73,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.037
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 65,
+       "great": 11,
+       "miss": 1,
+       "weighted_accuracy_pct": 94.416
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 71,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.296
+      }
+     },
+     "heldout_mean_weighted": 96.7588,
+     "tutorial_weighted": 98.378
+    },
+    {
+     "seed": 5,
+     "thresholds": [
+      0.25,
+      0.05,
+      0.9
+     ],
+     "val_f1": [
+      0.9765013054830287,
+      0.9588377723970944,
+      0.9865470852017937
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 70,
+       "great": 4,
+       "miss": 0,
+       "weighted_accuracy_pct": 98.378
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 73,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.375
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 71,
+       "great": 6,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.662
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 77,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.5
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 64,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.042
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 70,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.273
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 73,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.037
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 71,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.296
+      }
+     },
+     "heldout_mean_weighted": 97.0055,
+     "tutorial_weighted": 98.378
+    },
+    {
+     "seed": 6,
+     "thresholds": [
+      0.05,
+      0.5499999999999999,
+      0.95
+     ],
+     "val_f1": [
+      0.9765013054830287,
+      0.9609756097560975,
+      0.9848078641644326
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 70,
+       "great": 4,
+       "miss": 0,
+       "weighted_accuracy_pct": 98.378
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 73,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.375
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 71,
+       "great": 6,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.662
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 77,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.5
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 64,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.042
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 70,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.273
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 73,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.037
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 71,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.296
+      }
+     },
+     "heldout_mean_weighted": 96.9276,
+     "tutorial_weighted": 98.378
+    },
+    {
+     "seed": 7,
+     "thresholds": [
+      0.05,
+      0.39999999999999997,
+      0.65
+     ],
+     "val_f1": [
+      0.9765013054830287,
+      0.9609756097560975,
+      0.9847533632286996
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 70,
+       "great": 4,
+       "miss": 0,
+       "weighted_accuracy_pct": 98.378
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 73,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.375
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 71,
+       "great": 6,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.662
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 77,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.5
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 64,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.042
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 70,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.273
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 73,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.037
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 71,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.296
+      }
+     },
+     "heldout_mean_weighted": 96.9276,
+     "tutorial_weighted": 98.378
+    },
+    {
+     "seed": 8,
+     "thresholds": [
+      0.05,
+      0.49999999999999994,
+      0.3
+     ],
+     "val_f1": [
+      0.9765013054830287,
+      0.9609756097560975,
+      0.9830508474576272
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 70,
+       "great": 4,
+       "miss": 0,
+       "weighted_accuracy_pct": 98.378
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 73,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.375
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 71,
+       "great": 6,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.662
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 77,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.5
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 64,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.042
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 70,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.273
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 73,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.037
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 71,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.296
+      }
+     },
+     "heldout_mean_weighted": 96.9276,
+     "tutorial_weighted": 98.378
+    },
+    {
+     "seed": 9,
+     "thresholds": [
+      0.3,
+      0.2,
+      0.95
+     ],
+     "val_f1": [
+      0.9765013054830287,
+      0.9586374695863747,
+      0.9865470852017937
+     ],
+     "charts": {
+      "tutorial": {
+       "n": 74,
+       "perfect": 70,
+       "great": 4,
+       "miss": 0,
+       "weighted_accuracy_pct": 98.378
+      },
+      "random_101": {
+       "n": 80,
+       "perfect": 73,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.375
+      },
+      "random_102": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_103": {
+       "n": 77,
+       "perfect": 71,
+       "great": 6,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.662
+      },
+      "random_104": {
+       "n": 84,
+       "perfect": 77,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.5
+      },
+      "random_105": {
+       "n": 71,
+       "perfect": 64,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.042
+      },
+      "random_106": {
+       "n": 77,
+       "perfect": 69,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.883
+      },
+      "random_107": {
+       "n": 77,
+       "perfect": 70,
+       "great": 7,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.273
+      },
+      "random_108": {
+       "n": 81,
+       "perfect": 73,
+       "great": 8,
+       "miss": 0,
+       "weighted_accuracy_pct": 97.037
+      },
+      "random_109": {
+       "n": 77,
+       "perfect": 67,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.104
+      },
+      "random_110": {
+       "n": 81,
+       "perfect": 71,
+       "great": 10,
+       "miss": 0,
+       "weighted_accuracy_pct": 96.296
+      }
+     },
+     "heldout_mean_weighted": 96.9276,
+     "tutorial_weighted": 98.378
+    }
+   ],
+   "heldout_seed_mean": 96.926,
+   "heldout_seed_sd": 0.067,
+   "heldout_seed_min": 96.759,
+   "heldout_seed_max": 97.005,
+   "tutorial_seed_mean": 98.378
+  }
+ },
+ "comparison": {
+  "paired_seed_diff_mean": -6.251,
+  "paired_seed_diff_sd": 0.838,
+  "paired_seed_diff_ci95": [
+   -6.85,
+   -5.651
+  ],
+  "paired_seed_t": -23.59179337912463,
+  "paired_seed_p": 2.1062967252034933e-09,
+  "brain_better_seeds": 0,
+  "per_chart": {
+   "random_101": {
+    "brain_mean": 92.17,
+    "brain_sd": 1.85,
+    "nobrain_mean": 97.38,
+    "nobrain_sd": 0.0,
+    "diff": -5.2
+   },
+   "random_102": {
+    "brain_mean": 89.61,
+    "brain_sd": 1.68,
+    "nobrain_mean": 96.26,
+    "nobrain_sd": 0.33,
+    "diff": -6.65
+   },
+   "random_103": {
+    "brain_mean": 89.35,
+    "brain_sd": 0.89,
+    "nobrain_mean": 97.66,
+    "nobrain_sd": 0.0,
+    "diff": -8.31
+   },
+   "random_104": {
+    "brain_mean": 89.69,
+    "brain_sd": 1.17,
+    "nobrain_mean": 97.5,
+    "nobrain_sd": 0.0,
+    "diff": -7.81
+   },
+   "random_105": {
+    "brain_mean": 93.15,
+    "brain_sd": 1.7,
+    "nobrain_mean": 97.04,
+    "nobrain_sd": 0.0,
+    "diff": -3.89
+   },
+   "random_106": {
+    "brain_mean": 88.7,
+    "brain_sd": 1.85,
+    "nobrain_mean": 96.88,
+    "nobrain_sd": 0.0,
+    "diff": -8.18
+   },
+   "random_107": {
+    "brain_mean": 91.3,
+    "brain_sd": 1.26,
+    "nobrain_mean": 97.27,
+    "nobrain_sd": 0.0,
+    "diff": -5.97
+   },
+   "random_108": {
+    "brain_mean": 93.11,
+    "brain_sd": 1.98,
+    "nobrain_mean": 97.04,
+    "nobrain_sd": 0.0,
+    "diff": -3.93
+   },
+   "random_109": {
+    "brain_mean": 90.43,
+    "brain_sd": 1.9,
+    "nobrain_mean": 95.94,
+    "nobrain_sd": 0.53,
+    "diff": -5.51
+   },
+   "random_110": {
+    "brain_mean": 89.23,
+    "brain_sd": 1.79,
+    "nobrain_mean": 96.3,
+    "nobrain_sd": 0.0,
+    "diff": -7.06
+   }
+  },
+  "per_chart_diff_mean": -6.251,
+  "per_chart_diff_sd": 1.63,
+  "per_chart_brain_better": 0
+ },
+ "elapsed_s": 266.8
+}

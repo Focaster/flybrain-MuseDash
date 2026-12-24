@@ -9,7 +9,7 @@
 > 个人、AI 辅助（vibe coding）的探索记录，不是同行评审工作。
 > **先读：** [给普通人的故事](docs/story.md) · [文档索引](docs/README.md) · [视频方案](docs/video_plan.md) · [技术报告 (v0.1–v0.5)](docs/closed_loop_report.md) · [全部证据](docs/evidence/)
 
-## 数字速览（多数实验 1–6 局；学习曲线 30 局 ×2）
+## 数字速览（多数实验 1–6 局；学习曲线 30 局 ×2；v1.3 是离线 10 seeds）
 
 | 实验 | 结果 |
 |---|---|
@@ -24,6 +24,7 @@
 | 当前默认配置 v0.12 | 高手 3 局 85.22 / 89.57 / 88.48（均 87.76）；萌新 95.88（1 局，airborne 开、dives=4） |
 | 学习尝试 v1.1 · clone tutorial | KC→MBON 33,496 边三因子可塑性：swap 6 局 31.72 % vs 无塑性 29.58 % → 未学会；正常 1/3 通关（无塑性 5/5） |
 | 学习延长 v1.2 · clone tutorial | swap 30 局接续 30.66 ± 4.28（斜率 −0.06/局）；加 σ=0.1 探索噪声 + RPE 的 30 局 30.78 ± 3.33（斜率 +0.03）→ 仍 0/60 通关 |
+| 复现 v1.3 · 离线，无阈值泄漏 | 10 seeds × 10 张新 held-out 谱（782 音符）：脑 90.68 ± 0.81 % vs 无脑 96.93 ± 0.07 %；差 −6.25 pp（95% CI −6.85…−5.65，p 2×10⁻⁹）→ 0/10 seeds 脑更好；Stage1 30 seeds：paired−cs_only +1.99 pp（CI 1.57–2.40） |
 
 （v0.7 的三局和 v0.8–0.12 的「修后」数字之间修了 hold/rapid 时长的 bug；细节在 evidence。）
 
@@ -60,19 +61,25 @@
 
 详细记录：[duration_fix](docs/evidence/duration_fix.md) · [boss_mul_fix](docs/evidence/boss_mul_fix.md) · [airborne_fix](docs/evidence/airborne_fix.md) · [wrapup_validation](docs/evidence/wrapup_validation.md)
 
-## 学习尝试（v1.1–v1.2，负结果）
+## 学习尝试（v1.1–v1.3，负结果）
 
 v1.0 之后，`learning` 分支加了**可选**的三因子可塑性：只有 KC→MBON 的 33,496 条边有 eligibility
 （`e ← 0.99·e + pre·post`），收到 DA 才更新（`w += η·da·e`，η=0.01，钳位 0.05–4×w0）；
 DA 来自 clone 的 Perfect/Great/Miss（+1/0/−1）与 rapid 完成（±0.5）。
 
-- **Stage 1（无游戏条件反射）**：paired 的 |Δw|₁ = 10,248，cs_only = 0，unpaired = 3,979；
-  但 MBON spike 计数改变只有 paired +0.63 ± 1.28 %（3 seeds）→ 机制有信号，行为侧不显著。
+- **Stage 1（无游戏条件反射）**：v1.1 的 3 seeds 里 paired 的 |Δw|₁ = 10,248，cs_only = 0，
+  unpaired = 3,979；但 MBON spike 计数改变 +0.63 ± 1.28 %，当时不显著。
+  **v1.3 扩到 30 seeds**：paired +1.67 ± 1.01 %，cs_only −0.31 %，unpaired +0.72 %；
+  paired−cs_only = +1.99 pp（95% CI 1.57–2.40，p 1.1×10⁻¹⁰）→ 配对机制有真实但很小的行为读数信号。
 - **Stage 2（clone tutorial，swap 反向输入）**：6 局塑性 31.72 ± 3.39 vs 无塑性 29.58 ± 5.45（全 failed）；
   随机 DA 对照 33.0；正常输入 + 塑性 3 局 1/3 cleared vs 无塑性 5/5 → **没学会**。
 - **v1.2 延长 30 局 + 探索**：swap 接续 30 局 30.66 ± 4.28（斜率 −0.057/局，t −0.62，0/30 cleared）；
   加 σ=0.1 探索噪声 + RPE 的 30 局 30.78 ± 3.33（斜率 +0.029，t 0.41，0/30 cleared），vs 无塑性 29.58 ± 5.45 →
   **还是没学会**（60 局全 16 Miss）。
+- **v1.3 复现**：把阈值选择移到验证谱 `random_3`，用 10 个读出层 seed × 10 张新 held-out 谱
+  （782 音符）重测：脑 90.68 ± 0.81 % vs 无脑 96.93 ± 0.07 %，逐 seed 差 −6.25 pp
+  （95% CI −6.85…−5.65），0/10 seeds、0/10 谱脑更好 → 「无脑更好」不是阈值泄漏或幸运 seed。
+  这是**离线 note-level** 指标，不是游戏结算 accuracy；详见 [replication_v13.md](docs/evidence/replication_v13.md)。
 - 默认关闭（`--plasticity` opt-in；每局 `--plastic-load/--plastic-save` 可接续）。
   详见 [learning.md](docs/evidence/learning.md)，原始日志 [docs/evidence/learning/](docs/evidence/learning/)。
 
@@ -159,8 +166,8 @@ python brain/malecns/brain_clone_loop.py --source=real                    # 另�
 
 - **不是「果蝇学会了打游戏」**：默认连接组冻结，训练的是输入编码与读出层（行为克隆自规则 bot）；v1.1 的可塑性也还没学会。
 - **不是「连接组必要」**：无脑基线更好；重连后重训恢复（见 [controls.md](docs/evidence/controls.md)）。
-- ⚠️ 真游戏样本小（1–4 局）；学习曲线 30 局但仍为单 seed 链；泊松噪声；未做显著性检验。
-- ⚠️ 阈值与双押对齐参数在 tutorial trace 上调过（轻微测试集泄漏）；读出层只用 4 张随机谱训练。
+- ⚠️ 真游戏样本小（1–4 局）；学习曲线 30 局但仍为单 seed 链；泊松噪声。v1.3 的读出层复现是 10 seed × 11 谱离线评测、Stage1 是 30 seed 带 CI；闭环与真游戏仍没有显著性检验。
+- ⚠️ v1.0 的闭环阈值与双押对齐参数在 tutorial trace 上调过（轻微测试集泄漏）；v1.3 只用验证谱选阈值，但只覆盖离线评测。读出层只用 4 张随机谱训练。
 - ⚠️ 克隆版是自定规则的实验台（判定/血量/计分自定），与真 Muse Dash 不同，判定窗口未核对。
 - ⚠️ 真游戏只有一首 Heart Message、两个难度；rapid 的 `dur = lp_cnt×50 ms` 是推断。
 - ⚠️ 结算屏的 PERFECT/GREAT/MISS 计数与 [JUDGE] 日志对不上（我们分别引用：分数看屏、分布看日志）。
@@ -180,6 +187,6 @@ python brain/malecns/brain_clone_loop.py --source=real                    # 另�
 
 公开仓库从 **v1.0** 开始（单个初始提交）。下面 v0.1–v0.12 是本地开发期间的版本记录（旧历史未上传）。
 
-`v0.1` 快照 → `v0.2` 清理 → `v0.3` dashboard → `v0.4` 3D 点云 → `v0.5` SSE 实时 → `v0.6` 对照（负结果）→ `v0.7` 真游戏复跑/消融/高手 → `v0.8` 时长修复+真游戏无脑基线 → `v0.9` 修后 3+3 局 → `v0.10` boss Mul 修复 → `v0.11` 滞空规则 → `v0.12` A/B 默认关+easy → **`v1.0` 文档/仓库整理 + 故事 + 视频方案** → **`v1.1`（`learning` 分支）学习尝试：KC→MBON 三因子可塑性，负结果** → **`v1.2` 30 局曲线 + 探索/RPE：还是没学会**。
+`v0.1` 快照 → `v0.2` 清理 → `v0.3` dashboard → `v0.4` 3D 点云 → `v0.5` SSE 实时 → `v0.6` 对照（负结果）→ `v0.7` 真游戏复跑/消融/高手 → `v0.8` 时长修复+真游戏无脑基线 → `v0.9` 修后 3+3 局 → `v0.10` boss Mul 修复 → `v0.11` 滞空规则 → `v0.12` A/B 默认关+easy → **`v1.0` 文档/仓库整理 + 故事 + 视频方案** → **`v1.1`（`learning` 分支）学习尝试：KC→MBON 三因子可塑性，负结果** → **`v1.2` 30 局曲线 + 探索/RPE：还是没学会** → **`v1.3` 无泄漏多 seed 复现 + Stage1 30 seeds**。
 
 （这个仓库是 AI 辅助的 vibe coding 个人记录；请以文档里的数字与边界为准。）

@@ -60,11 +60,16 @@
 | cs_only | −1.30 ± 1.28 | −1.12 / −0.12 / −2.65 | **0** | 0 / 0 / 0 |
 | unpaired | +0.06 ± 1.32 | +1.12 / +0.48 / −1.43 | **3,979** | 20069 / 20431 / 21372 |
 
+> **v1.3 更新（2026-12-24）**：把 Stage1 扩到 30 seeds 后，paired +1.67 ± 1.01 %，
+> cs_only −0.31 %，unpaired +0.72 %；paired−cs_only = +1.99 pp（95% CI 1.57–2.40，
+> p 1.1×10⁻¹⁰）。**所以下面“行为侧不显著”只适用于 v1.1 的 3-seed 样本**；
+> 30 seeds 的配对效应是统计显著的（但幅度很小）。详见 [replication_v13.md](replication_v13.md) 第 4 节。
+
 读法（诚实）：
 
 - **权重侧是清楚的**：`cs_only` 的 |Δw|₁ 严格为 0（没有 DA 不改权重）；paired 和 unpaired 都改了权重，
   paired 的 |Δw|₁ 约是 unpaired 的 2.6 倍 → 时间近的 eligibility 更大。这是机制「按预想生效」的正面证据。
-- **行为（MBON spike 计数）侧不显著**：paired−cs_only 的差是 1.93 个点，但 seed 间 sd 约 1.3、n=3；
+- **行为（MBON spike 计数）侧在 v1.1 的 3 seeds 里不显著**：paired−cs_only 的差是 1.93 个点，但 seed 间 sd 约 1.3、n=3；
   没有做统计检验。MBON 下游还有固定的 DN 权重（见下）→ 不能把 spike 均值变化直接当作「学会」。
 - 未作 seed 分层检验；da=0 更新只增加计数、不改权重（有单元测试）。
 

@@ -1,0 +1,42 @@
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+sim tutorial: notes=74 frames=2399 elapsed=17s
+sim random_1: notes=86 frames=2470 elapsed=31s
+sim random_2: notes=79 frames=2462 elapsed=45s
+sim random_3: notes=74 frames=2451 elapsed=59s
+sim random_4: notes=73 frames=2441 elapsed=73s
+sim random_5: notes=74 frames=2448 elapsed=88s
+sim random_101: notes=80 frames=2417 elapsed=102s
+sim random_102: notes=77 frames=2463 elapsed=116s
+sim random_103: notes=77 frames=2438 elapsed=130s
+sim random_104: notes=84 frames=2435 elapsed=144s
+sim random_105: notes=71 frames=2434 elapsed=158s
+sim random_106: notes=77 frames=2453 elapsed=172s
+sim random_107: notes=77 frames=2456 elapsed=186s
+sim random_108: notes=81 frames=2450 elapsed=200s
+sim random_109: notes=77 frames=2449 elapsed=215s
+sim random_110: notes=81 frames=2438 elapsed=229s
+PCA done (230s), var explained=0.880
+brain seed 0: heldout mean=90.24% tutorial=87.30% th=[0.15, 0.05, 0.1] (235s)
+brain seed 1: heldout mean=91.11% tutorial=91.89% th=[0.9, 0.49999999999999994, 0.05] (237s)
+brain seed 2: heldout mean=89.59% tutorial=85.41% th=[0.7, 0.05, 0.05] (239s)
+brain seed 3: heldout mean=90.69% tutorial=83.65% th=[0.9, 0.15, 0.1] (241s)
+brain seed 4: heldout mean=91.16% tutorial=89.19% th=[0.9, 0.85, 0.2] (243s)
+brain seed 5: heldout mean=90.39% tutorial=82.30% th=[0.9, 0.05, 0.15] (244s)
+brain seed 6: heldout mean=89.34% tutorial=84.19% th=[0.9, 0.05, 0.05] (246s)
+brain seed 7: heldout mean=91.55% tutorial=84.59% th=[0.6, 0.3, 0.15] (247s)
+brain seed 8: heldout mean=91.88% tutorial=90.00% th=[0.95, 0.95, 0.05] (249s)
+brain seed 9: heldout mean=90.80% tutorial=88.65% th=[0.9, 0.95, 0.05] (250s)
+nobrain seed 0: heldout mean=96.93% tutorial=98.38% th=[0.05, 0.7999999999999999, 0.6] (252s)
+nobrain seed 1: heldout mean=96.93% tutorial=98.38% th=[0.05, 0.2, 0.9] (254s)
+nobrain seed 2: heldout mean=97.01% tutorial=98.38% th=[0.9, 0.5499999999999999, 0.85] (256s)
+nobrain seed 3: heldout mean=96.93% tutorial=98.38% th=[0.05, 0.75, 0.95] (257s)
+nobrain seed 4: heldout mean=96.76% tutorial=98.38% th=[0.15, 0.95, 0.7999999999999999] (259s)
+nobrain seed 5: heldout mean=97.01% tutorial=98.38% th=[0.25, 0.05, 0.9] (260s)
+nobrain seed 6: heldout mean=96.93% tutorial=98.38% th=[0.05, 0.5499999999999999, 0.95] (262s)
+nobrain seed 7: heldout mean=96.93% tutorial=98.38% th=[0.05, 0.39999999999999997, 0.65] (264s)
+nobrain seed 8: heldout mean=96.93% tutorial=98.38% th=[0.05, 0.49999999999999994, 0.3] (265s)
+nobrain seed 9: heldout mean=96.93% tutorial=98.38% th=[0.3, 0.2, 0.95] (267s)
+saved <scratch>/repl_out\replicate_eval.json
+{"brain": 90.676, "nobrain": 96.926}
+-6.251
+done in 267s
