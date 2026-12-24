@@ -28,12 +28,13 @@
 | [stage1_readout.md](evidence/stage1_readout.md) | v1.4 | Stage1.5 离线读出：97 维 MBON 向量，balanced 留一对 paired 84.3 % vs cs_only 67.7 %、unpaired 76.3 %；paired−cs_only +16.7 pp（p .0052），但 controls 也有状态漂移；非游戏学习 |
 | [stage1_dn_readout.md](evidence/stage1_dn_readout.md) | v1.5 | Stage1.6 DN 读出（阴性）：1,314 维 DN 向量，balanced 留一对 paired 65.7 % vs cs_only 69.3 %、unpaired 76.0 %；paired−cs_only −3.7 pp（p .658）→ 配对不优于对照，KC→MBON 线停止 |
 | [stage1_mbon_dn_readout.md](evidence/stage1_mbon_dn_readout.md) | v1.6 | 换靶点 MBON→DN（151 边）30 seeds 阴性；单 DN 扫描 maxT p .903 / .298、BH<.05=0；单通道最小闭环 operant−random +1.7 pp（p .624）→ 全部阴性 |
-| [showcase_recording.md](evidence/showcase_recording.md) | v1.8 | 同一局真游戏 showcase：屏幕 + `--record-brain` 全脑 + 解码器/刺激/手柄逐帧合成；高手 94.35 % S（展示局，不改实验结论） |
+| [showcase_recording.md](evidence/showcase_recording.md) | v1.9 | 同一局真游戏 showcase（带原声）：屏幕 + `--record-brain` 全脑 + 解码器/刺激/手柄逐帧合成 + WASAPI loopback 音轨；高手 95.22 % S（展示局，不改实验结论） |
 
 **v1.7** 是仓库清理（删 164 个 0 字节日志、补回 `stage1_conditioning.log`、修 lint/文档笔误），没有新增实验数字。
 
 **v1.8** 是展示素材：把同一局真游戏（Heart Message 高手，94.35 % S）的 1920×1080 屏幕采集与
-`--record` / `--record-brain` 数据按帧合成 2560×1440 / 30 fps / 120.8 s 成片。数字属于这一局，未改实验结论。
+`--record` / `--record-brain` 数据按帧合成 2560×1440 / 30 fps 成片（无声）。
+**v1.9** 用同样的版式重录了一局（Heart Message 高手，95.22 % S）并用 WASAPI loopback 录下扬声器原声，成片 123.5 s、48 kHz 立体声；v1.8 的无声版留在 tag `v1.8`。数字属于这一局，未改实验结论。
 
 `evidence/real_game_20261221/` 是 2026-12-21 真游戏那一批的**原始日志**：
 

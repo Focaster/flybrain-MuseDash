@@ -46,7 +46,7 @@
 
 **已有（仓库里）**
 
-- `docs/visualization/showcase/real_game_showcase.mp4`（v1.8，2560×1440 / 30 fps / 120.8 s：同一局真游戏屏幕 + 全脑 + 解码器 + 手柄；poster 与 record 也在同目录）
+- `docs/visualization/showcase/real_game_showcase.mp4`（v1.9，2560×1440 / 30 fps / 123.5 s，带 WASAPI 原声：同一局真游戏屏幕 + 全脑 + 解码器 + 手柄；poster 与 record 也在同目录）
 - `docs/visualization/dashboard.mp4`（40.5 s / 1600×900 / 30 fps，含 dashboard 全片）与 `dashboard_still.png`、`dashboard_preview.gif`
 - `docs/visualization/brain3d/preview.png`、`live_preview.png`；网页本身在 `docs/visualization/brain3d/`（可录屏）
 - `docs/images/`：`real_game_93s.png`、`real_game_190s.png`（第一次真游戏）

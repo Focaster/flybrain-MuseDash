@@ -49,7 +49,7 @@
 
 ## 展示素材在哪
 
-- **同一局真游戏 showcase**（v1.8）：[visualization/showcase/real_game_showcase.mp4](visualization/showcase/real_game_showcase.mp4) · [poster](visualization/showcase/real_game_showcase_poster.png)（Heart Message 高手 94.35 % S；屏幕 + 全脑 + 解码器 + 手柄）
+- **同一局真游戏 showcase**（v1.9，带原声）：[visualization/showcase/real_game_showcase.mp4](visualization/showcase/real_game_showcase.mp4) · [poster](visualization/showcase/real_game_showcase_poster.png)（Heart Message 高手 95.22 % S；屏幕 + 全脑 + 解码器 + 手柄 + WASAPI 原声）
 - 仪表盘视频/静帧：[visualization/dashboard.mp4](visualization/dashboard.mp4) · [dashboard_still.png](visualization/dashboard_still.png)
 - 3D 点云预览：[visualization/brain3d/preview.png](visualization/brain3d/preview.png)
 - 真游戏结算屏：[images/real_game_easy_airlock.png](images/real_game_easy_airlock.png)（95.88 % S）· [images/real_game_hard_fixed.png](images/real_game_hard_fixed.png)（90.00 % S）

@@ -15,9 +15,11 @@ another run is mixed in.  The record and the video are aligned with --time-offse
 frames have a non-monotonic clock (time-to-hit jitters around music start), so the
 lookup is restricted to the monotonic suffix or the frame right before it.
 
-Output is H.264 at 2560x1440.  Audio is not recorded by this pipeline.
+Output is H.264 at 2560x1440.  Audio is not recorded by this pipeline; the v1.9
+showcase was muxed afterwards from a WASAPI-loopback recording of the same run
+(see docs/evidence/showcase_recording.md).
 
-Example (from the repository root):
+Example (from the repository root; these were the v1.8 silent render arguments):
 
   python brain/tools/render_showcase.py \
       --record ../.tmp/v18/real_v18_take2/record.npz \
@@ -26,6 +28,9 @@ Example (from the repository root):
       --game-video ../.tmp/v18/real_v18_take2/game.mp4 \
       --time-offset 10.199 --start 10.2 --end 128.0 \
       --out docs/visualization/showcase/real_game_showcase.mp4
+
+For v1.9 use --time-offset 9.459 --start 9.459 --end 130.0 on the
+.tmp/v19/real_v19_audio files, then mux audio.wav with ffmpeg.
 
 Add `--outro-image <1920x1080 result screenshot> --outro-seconds 3` to hold the
 clean result screen (captured after dismissing the achievement popups) on the
