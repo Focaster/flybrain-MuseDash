@@ -9,7 +9,7 @@
 > 个人、AI 辅助（vibe coding）的探索记录，不是同行评审工作。
 > **先读：** [给普通人的故事](docs/story.md) · [文档索引](docs/README.md) · [视频方案](docs/video_plan.md) · [技术报告 (v0.1–v0.5)](docs/closed_loop_report.md) · [全部证据](docs/evidence/)
 
-## 数字速览（多数实验 1–6 局；学习曲线 30 局 ×2；v1.3 是离线 10 seeds）
+## 数字速览（多数实验 1–6 局；学习曲线 30 局 ×2；v1.3–1.4 是离线多 seed）
 
 | 实验 | 结果 |
 |---|---|
@@ -25,6 +25,7 @@
 | 学习尝试 v1.1 · clone tutorial | KC→MBON 33,496 边三因子可塑性：swap 6 局 31.72 % vs 无塑性 29.58 % → 未学会；正常 1/3 通关（无塑性 5/5） |
 | 学习延长 v1.2 · clone tutorial | swap 30 局接续 30.66 ± 4.28（斜率 −0.06/局）；加 σ=0.1 探索噪声 + RPE 的 30 局 30.78 ± 3.33（斜率 +0.03）→ 仍 0/60 通关 |
 | 复现 v1.3 · 离线，无阈值泄漏 | 10 seeds × 10 张新 held-out 谱（782 音符）：脑 90.68 ± 0.81 % vs 无脑 96.93 ± 0.07 %；差 −6.25 pp（95% CI −6.85…−5.65，p 2×10⁻⁹）→ 0/10 seeds 脑更好；Stage1 30 seeds：paired−cs_only +1.99 pp（CI 1.57–2.40） |
+| Stage1.5 读出 v1.4 · 离线，30 seeds | 97 维 MBON 向量，平衡留一对最近质心：paired 84.3 % vs cs_only 67.7 %、unpaired 76.3 %；paired−cs_only +16.7 pp（CI 5.4–27.9，p .0052）。但两个对照也高于 ~50 % 的置换 null → 只能读出「配对额外可分」 |
 
 （v0.7 的三局和 v0.8–0.12 的「修后」数字之间修了 hold/rapid 时长的 bug；细节在 evidence。）
 
@@ -61,7 +62,7 @@
 
 详细记录：[duration_fix](docs/evidence/duration_fix.md) · [boss_mul_fix](docs/evidence/boss_mul_fix.md) · [airborne_fix](docs/evidence/airborne_fix.md) · [wrapup_validation](docs/evidence/wrapup_validation.md)
 
-## 学习尝试（v1.1–v1.3，负结果）
+## 学习尝试（v1.1–v1.4；游戏学习仍是负结果）
 
 v1.0 之后，`learning` 分支加了**可选**的三因子可塑性：只有 KC→MBON 的 33,496 条边有 eligibility
 （`e ← 0.99·e + pre·post`），收到 DA 才更新（`w += η·da·e`，η=0.01，钳位 0.05–4×w0）；
@@ -80,6 +81,11 @@ DA 来自 clone 的 Perfect/Great/Miss（+1/0/−1）与 rapid 完成（±0.5）
   （782 音符）重测：脑 90.68 ± 0.81 % vs 无脑 96.93 ± 0.07 %，逐 seed 差 −6.25 pp
   （95% CI −6.85…−5.65），0/10 seeds、0/10 谱脑更好 → 「无脑更好」不是阈值泄漏或幸运 seed。
   这是**离线 note-level** 指标，不是游戏结算 accuracy；详见 [replication_v13.md](docs/evidence/replication_v13.md)。
+- **Stage 1.5（v1.4，离线 30 seeds）**：把 Stage1 的 5+5 次 probe 留成 97 维 MBON 向量，
+  用固定欧氏最近质心分类。平衡留一对准确率 paired 84.3 %、cs_only 67.7 %、unpaired 76.3 %；
+  paired−cs_only +16.7 pp（95% CI 5.4–27.9，p .0052）→ 配对在脑状态上留下可读出的额外差异。
+  但两个对照的 97-D 状态也高于 label-permutation null（p .001）→ 重复 probe 本身也会漂移；
+  且这不等 DN 会用，更不等游戏学会。详见 [stage1_readout.md](docs/evidence/stage1_readout.md)。
 - 默认关闭（`--plasticity` opt-in；每局 `--plastic-load/--plastic-save` 可接续）。
   详见 [learning.md](docs/evidence/learning.md)，原始日志 [docs/evidence/learning/](docs/evidence/learning/)。
 
@@ -108,10 +114,12 @@ python -m http.server 8000 -d docs/visualization/brain3d     # → http://localh
 ```
 README.md
 brain/malecns/     brain.py（MaleCNS LIF 包装）· encoding.py（音符→ALPN）· decoder.py（读出层）
-                   train_decoder.py · brain_clone_loop.py（闭环客户端）· probe_*.py · fetch.py/build_graph.py
+                   train_decoder.py · brain_clone_loop.py（闭环客户端）· stage1_conditioning.py · stage1_readout.py
+                   probe_*.py · fetch.py/build_graph.py
                    decoder_model*.pt / decoder_artifacts*.npz（主模型 + 无脑/重训对照）
 brain/tools/       render_dashboard.py · build_brain3d.py · live_server.py · no_brain_baseline.py
 brain/tests/       test_core.py（8 项 CPU 单元测试）· test_plasticity.py（6 项 KC→MBON 可塑性，需数据）
+                   · test_stage1_readout.py（4 项 Stage1.5 读出检查）
 clone/             Godot 4.7 两轨音游（脚本 scripts/ · 谱面 charts/ · 33 项无头测试 tests/）
 musedash-mod/      MelonLoader mod（ReadNotesMod）· brain_adapter.py · prebuilt/ReadNotesMod.dll
 docs/              索引 docs/README.md · story.md · video_plan.md · closed_loop_report.md
@@ -173,6 +181,7 @@ python brain/malecns/brain_clone_loop.py --source=real                    # 另�
 - ⚠️ 结算屏的 PERFECT/GREAT/MISS 计数与 [JUDGE] 日志对不上（我们分别引用：分数看屏、分布看日志）。
 - ⚠️ v0.1 的 4/4 是 4 局；v0.2 清理后另跑 3 局是 2 通 1 败（同样 16 Miss，HP 0/1.6/7.6）→ 成功率不是 100%。
 - ⚠️ v1.1–v1.2 的 KC→MBON 三因子可塑性改了权重但没学会（swap 6 局 31.72 vs 无塑性 29.58；正常 1/3 cleared）；v1.2 30 局 30.66、探索 σ0.1+RPE 30.78 → 仍没学会；默认关。
+- ⚠️ v1.4 Stage1.5 只说明配对后的 MBON 状态比两个对照更可分；对照本身也高于置换零分布（重复 probe 效应），且这只是离线线性可读性，不等于 DN 用到或游戏学习。
 - ⚠️ 更完整的边界与更正见 [docs/evidence/](docs/evidence/) 与 [closed_loop_report.md](docs/closed_loop_report.md) 的「诚实边界」。
 
 ## 数据、许可与出处
@@ -187,6 +196,6 @@ python brain/malecns/brain_clone_loop.py --source=real                    # 另�
 
 公开仓库从 **v1.0** 开始（单个初始提交）。下面 v0.1–v0.12 是本地开发期间的版本记录（旧历史未上传）。
 
-`v0.1` 快照 → `v0.2` 清理 → `v0.3` dashboard → `v0.4` 3D 点云 → `v0.5` SSE 实时 → `v0.6` 对照（负结果）→ `v0.7` 真游戏复跑/消融/高手 → `v0.8` 时长修复+真游戏无脑基线 → `v0.9` 修后 3+3 局 → `v0.10` boss Mul 修复 → `v0.11` 滞空规则 → `v0.12` A/B 默认关+easy → **`v1.0` 文档/仓库整理 + 故事 + 视频方案** → **`v1.1`（`learning` 分支）学习尝试：KC→MBON 三因子可塑性，负结果** → **`v1.2` 30 局曲线 + 探索/RPE：还是没学会** → **`v1.3` 无泄漏多 seed 复现 + Stage1 30 seeds**。
+`v0.1` 快照 → `v0.2` 清理 → `v0.3` dashboard → `v0.4` 3D 点云 → `v0.5` SSE 实时 → `v0.6` 对照（负结果）→ `v0.7` 真游戏复跑/消融/高手 → `v0.8` 时长修复+真游戏无脑基线 → `v0.9` 修后 3+3 局 → `v0.10` boss Mul 修复 → `v0.11` 滞空规则 → `v0.12` A/B 默认关+easy → **`v1.0` 文档/仓库整理 + 故事 + 视频方案** → **`v1.1`（`learning` 分支）学习尝试：KC→MBON 三因子可塑性，负结果** → **`v1.2` 30 局曲线 + 探索/RPE：还是没学会** → **`v1.3` 无泄漏多 seed 复现 + Stage1 30 seeds** → **`v1.4` Stage1.5：配对后 MBON 状态更可分（对照也有漂移；仍非游戏学习）**。
 
 （这个仓库是 AI 辅助的 vibe coding 个人记录；请以文档里的数字与边界为准。）

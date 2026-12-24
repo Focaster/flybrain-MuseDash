@@ -4,6 +4,9 @@
 三因子规则确实按 eligibility 改了 KC→MBON 权重（Stage 1），但没能在游戏里学会
 （Stage 2，swap 反向任务与正常任务都没有超过基线）。所以 v1.0 的事实没有变：
 
+> 后续：v1.3 复现见 [replication_v13.md](replication_v13.md)；v1.4 Stage1.5 离线读出见
+> [stage1_readout.md](stage1_readout.md)（配对后 MBON 状态比对照更可分，但不是游戏学习）。
+
 > 连接组在 v1.0/v1.1 的默认配置里冻结；本次实验**不是**「果蝇学会了打游戏」。
 
 ## 0. 一句话结果

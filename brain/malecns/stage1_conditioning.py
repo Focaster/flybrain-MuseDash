@@ -32,7 +32,7 @@ HABITUATION = 3
 MODES = ("paired", "cs_only", "unpaired")
 
 
-def run_one(mode, seed, trials, eta, decay, device="cuda"):
+def run_one(mode, seed, trials, eta, decay, device="cuda", record_vectors=False):
     torch.manual_seed(seed)
     b = Brain(dt=2.0, device=device, gain=0.62, min_synapses=5,
               plasticity=True, eta=eta, trace_decay=decay)
@@ -41,7 +41,7 @@ def run_one(mode, seed, trials, eta, decay, device="cuda"):
 
     def cs():
         c = b.step({g0: 340.0}, CS_STEPS)
-        return int(c[mb].sum()), int(c[b.dn].sum())
+        return int(c[mb].sum()), int(c[b.dn].sum()), c[mb].astype(np.int32).tolist()
 
     for _ in range(HABITUATION):
         cs()
@@ -77,6 +77,9 @@ def run_one(mode, seed, trials, eta, decay, device="cuda"):
         "changed_edges": int((d != 0).sum()),
         "reward_updates": int(b.plastic_updates), "da_sum": float(b.plastic_da_sum),
     }
+    if record_vectors:
+        out["pre_mbon_vec"] = [x[2] for x in pre]
+        out["post_mbon_vec"] = [x[2] for x in post]
     print(f"{mode:8s} seed={seed} MBON {pre_mb:.0f}->{post_mb:.0f} "
           f"({out['mbon_change_pct']:+.2f}%) |dw|_1={out['dw_abs_sum']:.1f}", flush=True)
     return out
@@ -113,9 +116,12 @@ def main():
     ap.add_argument("--decay", type=float, default=0.99)
     ap.add_argument("--out", default=str(HERE / "stage1_conditioning.json"))
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--record-vectors", action="store_true",
+                    help="also save the 97-dimensional MBON count vectors for Stage 1.5 readout")
     args = ap.parse_args()
     t0 = time.time()
-    rows = [run_one(m, s, args.trials, args.eta, args.decay, args.device)
+    rows = [run_one(m, s, args.trials, args.eta, args.decay, args.device,
+                    record_vectors=args.record_vectors)
             for s in args.seeds for m in MODES]
     summary = {}
     for m in MODES:

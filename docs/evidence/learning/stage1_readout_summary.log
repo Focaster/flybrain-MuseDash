@@ -1,0 +1,8 @@
+paired   acc_mbon_pairout=0.843 +- 0.161 CI=0.783..0.904 null=0.501 p=0.0010
+cs_only  acc_mbon_pairout=0.677 +- 0.308 CI=0.562..0.792 null=0.501 p=0.0010
+unpaired acc_mbon_pairout=0.763 +- 0.268 CI=0.663..0.864 null=0.501 p=0.0010
+acc_mbon: paired-csonly +0.273 p=0.000134; paired-unpaired +0.150 p=0.000738
+acc_rate: paired-csonly +0.250 p=4.36e-05; paired-unpaired +0.153 p=0.00387
+acc_pattern: paired-csonly +0.247 p=0.000431; paired-unpaired +0.150 p=0.00363
+acc_mbon_pairout: paired-csonly +0.167 p=0.00521; paired-unpaired +0.080 p=0.0434
+wrote <scratch>/stage15/stage1_readout_summary.json
