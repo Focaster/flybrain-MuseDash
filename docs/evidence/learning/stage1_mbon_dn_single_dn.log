@@ -1,0 +1,3 @@
+paired_minus_cs_only: max|t|=2.69 at DN 69, maxT perm p=0.903, p<.05 9, BH<.05 0
+paired_minus_unpaired: max|t|=3.43 at DN 28, maxT perm p=0.298, p<.05 20, BH<.05 0
+wrote <scratch>\stage17\stage1_mbon_dn_single_dn.json

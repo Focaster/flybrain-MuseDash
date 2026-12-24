@@ -1,0 +1,8 @@
+paired   acc_dn_pairout=0.723 +- 0.273 CI=0.622..0.825 null=0.499 p=0.0010
+cs_only  acc_dn_pairout=0.693 +- 0.286 CI=0.586..0.800 null=0.500 p=0.0010
+unpaired acc_dn_pairout=0.707 +- 0.290 CI=0.598..0.815 null=0.500 p=0.0010
+acc_dn: paired-csonly +0.030 p=0.745; paired-unpaired +0.047 p=0.517
+acc_dn_rate: paired-csonly +0.053 p=0.372; paired-unpaired -0.033 p=0.517
+acc_dn_pattern: paired-csonly +0.043 p=0.632; paired-unpaired +0.050 p=0.514
+acc_dn_pairout: paired-csonly +0.030 p=0.709; paired-unpaired +0.017 p=0.796
+wrote <scratch>\stage17\stage1_mbon_dn_dn_readout.json

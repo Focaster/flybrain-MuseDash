@@ -6,8 +6,9 @@ Controls: the same CS with no reward, and the same reward delivered 500 ms
 after the CS ends (eligibility should have mostly decayed).
 
 Before and after training, CS-only probes measure the MBON response, the DN
-response and the KC->MBON weights.  Repeat with several torch seeds; the
-printed JSON is the evidence file.
+response and the weights of the chosen plastic target (KC->MBON by default;
+--plastic-target mbon_dn targets the output side).  Repeat with several torch
+seeds; the printed JSON is the evidence file.
 
     python brain/malecns/stage1_conditioning.py --out docs/evidence/learning/stage1_conditioning.json
 """
@@ -33,10 +34,11 @@ MODES = ("paired", "cs_only", "unpaired")
 
 
 def run_one(mode, seed, trials, eta, decay, device="cuda", record_vectors=False,
-            record_dn_vectors=False):
+            record_dn_vectors=False, plastic_target="kc_mbon"):
     torch.manual_seed(seed)
     b = Brain(dt=2.0, device=device, gain=0.62, min_synapses=5,
-              plasticity=True, eta=eta, trace_decay=decay)
+              plasticity=True, eta=eta, trace_decay=decay,
+              plastic_target=plastic_target)
     g0 = torch.as_tensor(np.array_split(b.alpn_l, 4)[0], device=b.device)
     mb = (b.neur["class"].fillna("") == "MBON").to_numpy()
 
@@ -71,6 +73,7 @@ def run_one(mode, seed, trials, eta, decay, device="cuda", record_vectors=False,
     post_mb = float(np.mean([x[0] for x in post]))
     out = {
         "mode": mode, "seed": seed, "trials": trials, "eta": eta, "decay": decay,
+        "plastic_target": plastic_target,
         "pre_mbon": [x[0] for x in pre], "post_mbon": [x[0] for x in post],
         "pre_dn": [x[1] for x in pre], "post_dn": [x[1] for x in post],
         "pre_mbon_mean": pre_mb, "post_mbon_mean": post_mb,
@@ -125,11 +128,14 @@ def main():
                     help="also save the 97-dimensional MBON count vectors for Stage 1.5 readout")
     ap.add_argument("--record-dn-vectors", action="store_true",
                     help="also save the 1,314-dimensional DN count vectors for Stage 1.6 readout")
+    ap.add_argument("--plastic-target", choices=("kc_mbon", "mbon_dn"), default="kc_mbon",
+                    help="synapse class that receives the three-factor update")
     args = ap.parse_args()
     t0 = time.time()
     rows = [run_one(m, s, args.trials, args.eta, args.decay, args.device,
                     record_vectors=args.record_vectors,
-                    record_dn_vectors=args.record_dn_vectors)
+                    record_dn_vectors=args.record_dn_vectors,
+                    plastic_target=args.plastic_target)
             for s in args.seeds for m in MODES]
     summary = {}
     for m in MODES:
@@ -152,7 +158,8 @@ def main():
     out = {"config": {"seeds": args.seeds, "trials": args.trials, "eta": args.eta,
                       "decay": args.decay, "cs": "left tap ALPN group, 340Hz, 200ms",
                       "rest_ms": 600, "pre_probes": PRE_PROBES,
-                      "habituation": HABITUATION},
+                      "habituation": HABITUATION,
+                      "plastic_target": args.plastic_target},
            "rows": rows, "summary": summary, "contrasts": contrasts,
            "elapsed_s": round(time.time() - t0, 1)}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

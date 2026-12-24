@@ -9,6 +9,9 @@
 >
 > v1.5 Stage1.6 把同一批 probe 的 1,314 维 DN 向量拿去读出：paired 不优于对照（阴性），
 > 详见 [stage1_dn_readout.md](stage1_dn_readout.md)。
+>
+> v1.6 换靶点到 MBON→DN（151 条边）、做单 DN 扫描与单通道最小闭环：全部阴性，学习线暂停，
+> 详见 [stage1_mbon_dn_readout.md](stage1_mbon_dn_readout.md)。
 
 > 连接组在 v1.0/v1.1 的默认配置里冻结；本次实验**不是**「果蝇学会了打游戏」。
 

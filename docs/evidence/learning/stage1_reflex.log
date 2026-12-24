@@ -1,0 +1,375 @@
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=0 DN@1210 thr=5.0 pre=5.4 post=4.2 (-22.2%) hits 0.80->0.40 train=0.55 rewards=11 |dw|=3.1
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=0 DN@1210 thr=5.0 pre=5.4 post=4.4 (-18.5%) hits 0.80->0.40 train=0.40 rewards=9 |dw|=2.6
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=1 DN@1210 thr=5.0 pre=5.6 post=4.2 (-25.0%) hits 0.80->0.40 train=0.75 rewards=15 |dw|=5.3
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=1 DN@1210 thr=5.0 pre=5.6 post=4.2 (-25.0%) hits 0.80->0.40 train=0.65 rewards=8 |dw|=2.9
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=2 DN@1210 thr=4.0 pre=4.4 post=5.4 (+22.7%) hits 1.00->0.80 train=0.85 rewards=17 |dw|=6.4
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=2 DN@1210 thr=4.0 pre=4.4 post=4.2 (-4.5%) hits 1.00->0.80 train=0.75 rewards=12 |dw|=4.6
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=3 DN@1210 thr=5.0 pre=4.8 post=4.4 (-8.3%) hits 0.60->0.60 train=0.40 rewards=8 |dw|=2.3
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=3 DN@1210 thr=5.0 pre=4.8 post=4.4 (-8.3%) hits 0.60->0.40 train=0.40 rewards=9 |dw|=2.7
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=4 DN@1210 thr=5.0 pre=5.0 post=3.6 (-28.0%) hits 0.80->0.20 train=0.70 rewards=14 |dw|=4.2
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=4 DN@1210 thr=5.0 pre=5.0 post=5.2 (+4.0%) hits 0.80->0.60 train=0.70 rewards=12 |dw|=3.7
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=5 DN@1210 thr=6.0 pre=5.2 post=5.2 (+0.0%) hits 0.60->0.40 train=0.45 rewards=9 |dw|=3.1
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=5 DN@1210 thr=6.0 pre=5.2 post=2.8 (-46.2%) hits 0.60->0.00 train=0.50 rewards=11 |dw|=4.0
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=6 DN@1210 thr=4.0 pre=4.4 post=4.8 (+9.1%) hits 0.80->0.60 train=0.65 rewards=13 |dw|=4.2
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=6 DN@1210 thr=4.0 pre=4.4 post=4.8 (+9.1%) hits 0.80->0.80 train=0.60 rewards=11 |dw|=3.6
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=7 DN@1210 thr=6.0 pre=5.6 post=3.8 (-32.1%) hits 0.60->0.20 train=0.50 rewards=10 |dw|=3.6
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=7 DN@1210 thr=6.0 pre=5.6 post=4.2 (-25.0%) hits 0.60->0.20 train=0.50 rewards=9 |dw|=2.8
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=8 DN@1210 thr=4.0 pre=4.4 post=2.6 (-40.9%) hits 0.80->0.20 train=0.65 rewards=13 |dw|=3.8
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=8 DN@1210 thr=4.0 pre=4.4 post=3.0 (-31.8%) hits 0.80->0.40 train=0.60 rewards=8 |dw|=2.0
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=9 DN@1210 thr=6.0 pre=5.6 post=4.8 (-14.3%) hits 0.60->0.20 train=0.30 rewards=6 |dw|=1.8
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=9 DN@1210 thr=6.0 pre=5.6 post=4.0 (-28.6%) hits 0.60->0.20 train=0.15 rewards=10 |dw|=2.7
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=10 DN@1210 thr=6.0 pre=6.2 post=5.6 (-9.7%) hits 0.80->0.40 train=0.60 rewards=12 |dw|=4.2
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=10 DN@1210 thr=6.0 pre=6.2 post=5.8 (-6.5%) hits 0.80->0.60 train=0.35 rewards=13 |dw|=4.4
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=11 DN@1210 thr=4.0 pre=4.2 post=4.0 (-4.8%) hits 0.80->0.80 train=0.95 rewards=19 |dw|=6.2
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=11 DN@1210 thr=4.0 pre=4.2 post=3.2 (-23.8%) hits 0.80->0.40 train=0.80 rewards=13 |dw|=4.4
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=12 DN@1210 thr=5.0 pre=5.0 post=4.4 (-12.0%) hits 0.80->0.40 train=0.45 rewards=9 |dw|=2.8
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=12 DN@1210 thr=5.0 pre=5.0 post=3.6 (-28.0%) hits 0.80->0.20 train=0.45 rewards=11 |dw|=3.4
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=13 DN@1210 thr=4.0 pre=4.8 post=3.2 (-33.3%) hits 1.00->0.60 train=0.60 rewards=12 |dw|=4.1
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=13 DN@1210 thr=4.0 pre=4.8 post=4.2 (-12.5%) hits 1.00->0.80 train=0.75 rewards=9 |dw|=2.6
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=14 DN@1210 thr=7.0 pre=6.6 post=6.8 (+3.0%) hits 0.60->0.40 train=0.30 rewards=6 |dw|=2.2
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=14 DN@1210 thr=7.0 pre=6.6 post=4.4 (-33.3%) hits 0.60->0.00 train=0.40 rewards=10 |dw|=3.3
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=15 DN@1210 thr=5.0 pre=4.2 post=4.8 (+14.3%) hits 0.60->0.80 train=0.20 rewards=4 |dw|=1.2
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=15 DN@1210 thr=5.0 pre=4.2 post=4.0 (-4.8%) hits 0.60->0.40 train=0.45 rewards=11 |dw|=3.7
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=16 DN@1210 thr=5.0 pre=5.4 post=3.4 (-37.0%) hits 0.80->0.20 train=0.55 rewards=11 |dw|=3.6
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=16 DN@1210 thr=5.0 pre=5.4 post=3.4 (-37.0%) hits 0.80->0.20 train=0.60 rewards=10 |dw|=3.4
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=17 DN@1210 thr=4.0 pre=4.4 post=5.6 (+27.3%) hits 0.80->0.60 train=0.85 rewards=17 |dw|=6.7
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=17 DN@1210 thr=4.0 pre=4.4 post=5.4 (+22.7%) hits 0.80->1.00 train=0.85 rewards=10 |dw|=3.7
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=18 DN@1210 thr=5.0 pre=4.6 post=5.0 (+8.7%) hits 0.60->0.60 train=0.45 rewards=9 |dw|=3.2
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=18 DN@1210 thr=5.0 pre=4.6 post=6.6 (+43.5%) hits 0.60->1.00 train=0.50 rewards=12 |dw|=4.5
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=19 DN@1210 thr=5.0 pre=4.2 post=6.4 (+52.4%) hits 0.60->1.00 train=0.55 rewards=11 |dw|=3.5
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=19 DN@1210 thr=5.0 pre=4.2 post=5.0 (+19.0%) hits 0.60->0.60 train=0.50 rewards=9 |dw|=2.8
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=20 DN@1210 thr=7.0 pre=6.2 post=4.4 (-29.0%) hits 0.60->0.00 train=0.20 rewards=4 |dw|=1.3
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=20 DN@1210 thr=7.0 pre=6.2 post=4.6 (-25.8%) hits 0.60->0.20 train=0.20 rewards=8 |dw|=2.4
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=21 DN@1210 thr=6.0 pre=6.6 post=5.6 (-15.2%) hits 0.80->0.80 train=0.40 rewards=8 |dw|=2.8
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=21 DN@1210 thr=6.0 pre=6.6 post=5.8 (-12.1%) hits 0.80->0.80 train=0.50 rewards=12 |dw|=4.2
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=22 DN@1210 thr=4.0 pre=4.8 post=3.6 (-25.0%) hits 0.80->0.40 train=0.65 rewards=13 |dw|=4.1
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=22 DN@1210 thr=4.0 pre=4.8 post=3.8 (-20.8%) hits 0.80->0.80 train=0.70 rewards=7 |dw|=2.3
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=23 DN@1210 thr=5.0 pre=5.2 post=3.6 (-30.8%) hits 0.80->0.40 train=0.80 rewards=16 |dw|=6.1
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=23 DN@1210 thr=5.0 pre=5.2 post=4.6 (-11.5%) hits 0.80->0.60 train=0.45 rewards=13 |dw|=4.2
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=24 DN@1210 thr=6.0 pre=5.6 post=4.4 (-21.4%) hits 0.60->0.40 train=0.15 rewards=3 |dw|=1.1
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=24 DN@1210 thr=6.0 pre=5.6 post=4.4 (-21.4%) hits 0.60->0.40 train=0.25 rewards=11 |dw|=3.7
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=25 DN@1210 thr=6.0 pre=5.0 post=3.8 (-24.0%) hits 0.60->0.00 train=0.20 rewards=4 |dw|=1.3
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=25 DN@1210 thr=6.0 pre=5.0 post=4.2 (-16.0%) hits 0.60->0.20 train=0.30 rewards=9 |dw|=2.7
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=26 DN@1210 thr=4.0 pre=4.0 post=4.4 (+10.0%) hits 0.60->0.60 train=0.65 rewards=13 |dw|=4.9
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=26 DN@1210 thr=4.0 pre=4.0 post=4.4 (+10.0%) hits 0.60->0.80 train=0.65 rewards=15 |dw|=5.3
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=27 DN@1210 thr=6.0 pre=5.8 post=5.4 (-6.9%) hits 0.60->0.20 train=0.60 rewards=12 |dw|=4.2
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=27 DN@1210 thr=6.0 pre=5.8 post=5.2 (-10.3%) hits 0.60->0.40 train=0.80 rewards=11 |dw|=3.7
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=28 DN@1210 thr=4.0 pre=4.6 post=3.0 (-34.8%) hits 0.80->0.20 train=0.90 rewards=18 |dw|=5.8
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=28 DN@1210 thr=4.0 pre=4.6 post=3.4 (-26.1%) hits 0.80->0.60 train=0.95 rewards=13 |dw|=4.1
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+operant seed=29 DN@1210 thr=7.0 pre=6.6 post=3.8 (-42.4%) hits 0.60->0.00 train=0.15 rewards=3 |dw|=1.2
+three-factor plasticity: 151 mbon_dn edges, 72 excitatory / 79 inhibitory, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+random  seed=29 DN@1210 thr=7.0 pre=6.6 post=4.6 (-30.3%) hits 0.60->0.00 train=0.25 rewards=7 |dw|=2.9
+{
+  "operant": {
+    "dn_change_pct": {
+      "n": 30,
+      "mean": -11.656811989213532,
+      "sd": 22.56180023387106,
+      "ci95": [
+        -20.081526652851323,
+        -3.23209732557574
+      ]
+    },
+    "post_mean": {
+      "n": 30,
+      "mean": 4.4733333333333345,
+      "sd": 0.9874849045841708,
+      "ci95": [
+        4.104600410005618,
+        4.842066256661051
+      ]
+    },
+    "hit_rate_change": {
+      "n": 30,
+      "mean": -0.29333333333333333,
+      "sd": 0.2612085087769372,
+      "ci95": [
+        -0.3908701934840737,
+        -0.19579647318259297
+      ]
+    },
+    "post_hit_rate": {
+      "n": 30,
+      "mean": 0.42666666666666664,
+      "sd": 0.2612085087769372,
+      "ci95": [
+        0.32912980651592627,
+        0.524203526817407
+      ]
+    },
+    "dw_abs_sum": {
+      "n": 30,
+      "mean": 3.609530448913574,
+      "sd": 1.6555170565149984,
+      "ci95": [
+        2.9913502205031675,
+        4.227710677323981
+      ]
+    },
+    "train_hit_rate": {
+      "n": 30,
+      "mean": 0.5333333333333333,
+      "sd": 0.2286894194638498,
+      "ci95": [
+        0.44793930069388455,
+        0.6187273659727821
+      ]
+    }
+  },
+  "random": {
+    "dn_change_pct": {
+      "n": 30,
+      "mean": -13.331765249862654,
+      "sd": 19.593776117585325,
+      "ci95": [
+        -20.648201494433316,
+        -6.015329005291993
+      ]
+    },
+    "post_mean": {
+      "n": 30,
+      "mean": 4.3933333333333335,
+      "sd": 0.8541716428226231,
+      "ci95": [
+        4.074380400058618,
+        4.712286266608049
+      ]
+    },
+    "hit_rate_change": {
+      "n": 30,
+      "mean": -0.24666666666666667,
+      "sd": 0.25560386016907755,
+      "ci95": [
+        -0.3421107166328595,
+        -0.15122261670047382
+      ]
+    },
+    "post_hit_rate": {
+      "n": 30,
+      "mean": 0.4733333333333334,
+      "sd": 0.28998612729402856,
+      "ci95": [
+        0.3650507338270275,
+        0.5816159328396392
+      ]
+    },
+    "dw_abs_sum": {
+      "n": 30,
+      "mean": 3.4414831082026165,
+      "sd": 0.8049537972900109,
+      "ci95": [
+        3.140908420487791,
+        3.742057795917442
+      ]
+    },
+    "train_hit_rate": {
+      "n": 30,
+      "mean": 0.5316666666666667,
+      "sd": 0.20277528471673764,
+      "ci95": [
+        0.45594913097056594,
+        0.6073842023627676
+      ]
+    }
+  }
+}
+{
+  "dn_change_pct": {
+    "operant_minus_random": {
+      "n": 30,
+      "mean": 1.6749532606491229,
+      "sd": 18.53277943559596,
+      "ci95": [
+        -5.2453003117867265,
+        8.595206833084973
+      ],
+      "t": 0.49502001942692053,
+      "p": 0.6243159262619529
+    }
+  },
+  "post_mean": {
+    "operant_minus_random": {
+      "n": 30,
+      "mean": 0.08000000000000002,
+      "sd": 0.9462812879171123,
+      "ci95": [
+        -0.2733472400076083,
+        0.4333472400076083
+      ],
+      "t": 0.463052637306841,
+      "p": 0.6467828862057894
+    }
+  },
+  "hit_rate_change": {
+    "operant_minus_random": {
+      "n": 30,
+      "mean": -0.046666666666666676,
+      "sd": 0.260944350433169,
+      "ci95": [
+        -0.14410488847076816,
+        0.05077155513743481
+      ],
+      "t": -0.9795339877823521,
+      "p": 0.33541767067561445
+    }
+  },
+  "post_hit_rate": {
+    "operant_minus_random": {
+      "n": 30,
+      "mean": -0.04666666666666667,
+      "sd": 0.260944350433169,
+      "ci95": [
+        -0.14410488847076816,
+        0.050771555137434816
+      ],
+      "t": -0.9795339877823521,
+      "p": 0.33541767067561445
+    }
+  },
+  "dw_abs_sum": {
+    "operant_minus_random": {
+      "n": 30,
+      "mean": 0.16804734071095784,
+      "sd": 1.4946919045063158,
+      "ci95": [
+        -0.3900797889943526,
+        0.7261744704162683
+      ],
+      "t": 0.6158012829175586,
+      "p": 0.5428290662131922
+    }
+  },
+  "train_hit_rate": {
+    "operant_minus_random": {
+      "n": 30,
+      "mean": 0.0016666666666666783,
+      "sd": 0.1269559612304756,
+      "ci95": [
+        -0.045739468354816334,
+        0.04907280168814969
+      ],
+      "t": 0.07190453448011465,
+      "p": 0.943171501512067
+    }
+  }
+}
+wrote <scratch>\stage17\stage1_reflex.json (629s)

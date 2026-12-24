@@ -3,7 +3,7 @@
 Wraps Eon Systems' TorchModel (same equations as Shiu et al.) around the
 MaleCNS graph. Keeps all state on the GPU so a caller can step the brain in a
 loop. The connectome is frozen by default; `plasticity=True` adds an optional
-three-factor rule on KC->MBON only (eligibility from per-substep spikes,
+three-factor rule on one synapse class (eligible from per-substep spikes,
 update on a scalar dopamine signal).
 
 Sensory groups are ALPN (antennal-lobe projection neurons) because they are the
@@ -34,9 +34,11 @@ def _idx(neur, mask, side=None):
 
 
 class Brain:
+    PLASTIC_TARGETS = ("kc_mbon", "mbon_dn")
+
     def __init__(self, dt=0.5, device="cuda", gain=1.0, min_synapses=1, rewire_seed=None,
                  rewire_mode="perm", rewire_rounds=4, plasticity=False, eta=0.01,
-                 trace_decay=0.99):
+                 trace_decay=0.99, plastic_target="kc_mbon"):
         self.dt = dt
         self.gain = gain
         self.min_synapses = min_synapses
@@ -96,6 +98,7 @@ class Brain:
         self.plasticity = bool(plasticity)
         self.eta = float(eta)
         self.trace_decay = float(trace_decay)
+        self.plastic_target = plastic_target
         self.plastic_updates = 0
         self.plastic_da_sum = 0.0
         if self.plasticity:
@@ -105,29 +108,40 @@ class Brain:
               f"DN={len(self.dn)} ({time.time()-t0:.0f}s)", flush=True)
 
     def _init_plasticity(self):
-        """Index the KC->MBON edges and allocate their eligibility trace.
+        """Index the chosen synapse class and allocate its eligibility trace.
 
         The CSR matrix is (post, pre): row r lists all inputs to neuron r.
-        Only KC->MBON edges existing in the --min_synapses graph take part.
+        Only edges existing in the --min_synapses graph take part.  KC->MBON
+        is the conditioned-response target; MBON->DN is the output-side target.
         """
+        if self.plastic_target not in self.PLASTIC_TARGETS:
+            raise ValueError(f"unknown plastic_target {self.plastic_target!r}")
         cls = self.neur["class"].fillna("").to_numpy()
-        is_kc = torch.zeros(self.n, dtype=torch.bool, device=self.device)
-        is_mbon = torch.zeros(self.n, dtype=torch.bool, device=self.device)
-        is_kc[torch.as_tensor(np.where(cls == "Kenyon_Cell")[0], device=self.device)] = True
-        is_mbon[torch.as_tensor(np.where(cls == "MBON")[0], device=self.device)] = True
+        sup = self.neur["superclass"].fillna("").to_numpy()
+        is_kc = torch.as_tensor(cls == "Kenyon_Cell", device=self.device)
+        is_mbon = torch.as_tensor(cls == "MBON", device=self.device)
+        is_dn = torch.as_tensor(sup == "descending_neuron", device=self.device)
+        if self.plastic_target == "kc_mbon":
+            pre_mask, post_mask = is_kc, is_mbon
+        else:
+            pre_mask, post_mask = is_mbon, is_dn
         w = self.model.weights
         crow, col = w.crow_indices(), w.col_indices()
         rows = torch.repeat_interleave(
             torch.arange(self.n, device=self.device), crow[1:] - crow[:-1])
-        sel = is_mbon[rows] & is_kc[col]
+        sel = post_mask[rows] & pre_mask[col]
         self.plastic_idx = sel.nonzero(as_tuple=False).squeeze(1)
-        self.plastic_pre = col[sel]     # Kenyon cells
-        self.plastic_post = rows[sel]   # MBONs
+        self.plastic_pre = col[sel]
+        self.plastic_post = rows[sel]
         self.elig = torch.zeros(self.plastic_idx.numel(), device=self.device)
         self.plastic_w0 = w.values()[self.plastic_idx].detach().clone()
-        self.plastic_lo = self.plastic_w0 * 0.05
-        self.plastic_hi = self.plastic_w0 * 4.0
-        print(f"three-factor plasticity: {self.plastic_idx.numel():,} KC->MBON edges, "
+        self.plastic_sign = torch.sign(self.plastic_w0)
+        mag = self.plastic_w0.abs()
+        self.plastic_lo = torch.where(self.plastic_w0 < 0, -mag * 4.0, mag * 0.05)
+        self.plastic_hi = torch.where(self.plastic_w0 < 0, -mag * 0.05, mag * 4.0)
+        print(f"three-factor plasticity: {self.plastic_idx.numel():,} {self.plastic_target} edges, "
+              f"{int((self.plastic_w0 > 0).sum())} excitatory / "
+              f"{int((self.plastic_w0 < 0).sum())} inhibitory, "
               f"eta={self.eta}, decay={self.trace_decay}", flush=True)
 
     def step(self, drive, n_steps):
@@ -152,11 +166,13 @@ class Brain:
         return counts.cpu().numpy()
 
     def reward(self, da):
-        """Deliver scalar dopamine: dW = eta * da * eligibility (KC->MBON only).
+        """Deliver scalar dopamine: dW = eta * da * eligibility * sign(w0).
 
         The eligibility trace is always decaying; a reward only reads it.  The
-        weight floor/ceiling keep potentiation and depression from changing
-        the sign or letting the modified edges run away.
+        input target is all-excitatory so sign(w0)==+1 there; MBON->DN also has
+        inhibitory edges.  Positive dopamine strengthens an edge in its current
+        direction (excitatory more positive, inhibitory more negative), and the
+        bounds on |w| keep its sign and stop runaway changes.
         """
         if not self.plasticity:
             raise RuntimeError("reward() needs Brain(..., plasticity=True)")
@@ -166,13 +182,13 @@ class Brain:
             return
         with torch.no_grad():
             vals = self.model.weights.values()
-            vals[self.plastic_idx] += self.eta * float(da) * self.elig
+            vals[self.plastic_idx] += self.eta * float(da) * self.elig * self.plastic_sign
             # advanced indexing returns a copy, so clamp before the write-back
             vals[self.plastic_idx] = vals[self.plastic_idx].clamp(
                 self.plastic_lo, self.plastic_hi)
 
     def plastic_weights(self):
-        """Current KC->MBON weight vector as a numpy copy (for snapshots)."""
+        """Current target weight vector as a numpy copy (for snapshots)."""
         return self.model.weights.values()[self.plastic_idx].detach().cpu().numpy().copy()
 
     def set_plastic_weights(self, values):

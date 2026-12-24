@@ -7,11 +7,11 @@
 **The most important result is negative:** a "no-brain baseline" that never reads neural activity scores better (clone 85.9% vs. brain-in-the-loop 74.6–81.7%; real game 97.35% S). After randomly rewiring the connectome and **retraining** the readout, performance comes right back (0% → 85.9%). So what this project shows is that "a real connectome can drive a game in a 60 fps loop" — **not** that "the fly is playing" or that "this connectome is irreplaceable".
 
 > A personal, AI-assisted (vibe-coded) exploration log. Not peer-reviewed.
-> **Start here:** [Story for non-coders (中文)](docs/story.md) · [Docs index](docs/README.md) · [Video plan (中文)](docs/video_plan.md) · [Technical report (v0.1–v0.5)](docs/closed_loop_report.md) · [All evidence](docs/evidence/)
+> **Start here:** [One-page overview (中文)](docs/showcase.md) · [Story for non-coders (中文)](docs/story.md) · [Docs index](docs/README.md) · [Video plan (中文)](docs/video_plan.md) · [Technical report (v0.1–v0.5)](docs/closed_loop_report.md) · [All evidence](docs/evidence/)
 >
 > Most of the detailed docs are in Chinese; this README is a complete English version of the front page.
 
-## Numbers at a glance (mostly 1–6 runs; learning curves 30 each; v1.3–1.5 are offline multi-seed)
+## Numbers at a glance (mostly 1–6 runs; learning curves 30 each; v1.3–1.6 are offline multi-seed)
 
 | Experiment | Result |
 |---|---|
@@ -29,6 +29,7 @@
 | Replication v1.3 · offline, no threshold leakage | 10 seeds × 10 new held-out charts (782 notes): brain 90.68 ± 0.81 % vs no-brain 96.93 ± 0.07 %; paired difference −6.25 pp (95% CI −6.85…−5.65, p 2×10⁻⁹) → 0/10 seeds favour brain; Stage1 30 seeds: paired−cs_only +1.99 pp (CI 1.57–2.40) |
 | Stage1.5 readout v1.4 · offline, 30 seeds | 97-D MBON vectors, balanced leave-one-pair-out nearest centroid: paired 84.3 % vs cs_only 67.7 %, unpaired 76.3 %; paired−cs_only +16.7 pp (CI 5.4–27.9, p .0052). Both controls also beat their ~50 % permutation null → only “paired is more separable than controls” |
 | Stage1.6 readout v1.5 · offline, 30 seeds | 1,314-D DN vectors, balanced leave-one-pair-out nearest centroid: paired 65.7 % vs cs_only 69.3 %, unpaired 76.0 %; paired−cs_only −3.7 pp (CI −20.4…+13.1, p .658) → **no paired advantage; negative**; the KC→MBON line stops here |
+| v1.6 Stage1.6R · new target MBON→DN, offline 30 seeds | Three-factor plasticity on 151 edges (72 positive / 79 negative, sign preserved): paired DN readout 72.3 % vs cs_only 69.3 %, unpaired 70.7 %; paired−cs_only +3.0 pp (p .709) → **negative**; single-DN scan and single-channel minimal loop are negative too |
 
 (The v0.7 three-run numbers and the "after fix" numbers of v0.8–0.12 are separated by the hold/rapid duration bug fix; details in the evidence.)
 
@@ -102,6 +103,12 @@ and rapid completion (±0.5).
   permutation null → repeated probing drifts the state, but **no paired-specific difference is
   readable at DN**. Per the pre-stated stopping rule, the KC→MBON plasticity line stops.
   Details: [stage1_dn_readout.md](docs/evidence/stage1_dn_readout.md) (Chinese).
+- **v1.6 · new target MBON→DN (151 edges, 72 positive / 79 negative, sign preserved)**: 30 seeds.
+  Weights do change (paired |Δw|₁ 6.67 vs cs_only 0), but the paired DN readout is 72.3 % vs
+  cs_only 69.3 % and unpaired 70.7 % → paired−cs_only +3.0 pp (p .709), **negative**.
+  A scan of all 1,314 DNs (maxT permutation p .903 / .298; BH<.05 = 0) and a single-channel →
+  single-DN minimal operant-vs-random loop (DN change difference +1.7 pp, p .624) also show no
+  learning. Details: [stage1_mbon_dn_readout.md](docs/evidence/stage1_mbon_dn_readout.md) (Chinese).
 - Off by default (`--plasticity` opt-in; `--plastic-load/--plastic-save` continue a snapshot across runs).
   Details: [learning.md](docs/evidence/learning.md) · raw logs: [docs/evidence/learning/](docs/evidence/learning/).
 
@@ -189,7 +196,7 @@ Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
 
 ## Honest limitations (summary)
 
-- **Not "a fly learned to play"**: the connectome is frozen by default; what is trained is the input encoding and the readout (behaviour-cloned from a rule bot); v1.1–v1.2 plasticity did not learn either.
+- **Not "a fly learned to play"**: the connectome is frozen by default; what is trained is the input encoding and the readout (behaviour-cloned from a rule bot); v1.1–v1.6 plasticity did not learn either.
 - **Not "the connectome is necessary"**: the no-brain baseline is better; retraining after rewiring recovers (see [controls.md](docs/evidence/controls.md)).
 - ⚠️ Small real-game samples (1–4 runs); the learning curves have 30 runs each but are single-seed chains; Poisson noise. v1.3 adds a 10-seed × 11-chart offline readout replication and a 30-seed Stage1 with CIs; closed-loop and real-game results still have no significance tests.
 - ⚠️ v1.0's closed-loop thresholds and chord-alignment parameters were tuned on the tutorial trace (mild test-set leakage); v1.3 selects thresholds on validation only, but only for the offline evaluation. The readout was trained on only 4 random charts.
@@ -200,6 +207,7 @@ Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
 - ⚠️ v1.1–v1.2's KC→MBON three-factor plasticity changed weights but did not learn (swap 6 runs 31.72 vs 29.58 no-plasticity; normal 1/3 cleared); v1.2 30 runs 30.66 and exploration σ0.1+RPE 30.78 → still no learning; off by default.
 - ⚠️ v1.4 Stage1.5 only shows the paired MBON state is more separable than both controls; the controls also beat their permutation null (repeated-probe drift), and this is offline linear readability, not DN usage or game learning.
 - ⚠️ v1.5 Stage1.6 DN readout is **negative**: paired 65.7 % is not above cs_only 69.3 % or unpaired 76.0 %. Only one fixed nearest-centroid readout was tested — this does not prove DN cannot use the signal — but the KC→MBON line stops under the pre-stated criterion.
+- ⚠️ v1.6 changed the target to MBON→DN (151 edges) and also tested a single-DN scan and a single-channel minimal loop — all negative. This only rejects the specific rule, target, task and budget we tested, not "biological plasticity" in general.
 - ⚠️ Full limitations and corrections: [docs/evidence/](docs/evidence/) and the "honest limitations" section of [closed_loop_report.md](docs/closed_loop_report.md).
 
 ## Data, licences and credits
@@ -214,6 +222,6 @@ Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
 
 The public repo starts at **v1.0** (a single initial commit). v0.1–v0.12 below are local development records (old history not uploaded).
 
-`v0.1` snapshot → `v0.2` cleanup → `v0.3` dashboard → `v0.4` 3D point cloud → `v0.5` live SSE → `v0.6` controls (negative result) → `v0.7` real-game reruns / ablations / Hard → `v0.8` duration fix + real no-brain baseline → `v0.9` 3+3 post-fix runs → `v0.10` boss Mul fix → `v0.11` airborne rule → `v0.12` A/B, default off + Easy → **`v1.0` docs / repo cleanup + story + video plan** → **`v1.1` (`learning` branch) learning attempt: KC→MBON three-factor plasticity, negative result** → **`v1.2` 30-episode curves + exploration/RPE: still no learning** → **`v1.3` leak-free multi-seed replication + Stage1 30 seeds** → **`v1.4` Stage1.5: paired MBON state is more separable (controls also drift; still not game learning)** → **`v1.5` Stage1.6: DN readout negative, the KC→MBON line stops**.
+`v0.1` snapshot → `v0.2` cleanup → `v0.3` dashboard → `v0.4` 3D point cloud → `v0.5` live SSE → `v0.6` controls (negative result) → `v0.7` real-game reruns / ablations / Hard → `v0.8` duration fix + real no-brain baseline → `v0.9` 3+3 post-fix runs → `v0.10` boss Mul fix → `v0.11` airborne rule → `v0.12` A/B, default off + Easy → **`v1.0` docs / repo cleanup + story + video plan** → **`v1.1` (`learning` branch) learning attempt: KC→MBON three-factor plasticity, negative result** → **`v1.2` 30-episode curves + exploration/RPE: still no learning** → **`v1.3` leak-free multi-seed replication + Stage1 30 seeds** → **`v1.4` Stage1.5: paired MBON state is more separable (controls also drift; still not game learning)** → **`v1.5` Stage1.6: DN readout negative, the KC→MBON line stops** → **`v1.6` new target MBON→DN + single-DN scan + single-channel minimal loop: all negative, learning line paused**.
 
 (This repo is an AI-assisted vibe-coded personal log; trust the numbers and limits written in the docs.)

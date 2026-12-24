@@ -12,6 +12,7 @@
 - `replication_v13.md` — v1.3：无阈值泄漏的 10-seed × 10 新 held-out 谱离线复现（`learning/replicate_eval.json`）+ Stage1 30 seeds 置信区间（`learning/stage1_conditioning_30.json`）
 - `stage1_readout.md` — v1.4：Stage1.5 离线读出检验（30 seeds 的 97 维 MBON vector → 平衡留一对最近质心；`learning/stage1_readout_raw.json` / `stage1_readout_summary.json`）
 - `stage1_dn_readout.md` — v1.5：Stage1.6 DN 读出检验（30 seeds 的 1,314 维 DN vector → 平衡留一对最近质心；paired 不优于对照，**阴性**；`learning/stage1_dn_raw.json.gz` / `stage1_dn_summary.json`）
+- `stage1_mbon_dn_readout.md` — v1.6：换靶点 MBON→DN（151 条边）30 seeds 读出、1,314 个单 DN 扫描、单通道→单 DN 最小闭环（**全部阴性**；`learning/stage1_mbon_dn_*`、`learning/stage1_reflex.json`）
 - `real_game_20261221/` — 2026-12-21 真游戏实验的原始 stdout 与汇总
 
 ## real_game_20261221/ 文件命名

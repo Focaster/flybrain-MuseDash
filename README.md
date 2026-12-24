@@ -7,9 +7,9 @@
 **最重要的结果是负面的：** 不看神经活动的「无脑基线」成绩更好（克隆版 85.9% vs 脑在环 74.6–81.7%；真游戏 97.35% S）；把接线随机打乱后**重新训练**读出层，成绩也完全恢复（0% → 85.9%）。所以这个项目能证明的是「一个真实连接组可以 60 fps 在环驱动游戏」，**不是**「果蝇在打」或「这个连接组不可替代」。
 
 > 个人、AI 辅助（vibe coding）的探索记录，不是同行评审工作。
-> **先读：** [给普通人的故事](docs/story.md) · [文档索引](docs/README.md) · [视频方案](docs/video_plan.md) · [技术报告 (v0.1–v0.5)](docs/closed_loop_report.md) · [全部证据](docs/evidence/)
+> **先读：** [一页速览](docs/showcase.md) · [给普通人的故事](docs/story.md) · [文档索引](docs/README.md) · [视频方案](docs/video_plan.md) · [技术报告 (v0.1–v0.5)](docs/closed_loop_report.md) · [全部证据](docs/evidence/)
 
-## 数字速览（多数实验 1–6 局；学习曲线 30 局 ×2；v1.3–1.5 是离线多 seed）
+## 数字速览（多数实验 1–6 局；学习曲线 30 局 ×2；v1.3–1.6 是离线多 seed）
 
 | 实验 | 结果 |
 |---|---|
@@ -27,6 +27,7 @@
 | 复现 v1.3 · 离线，无阈值泄漏 | 10 seeds × 10 张新 held-out 谱（782 音符）：脑 90.68 ± 0.81 % vs 无脑 96.93 ± 0.07 %；差 −6.25 pp（95% CI −6.85…−5.65，p 2×10⁻⁹）→ 0/10 seeds 脑更好；Stage1 30 seeds：paired−cs_only +1.99 pp（CI 1.57–2.40） |
 | Stage1.5 读出 v1.4 · 离线，30 seeds | 97 维 MBON 向量，平衡留一对最近质心：paired 84.3 % vs cs_only 67.7 %、unpaired 76.3 %；paired−cs_only +16.7 pp（CI 5.4–27.9，p .0052）。但两个对照也高于 ~50 % 的置换 null → 只能读出「配对额外可分」 |
 | Stage1.6 读出 v1.5 · 离线，30 seeds | 1,314 维 DN 向量，平衡留一对最近质心：paired 65.7 % vs cs_only 69.3 %、unpaired 76.0 %；paired−cs_only −3.7 pp（CI −20.4…+13.1，p .658）→ **配对不优于对照，阴性**；KC→MBON 线停止 |
+| v1.6 Stage1.6R · 换靶点 MBON→DN，离线 30 seeds | 151 条边（72 正 / 79 负，符号保持）的三因子可塑性：DN 配对读出 72.3 % vs cs_only 69.3 %、unpaired 70.7 %；paired−cs_only +3.0 pp（p .709）→ **阴性**；单 DN 扫描、单通道最小闭环也阴性 |
 
 （v0.7 的三局和 v0.8–0.12 的「修后」数字之间修了 hold/rapid 时长的 bug；细节在 evidence。）
 
@@ -63,7 +64,7 @@
 
 详细记录：[duration_fix](docs/evidence/duration_fix.md) · [boss_mul_fix](docs/evidence/boss_mul_fix.md) · [airborne_fix](docs/evidence/airborne_fix.md) · [wrapup_validation](docs/evidence/wrapup_validation.md)
 
-## 学习尝试（v1.1–v1.5；游戏学习仍是负结果）
+## 学习尝试（v1.1–v1.6；游戏学习仍是负结果）
 
 v1.0 之后，`learning` 分支加了**可选**的三因子可塑性：只有 KC→MBON 的 33,496 条边有 eligibility
 （`e ← 0.99·e + pre·post`），收到 DA 才更新（`w += η·da·e`，η=0.01，钳位 0.05–4×w0）；
@@ -92,6 +93,11 @@ DA 来自 clone 的 Perfect/Great/Miss（+1/0/−1）与 rapid 完成（±0.5）
   −3.7 pp（95% CI −20.4…+13.1，p .658）。4 个读出指标的配对差都不显著；三个条件又都高于
   各自的 permutation null → 重复 probe 有漂移，但**配对没有任何额外可分性传到 DN**。
   按事先定下的判据停止 KC→MBON 可塑性线。详见 [stage1_dn_readout.md](docs/evidence/stage1_dn_readout.md)。
+- **v1.6 · 换靶点到 MBON→DN（151 条边，72 正 / 79 负，符号保持）**：30 seeds。权重确实变
+  （paired |Δw|₁ 6.67 vs cs_only 0），但 DN 的配对读出 paired 72.3 % vs cs_only 69.3 %、
+  unpaired 70.7 % → paired−cs_only +3.0 pp（p .709），**阴性**。逐个扫描 1,314 个 DN
+  （maxT 置换 p .903 / .298，BH<.05 = 0）、单通道→单 DN 的 operant vs random 最小闭环
+  （DN 变化差 +1.7 pp，p .624）也都没有看到学习。详见 [stage1_mbon_dn_readout.md](docs/evidence/stage1_mbon_dn_readout.md)。
 - 默认关闭（`--plasticity` opt-in；每局 `--plastic-load/--plastic-save` 可接续）。
   详见 [learning.md](docs/evidence/learning.md)，原始日志 [docs/evidence/learning/](docs/evidence/learning/)。
 
@@ -128,7 +134,7 @@ brain/tests/       test_core.py（8 项 CPU 单元测试）· test_plasticity.py
                    · test_stage1_readout.py（5 项 Stage1.5–1.6 读出检查）
 clone/             Godot 4.7 两轨音游（脚本 scripts/ · 谱面 charts/ · 33 项无头测试 tests/）
 musedash-mod/      MelonLoader mod（ReadNotesMod）· brain_adapter.py · prebuilt/ReadNotesMod.dll
-docs/              索引 docs/README.md · story.md · video_plan.md · closed_loop_report.md
+docs/              索引 docs/README.md · showcase.md · story.md · video_plan.md · closed_loop_report.md
                    evidence/（本批实验与原始日志）· images/ · visualization/
 ```
 
@@ -178,7 +184,7 @@ python brain/malecns/brain_clone_loop.py --source=real                    # 另�
 
 ## 诚实边界（摘要）
 
-- **不是「果蝇学会了打游戏」**：默认连接组冻结，训练的是输入编码与读出层（行为克隆自规则 bot）；v1.1 的可塑性也还没学会。
+- **不是「果蝇学会了打游戏」**：默认连接组冻结，训练的是输入编码与读出层（行为克隆自规则 bot）；v1.1–v1.6 的可塑性也还没学会。
 - **不是「连接组必要」**：无脑基线更好；重连后重训恢复（见 [controls.md](docs/evidence/controls.md)）。
 - ⚠️ 真游戏样本小（1–4 局）；学习曲线 30 局但仍为单 seed 链；泊松噪声。v1.3 的读出层复现是 10 seed × 11 谱离线评测、Stage1 是 30 seed 带 CI；闭环与真游戏仍没有显著性检验。
 - ⚠️ v1.0 的闭环阈值与双押对齐参数在 tutorial trace 上调过（轻微测试集泄漏）；v1.3 只用验证谱选阈值，但只覆盖离线评测。读出层只用 4 张随机谱训练。
@@ -189,6 +195,7 @@ python brain/malecns/brain_clone_loop.py --source=real                    # 另�
 - ⚠️ v1.1–v1.2 的 KC→MBON 三因子可塑性改了权重但没学会（swap 6 局 31.72 vs 无塑性 29.58；正常 1/3 cleared）；v1.2 30 局 30.66、探索 σ0.1+RPE 30.78 → 仍没学会；默认关。
 - ⚠️ v1.4 Stage1.5 只说明配对后的 MBON 状态比两个对照更可分；对照本身也高于置换零分布（重复 probe 效应），且这只是离线线性可读性，不等于 DN 用到或游戏学习。
 - ⚠️ v1.5 Stage1.6 的 DN 读出是**阴性**：paired 65.7 % 不高于 cs_only 69.3 %、unpaired 76.0 %；只测了一个固定的最近质心读出，不能证明 DN 不用该信号，但按预定判据已停止 KC→MBON 线。
+- ⚠️ v1.6 把可塑性换到 MBON→DN（151 条边）、做单 DN 扫描和单通道最小闭环也全阴性；这些只否定已测的具体规则、靶点、任务和预算，不能推出「生物可塑性不行」。
 - ⚠️ 更完整的边界与更正见 [docs/evidence/](docs/evidence/) 与 [closed_loop_report.md](docs/closed_loop_report.md) 的「诚实边界」。
 
 ## 数据、许可与出处
@@ -203,6 +210,6 @@ python brain/malecns/brain_clone_loop.py --source=real                    # 另�
 
 公开仓库从 **v1.0** 开始（单个初始提交）。下面 v0.1–v0.12 是本地开发期间的版本记录（旧历史未上传）。
 
-`v0.1` 快照 → `v0.2` 清理 → `v0.3` dashboard → `v0.4` 3D 点云 → `v0.5` SSE 实时 → `v0.6` 对照（负结果）→ `v0.7` 真游戏复跑/消融/高手 → `v0.8` 时长修复+真游戏无脑基线 → `v0.9` 修后 3+3 局 → `v0.10` boss Mul 修复 → `v0.11` 滞空规则 → `v0.12` A/B 默认关+easy → **`v1.0` 文档/仓库整理 + 故事 + 视频方案** → **`v1.1`（`learning` 分支）学习尝试：KC→MBON 三因子可塑性，负结果** → **`v1.2` 30 局曲线 + 探索/RPE：还是没学会** → **`v1.3` 无泄漏多 seed 复现 + Stage1 30 seeds** → **`v1.4` Stage1.5：配对后 MBON 状态更可分（对照也有漂移；仍非游戏学习）** → **`v1.5` Stage1.6：DN 读出阴性，KC→MBON 线停止**。
+`v0.1` 快照 → `v0.2` 清理 → `v0.3` dashboard → `v0.4` 3D 点云 → `v0.5` SSE 实时 → `v0.6` 对照（负结果）→ `v0.7` 真游戏复跑/消融/高手 → `v0.8` 时长修复+真游戏无脑基线 → `v0.9` 修后 3+3 局 → `v0.10` boss Mul 修复 → `v0.11` 滞空规则 → `v0.12` A/B 默认关+easy → **`v1.0` 文档/仓库整理 + 故事 + 视频方案** → **`v1.1`（`learning` 分支）学习尝试：KC→MBON 三因子可塑性，负结果** → **`v1.2` 30 局曲线 + 探索/RPE：还是没学会** → **`v1.3` 无泄漏多 seed 复现 + Stage1 30 seeds** → **`v1.4` Stage1.5：配对后 MBON 状态更可分（对照也有漂移；仍非游戏学习）** → **`v1.5` Stage1.6：DN 读出阴性，KC→MBON 线停止** → **`v1.6` 换靶点 MBON→DN + 单 DN 扫描 + 单通道最小闭环：全阴，学习线暂停**。
 
 （这个仓库是 AI 辅助的 vibe coding 个人记录；请以文档里的数字与边界为准。）

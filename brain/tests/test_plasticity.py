@@ -1,4 +1,4 @@
-"""CPU checks for the optional three-factor KC->MBON rule (needs the MaleCNS files).
+"""CPU checks for the optional three-factor plasticity rules (needs the MaleCNS files).
 
 Run from the repo root:  python brain/tests/test_plasticity.py -v
 The encoding/decoder tests in test_core.py still run without the dataset.
@@ -23,6 +23,8 @@ class PlasticityTest(unittest.TestCase):
         cls.Brain = Brain
         cls.b = Brain(dt=2.0, device="cpu", gain=0.62, min_synapses=5, plasticity=True)
         cls.w0 = cls.b.plastic_weights()
+        cls.bdn = Brain(dt=2.0, device="cpu", gain=0.62, min_synapses=5,
+                        plasticity=True, plastic_target="mbon_dn")
 
     def setUp(self):
         b = self.b
@@ -30,6 +32,11 @@ class PlasticityTest(unittest.TestCase):
         b.elig.zero_()
         b.plastic_updates = 0
         b.plastic_da_sum = 0.0
+        bd = self.bdn
+        bd.set_plastic_weights(bd.plastic_w0.cpu().numpy())
+        bd.elig.zero_()
+        bd.plastic_updates = 0
+        bd.plastic_da_sum = 0.0
 
     def test_only_kc_to_mbon_edges_are_selected(self):
         b = self.b
@@ -91,6 +98,34 @@ class PlasticityTest(unittest.TestCase):
         b.step({group: 340.0}, 20)
         self.assertGreater(float(b.elig.max()), 0.0)
         self.assertGreater(int((b.elig > 0).sum()), 0)
+
+    def test_mbon_to_dn_target_selects_151_signed_edges(self):
+        b = self.bdn
+        self.assertEqual(b.plastic_idx.numel(), 151)
+        cls = b.neur["class"].fillna("").to_numpy()
+        sup = b.neur["superclass"].fillna("").to_numpy()
+        self.assertTrue((cls[b.plastic_pre.cpu().numpy()] == "MBON").all())
+        self.assertTrue((sup[b.plastic_post.cpu().numpy()] == "descending_neuron").all())
+        self.assertEqual(int((b.plastic_w0 > 0).sum()), 72)
+        self.assertEqual(int((b.plastic_w0 < 0).sum()), 79)
+
+    def test_mbon_to_dn_reward_strengthens_in_each_weight_sign(self):
+        b = self.bdn
+        pos = int((b.plastic_w0 > 0).nonzero()[0])
+        neg = int((b.plastic_w0 < 0).nonzero()[0])
+        b.elig[pos] = 1.0
+        b.elig[neg] = 1.0
+        w = b.plastic_weights()
+        b.reward(1.0)
+        w1 = b.plastic_weights()
+        self.assertAlmostEqual(float(w1[pos] - w[pos]), b.eta, places=4)
+        self.assertAlmostEqual(float(w1[neg] - w[neg]), -b.eta, places=4)
+        b.set_plastic_weights(w)
+        b.elig.zero_()
+        b.elig[neg] = 1e9
+        b.reward(-1.0)   # depression reaches the bound closest to zero, never flips sign
+        self.assertAlmostEqual(float(b.plastic_weights()[neg]), float(b.plastic_hi[neg]))
+        self.assertLess(float(b.plastic_hi[neg]), 0.0)
 
 
 if __name__ == "__main__":
