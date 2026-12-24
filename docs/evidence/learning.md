@@ -6,6 +6,9 @@
 
 > 后续：v1.3 复现见 [replication_v13.md](replication_v13.md)；v1.4 Stage1.5 离线读出见
 > [stage1_readout.md](stage1_readout.md)（配对后 MBON 状态比对照更可分，但不是游戏学习）。
+>
+> v1.5 Stage1.6 把同一批 probe 的 1,314 维 DN 向量拿去读出：paired 不优于对照（阴性），
+> 详见 [stage1_dn_readout.md](stage1_dn_readout.md)。
 
 > 连接组在 v1.0/v1.1 的默认配置里冻结；本次实验**不是**「果蝇学会了打游戏」。
 

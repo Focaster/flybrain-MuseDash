@@ -1,0 +1,392 @@
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=0 MBON 1345->1365 (+1.46%) |dw|_1=9780.1
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=0 MBON 1345->1330 (-1.12%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=0 MBON 1345->1360 (+1.12%) |dw|_1=3571.3
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=1 MBON 1364->1382 (+1.28%) |dw|_1=10084.8
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=1 MBON 1364->1363 (-0.12%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=1 MBON 1364->1371 (+0.48%) |dw|_1=3908.4
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=2 MBON 1402->1391 (-0.84%) |dw|_1=10879.5
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=2 MBON 1402->1365 (-2.65%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=2 MBON 1402->1382 (-1.43%) |dw|_1=4458.1
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=3 MBON 1332->1352 (+1.47%) |dw|_1=9964.2
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=3 MBON 1332->1332 (-0.03%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=3 MBON 1332->1365 (+2.49%) |dw|_1=3724.2
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=4 MBON 1341->1393 (+3.82%) |dw|_1=9916.8
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=4 MBON 1341->1357 (+1.16%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=4 MBON 1341->1374 (+2.42%) |dw|_1=3817.1
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=5 MBON 1378->1388 (+0.74%) |dw|_1=10146.3
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=5 MBON 1378->1375 (-0.17%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=5 MBON 1378->1378 (+0.03%) |dw|_1=4020.8
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=6 MBON 1347->1364 (+1.26%) |dw|_1=9878.1
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=6 MBON 1347->1342 (-0.31%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=6 MBON 1347->1348 (+0.09%) |dw|_1=3703.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=7 MBON 1369->1378 (+0.67%) |dw|_1=10117.7
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=7 MBON 1369->1365 (-0.28%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=7 MBON 1369->1380 (+0.83%) |dw|_1=4061.4
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=8 MBON 1345->1365 (+1.52%) |dw|_1=10218.5
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=8 MBON 1345->1352 (+0.49%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=8 MBON 1345->1354 (+0.68%) |dw|_1=3812.8
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=9 MBON 1333->1356 (+1.69%) |dw|_1=9951.4
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=9 MBON 1333->1336 (+0.21%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=9 MBON 1333->1339 (+0.42%) |dw|_1=4062.8
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=10 MBON 1362->1398 (+2.64%) |dw|_1=10411.6
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=10 MBON 1362->1360 (-0.13%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=10 MBON 1362->1382 (+1.53%) |dw|_1=5082.5
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=11 MBON 1345->1365 (+1.52%) |dw|_1=10220.3
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=11 MBON 1345->1337 (-0.58%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=11 MBON 1345->1346 (+0.07%) |dw|_1=4222.5
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=12 MBON 1347->1388 (+3.04%) |dw|_1=10173.6
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=12 MBON 1347->1344 (-0.19%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=12 MBON 1347->1379 (+2.39%) |dw|_1=4788.1
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=13 MBON 1340->1350 (+0.79%) |dw|_1=9633.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=13 MBON 1340->1355 (+1.15%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=13 MBON 1340->1345 (+0.37%) |dw|_1=3739.3
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=14 MBON 1350->1361 (+0.86%) |dw|_1=10284.6
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=14 MBON 1350->1346 (-0.25%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=14 MBON 1350->1344 (-0.43%) |dw|_1=4483.1
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=15 MBON 1350->1368 (+1.33%) |dw|_1=10198.2
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=15 MBON 1350->1342 (-0.61%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=15 MBON 1350->1352 (+0.13%) |dw|_1=3616.9
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=16 MBON 1347->1396 (+3.67%) |dw|_1=10976.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=16 MBON 1347->1350 (+0.21%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=16 MBON 1347->1346 (-0.07%) |dw|_1=4263.3
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=17 MBON 1407->1451 (+3.13%) |dw|_1=12820.9
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=17 MBON 1407->1366 (-2.97%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=17 MBON 1407->1441 (+2.37%) |dw|_1=6601.6
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=18 MBON 1354->1374 (+1.45%) |dw|_1=10050.7
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=18 MBON 1354->1351 (-0.22%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=18 MBON 1354->1360 (+0.43%) |dw|_1=4005.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=19 MBON 1342->1374 (+2.32%) |dw|_1=10343.5
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=19 MBON 1342->1336 (-0.46%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=19 MBON 1342->1354 (+0.88%) |dw|_1=4394.7
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=20 MBON 1338->1375 (+2.74%) |dw|_1=9902.1
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=20 MBON 1338->1340 (+0.18%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=20 MBON 1338->1358 (+1.52%) |dw|_1=3542.3
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=21 MBON 1358->1385 (+1.97%) |dw|_1=11150.9
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=21 MBON 1358->1362 (+0.28%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=21 MBON 1358->1381 (+1.65%) |dw|_1=4890.6
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=22 MBON 1350->1374 (+1.79%) |dw|_1=10867.4
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=22 MBON 1350->1343 (-0.52%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=22 MBON 1350->1354 (+0.31%) |dw|_1=3729.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=23 MBON 1360->1378 (+1.37%) |dw|_1=10547.1
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=23 MBON 1360->1361 (+0.07%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=23 MBON 1360->1364 (+0.35%) |dw|_1=4272.1
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=24 MBON 1349->1381 (+2.39%) |dw|_1=10675.8
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=24 MBON 1349->1346 (-0.25%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=24 MBON 1349->1343 (-0.47%) |dw|_1=3744.9
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=25 MBON 1343->1358 (+1.09%) |dw|_1=10440.9
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=25 MBON 1343->1339 (-0.36%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=25 MBON 1343->1372 (+2.16%) |dw|_1=4680.1
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=26 MBON 1363->1388 (+1.80%) |dw|_1=10280.3
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=26 MBON 1363->1371 (+0.59%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=26 MBON 1363->1371 (+0.57%) |dw|_1=4232.2
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=27 MBON 1352->1373 (+1.58%) |dw|_1=10787.5
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=27 MBON 1352->1347 (-0.31%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=27 MBON 1352->1367 (+1.17%) |dw|_1=4625.6
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=28 MBON 1374->1373 (-0.07%) |dw|_1=10074.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=28 MBON 1374->1352 (-1.60%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=28 MBON 1374->1366 (-0.58%) |dw|_1=3786.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+paired   seed=29 MBON 1355->1379 (+1.74%) |dw|_1=10335.7
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+cs_only  seed=29 MBON 1355->1347 (-0.61%) |dw|_1=0.0
+three-factor plasticity: 33,496 KC->MBON edges, eta=0.01, decay=0.99
+brain ready on cuda: 166,700 neurons, dt=2.0 ms, ALPN L/R=343/343, DN=1314 (2s)
+unpaired seed=29 MBON 1355->1356 (+0.06%) |dw|_1=4060.1
+{
+  "paired": {
+    "mbon_change_pct_mean": 1.6740364431123846,
+    "mbon_change_pct_sd": 1.007798085307258,
+    "dw_abs_sum_mean": 10370.385858416557,
+    "mbon_change_pct": {
+      "n": 30,
+      "mean": 1.6740364431123846,
+      "sd": 1.007798085307258,
+      "ci95": [
+        1.2977184534455912,
+        2.050354432779178
+      ]
+    },
+    "dw_abs_sum": {
+      "n": 30,
+      "mean": 10370.385858416557,
+      "sd": 593.3422640918867,
+      "ci95": [
+        10148.828215806701,
+        10591.943501026413
+      ]
+    }
+  },
+  "cs_only": {
+    "mbon_change_pct_mean": -0.3133852498869438,
+    "mbon_change_pct_sd": 0.8790565864397427,
+    "dw_abs_sum_mean": 0.0,
+    "mbon_change_pct": {
+      "n": 30,
+      "mean": -0.3133852498869438,
+      "sd": 0.8790565864397427,
+      "ci95": [
+        -0.6416303738211709,
+        0.014859874047283395
+      ]
+    },
+    "dw_abs_sum": {
+      "n": 30,
+      "mean": 0.0,
+      "sd": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "unpaired": {
+    "mbon_change_pct_mean": 0.7184055596997566,
+    "mbon_change_pct_sd": 0.9931000056672373,
+    "dw_abs_sum_mean": 4196.657635720571,
+    "mbon_change_pct": {
+      "n": 30,
+      "mean": 0.7184055596997566,
+      "sd": 0.9931000056672373,
+      "ci95": [
+        0.3475759231691063,
+        1.089235196230407
+      ]
+    },
+    "dw_abs_sum": {
+      "n": 30,
+      "mean": 4196.657635720571,
+      "sd": 614.1711596591286,
+      "ci95": [
+        3967.322355684014,
+        4425.992915757129
+      ]
+    }
+  }
+}
+{
+  "mbon_change_pct": {
+    "paired_minus_cs_only": {
+      "n": 30,
+      "mean": 1.9874216929993291,
+      "sd": 1.1125658872068458,
+      "ci95": [
+        1.5719827631685728,
+        2.4028606228300857
+      ],
+      "t": 9.784190806566206,
+      "p": 1.0801408320894975e-10
+    },
+    "paired_minus_unpaired": {
+      "n": 30,
+      "mean": 0.955630883412628,
+      "sd": 0.9203178620727852,
+      "ci95": [
+        0.6119785459465553,
+        1.2992832208787006
+      ],
+      "t": 5.687389249566581,
+      "p": 3.7670464622667233e-06
+    }
+  },
+  "dw_abs_sum": {
+    "paired_minus_cs_only": {
+      "n": 30,
+      "mean": 10370.385858416557,
+      "sd": 593.3422640918867,
+      "ci95": [
+        10148.828215806701,
+        10591.943501026413
+      ],
+      "t": 95.7304848893705,
+      "p": 7.980997939567482e-38
+    },
+    "paired_minus_unpaired": {
+      "n": 30,
+      "mean": 6173.728222695986,
+      "sd": 375.9223776351453,
+      "ci95": [
+        6033.356499942327,
+        6314.099945449645
+      ],
+      "t": 89.95182018025018,
+      "p": 4.826999270869389e-37
+    }
+  }
+}
+wrote <scratch>/stage16/stage1_dn_raw.json (768s)

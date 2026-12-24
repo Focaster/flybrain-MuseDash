@@ -24,9 +24,14 @@ divided by their total count (pattern-only, removing overall gain).
 The classifier is fixed Euclidean nearest centroid; no training on labels
 from the conditioning protocol and no hyper-parameter search.
 
+``--vector dn`` runs the identical analysis on the 1,314-dimensional DN count
+vectors (Stage 1.6: does the pairing difference reach the output population?).
+The four DN metrics are the same quantities with ``dn`` in their names.
+
     python brain/malecns/stage1_readout.py --input <vectors.json> --out <summary.json>
 """
 import argparse
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -39,7 +44,17 @@ sys.path.insert(0, str(HERE))
 from stage1_conditioning import mean_ci, paired_contrast  # noqa: E402
 
 METRICS = ("acc_mbon", "acc_rate", "acc_pattern", "acc_mbon_pairout")
+DN_METRICS = ("acc_dn", "acc_dn_rate", "acc_dn_pattern", "acc_dn_pairout")
+VECTOR_DIMS = {"mbon": 97, "dn": 1314}
 MODES = ("paired", "cs_only", "unpaired")
+
+
+def metric_names(vector):
+    if vector == "mbon":
+        return METRICS
+    if vector == "dn":
+        return DN_METRICS
+    raise ValueError(f"unknown vector {vector!r}")
 
 
 def nearest_centroid_loocv(X, y):
@@ -77,26 +92,29 @@ def pair_out_accuracy(pre, post):
     return correct / (2 * n)
 
 
-def evaluate_row(row):
-    pre = np.asarray(row["pre_mbon_vec"], dtype=float)
-    post = np.asarray(row["post_mbon_vec"], dtype=float)
-    if pre.shape != (5, 97) or post.shape != (5, 97):
-        raise ValueError(f"expected 5 x 97 probe vectors, got {pre.shape} / {post.shape}")
+def evaluate_row(row, vector="mbon"):
+    dim = VECTOR_DIMS[vector]
+    pre = np.asarray(row[f"pre_{vector}_vec"], dtype=float)
+    post = np.asarray(row[f"post_{vector}_vec"], dtype=float)
+    if pre.shape != (5, dim) or post.shape != (5, dim):
+        raise ValueError(
+            f"expected 5 x {dim} {vector} probe vectors, got {pre.shape} / {post.shape}")
     X = np.vstack([pre, post])
     y = np.array([0] * 5 + [1] * 5)
     total = X.sum(axis=1, keepdims=True)
     pattern = np.divide(X, total, out=np.zeros_like(X), where=total > 0)
+    names = metric_names(vector)
     return {
         "mode": row["mode"],
         "seed": row["seed"],
-        "acc_mbon": nearest_centroid_loocv(X, y),
-        "acc_rate": nearest_centroid_loocv(total, y),
-        "acc_pattern": nearest_centroid_loocv(pattern, y),
-        "acc_mbon_pairout": pair_out_accuracy(pre, post),
+        names[0]: nearest_centroid_loocv(X, y),
+        names[1]: nearest_centroid_loocv(total, y),
+        names[2]: nearest_centroid_loocv(pattern, y),
+        names[3]: pair_out_accuracy(pre, post),
     }
 
 
-def permutation_null(rows, n_perm=1000, seed=0):
+def permutation_null(rows, n_perm=1000, seed=0, vector="mbon"):
     """Empirical null for each metric: shuffle the 5/5 labels within a seed row.
 
     This is what calibrates ``acc_mbon`` (unbalanced LOOCV): its null mean is
@@ -105,33 +123,34 @@ def permutation_null(rows, n_perm=1000, seed=0):
     """
     rng = np.random.default_rng(seed)
     labels = np.array([0] * 5 + [1] * 5)
+    names = metric_names(vector)
 
     def scores(X):
         total = X.sum(axis=1, keepdims=True)
         pattern = np.divide(X, total, out=np.zeros_like(X), where=total > 0)
         return {
-            "acc_mbon": nearest_centroid_loocv(X, labels),
-            "acc_rate": nearest_centroid_loocv(total, labels),
-            "acc_pattern": nearest_centroid_loocv(pattern, labels),
-            "acc_mbon_pairout": pair_out_accuracy(X[:5], X[5:]),
+            names[0]: nearest_centroid_loocv(X, labels),
+            names[1]: nearest_centroid_loocv(total, labels),
+            names[2]: nearest_centroid_loocv(pattern, labels),
+            names[3]: pair_out_accuracy(X[:5], X[5:]),
         }
 
     out = {}
     for m in MODES:
         mm = [r for r in rows if r["mode"] == m]
-        mats = [np.vstack([np.asarray(r["pre_mbon_vec"], float),
-                           np.asarray(r["post_mbon_vec"], float)]).astype(float)
+        mats = [np.vstack([np.asarray(r[f"pre_{vector}_vec"], float),
+                           np.asarray(r[f"post_{vector}_vec"], float)]).astype(float)
                 for r in mm]
-        scored = [evaluate_row(r) for r in mm]
-        obs = {k: float(np.mean([r[k] for r in scored])) for k in METRICS}
-        null = {k: np.zeros(n_perm) for k in METRICS}
+        scored = [evaluate_row(r, vector) for r in mm]
+        obs = {k: float(np.mean([r[k] for r in scored])) for k in names}
+        null = {k: np.zeros(n_perm) for k in names}
         for i in range(n_perm):
             for X in mats:
                 s = scores(X[rng.permutation(10)])
-                for k in METRICS:
+                for k in names:
                     null[k][i] += s[k] / len(mats)
         out[m] = {}
-        for k in METRICS:
+        for k in names:
             p = float((1 + (null[k] >= obs[k]).sum()) / (n_perm + 1))
             out[m][k] = {
                 "observed_mean": obs[k],
@@ -149,17 +168,23 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--n-perm", type=int, default=1000,
                     help="label permutations per mode for the empirical null")
+    ap.add_argument("--vector", choices=("mbon", "dn"), default="mbon",
+                    help="which population's probe vectors to analyze")
     args = ap.parse_args()
-    raw = json.loads(Path(args.input).read_text(encoding="utf-8"))
-    rows = [evaluate_row(r) for r in raw["rows"]]
+    src = Path(args.input)
+    text = gzip.decompress(src.read_bytes()).decode("utf-8") if src.suffix == ".gz" \
+        else src.read_text(encoding="utf-8")
+    raw = json.loads(text)
+    metrics = metric_names(args.vector)
+    rows = [evaluate_row(r, args.vector) for r in raw["rows"]]
 
     summary = {}
     for m in MODES:
         mm = [r for r in rows if r["mode"] == m]
-        summary[m] = {k: mean_ci([r[k] for r in mm]) for k in METRICS}
+        summary[m] = {k: mean_ci([r[k] for r in mm]) for k in metrics}
 
-    contrasts = {k: {} for k in METRICS}
-    for k in METRICS:
+    contrasts = {k: {} for k in metrics}
+    for k in metrics:
         for a, b in (("paired", "cs_only"), ("paired", "unpaired"), ("unpaired", "cs_only")):
             c = paired_contrast(rows, a, b, k)
             va = {r["seed"]: r[k] for r in rows if r["mode"] == a}
@@ -169,14 +194,16 @@ def main():
             c["wilcoxon_p"] = float(stats.wilcoxon(d).pvalue) if np.any(d) else None
             contrasts[k][f"{a}_minus_{b}"] = c
 
-    perm_null = permutation_null(raw["rows"], n_perm=args.n_perm)
+    perm_null = permutation_null(raw["rows"], n_perm=args.n_perm, vector=args.vector)
 
     out = {
         "config": {
             "source": str(Path(args.input).name),
             "n_seeds": len({r["seed"] for r in rows}),
-            "probes_per_class": 5, "features": 97,
-            "primary": "acc_mbon_pairout (balanced leave-one-pair-out nearest centroid on raw 97-D MBON vector)",
+            "probes_per_class": 5, "features": VECTOR_DIMS[args.vector],
+            "vector": args.vector,
+            "primary": f"{metrics[3]} (balanced leave-one-pair-out nearest centroid on raw "
+                       f"{VECTOR_DIMS[args.vector]}-D {args.vector.upper()} vector)",
             "null": f"label permutation within each seed row, {args.n_perm} permutations per mode",
             "stage1_trials": raw.get("config", {}).get("trials"),
             "stage1_eta": raw.get("config", {}).get("eta"),
@@ -189,12 +216,12 @@ def main():
     }
     Path(args.out).write_text(json.dumps(out, indent=2), encoding="utf-8")
     for m in MODES:
-        s = summary[m]["acc_mbon_pairout"]
-        print(f"{m:8s} acc_mbon_pairout={s['mean']:.3f} +- {s['sd']:.3f} "
+        s = summary[m][metrics[3]]
+        print(f"{m:8s} {metrics[3]}={s['mean']:.3f} +- {s['sd']:.3f} "
               f"CI={s['ci95'][0]:.3f}..{s['ci95'][1]:.3f} "
-              f"null={perm_null[m]['acc_mbon_pairout']['null_mean']:.3f} "
-              f"p={perm_null[m]['acc_mbon_pairout']['perm_p']:.4f}", flush=True)
-    for k in METRICS:
+              f"null={perm_null[m][metrics[3]]['null_mean']:.3f} "
+              f"p={perm_null[m][metrics[3]]['perm_p']:.4f}", flush=True)
+    for k in metrics:
         c = contrasts[k]
         p1 = c["paired_minus_cs_only"]["p"]
         p2 = c["paired_minus_unpaired"]["p"]

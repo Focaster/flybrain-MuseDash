@@ -11,7 +11,7 @@
 >
 > Most of the detailed docs are in Chinese; this README is a complete English version of the front page.
 
-## Numbers at a glance (mostly 1–6 runs; learning curves 30 each; v1.3–1.4 are offline multi-seed)
+## Numbers at a glance (mostly 1–6 runs; learning curves 30 each; v1.3–1.5 are offline multi-seed)
 
 | Experiment | Result |
 |---|---|
@@ -28,6 +28,7 @@
 | Learning extended v1.2 · clone tutorial | swap 30-episode chain 30.66 ± 4.28 (slope −0.06/episode); plus σ=0.1 exploration noise + RPE, 30 episodes 30.78 ± 3.33 (slope +0.03) → still no learning, 0/60 cleared |
 | Replication v1.3 · offline, no threshold leakage | 10 seeds × 10 new held-out charts (782 notes): brain 90.68 ± 0.81 % vs no-brain 96.93 ± 0.07 %; paired difference −6.25 pp (95% CI −6.85…−5.65, p 2×10⁻⁹) → 0/10 seeds favour brain; Stage1 30 seeds: paired−cs_only +1.99 pp (CI 1.57–2.40) |
 | Stage1.5 readout v1.4 · offline, 30 seeds | 97-D MBON vectors, balanced leave-one-pair-out nearest centroid: paired 84.3 % vs cs_only 67.7 %, unpaired 76.3 %; paired−cs_only +16.7 pp (CI 5.4–27.9, p .0052). Both controls also beat their ~50 % permutation null → only “paired is more separable than controls” |
+| Stage1.6 readout v1.5 · offline, 30 seeds | 1,314-D DN vectors, balanced leave-one-pair-out nearest centroid: paired 65.7 % vs cs_only 69.3 %, unpaired 76.0 %; paired−cs_only −3.7 pp (CI −20.4…+13.1, p .658) → **no paired advantage; negative**; the KC→MBON line stops here |
 
 (The v0.7 three-run numbers and the "after fix" numbers of v0.8–0.12 are separated by the hold/rapid duration bug fix; details in the evidence.)
 
@@ -66,7 +67,7 @@ into ALPN stimulation. (More detail: [closed_loop_report.md](docs/closed_loop_re
 
 Full records: [duration_fix](docs/evidence/duration_fix.md) · [boss_mul_fix](docs/evidence/boss_mul_fix.md) · [airborne_fix](docs/evidence/airborne_fix.md) · [wrapup_validation](docs/evidence/wrapup_validation.md)
 
-## Learning attempt (v1.1–v1.4; game learning is still a negative result)
+## Learning attempt (v1.1–v1.5; game learning is still a negative result)
 
 After v1.0, the `learning` branch added **optional** three-factor plasticity on just 33,496 KC→MBON
 edges: eligibility `e ← 0.99·e + pre·post`, a weight update only when DA arrives
@@ -94,6 +95,13 @@ and rapid completion (±0.5).
   But both controls also beat their label-permutation null (p .001) → repeating a probe drifts
   the state as well; this is not DN using the signal and not game learning.
   Details: [stage1_readout.md](docs/evidence/stage1_readout.md) (Chinese).
+- **Stage 1.6 (v1.5, offline, 30 seeds)**: the same Stage1 probes are kept as 1,314-D DN spike
+  count vectors and read with the same balanced leave-one-pair-out nearest centroid: paired
+  65.7 %, cs_only 69.3 %, unpaired 76.0 %; paired−cs_only −3.7 pp (95% CI −20.4…+13.1, p .658).
+  None of the four readouts shows a paired advantage; all three conditions beat their own
+  permutation null → repeated probing drifts the state, but **no paired-specific difference is
+  readable at DN**. Per the pre-stated stopping rule, the KC→MBON plasticity line stops.
+  Details: [stage1_dn_readout.md](docs/evidence/stage1_dn_readout.md) (Chinese).
 - Off by default (`--plasticity` opt-in; `--plastic-load/--plastic-save` continue a snapshot across runs).
   Details: [learning.md](docs/evidence/learning.md) · raw logs: [docs/evidence/learning/](docs/evidence/learning/).
 
@@ -128,7 +136,7 @@ brain/malecns/      brain.py (MaleCNS LIF wrapper) · encoding.py (notes → ALP
                     decoder_model*.pt / decoder_artifacts*.npz (main model + no-brain / rewired controls)
 brain/tools/        render_dashboard.py · build_brain3d.py · live_server.py · no_brain_baseline.py
 brain/tests/        test_core.py (8 CPU-only unit tests) · test_plasticity.py (6 KC→MBON tests, needs data)
-                    · test_stage1_readout.py (4 Stage1.5 readout checks)
+                    · test_stage1_readout.py (5 Stage1.5–1.6 readout checks)
 clone/              Godot 4.7 two-lane rhythm game (scripts/ · charts/ · 33 headless tests in tests/)
 musedash-mod/       MelonLoader mod (ReadNotesMod) · brain_adapter.py · prebuilt/ReadNotesMod.dll
 docs/               index: docs/README.md · story.md · video_plan.md · closed_loop_report.md
@@ -191,6 +199,7 @@ Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
 - ⚠️ v0.1's 4/4 is 4 runs; after the v0.2 cleanup another 3 runs gave 2 clears, 1 fail (same 16 misses, HP 0/1.6/7.6) → the clear rate is not 100%.
 - ⚠️ v1.1–v1.2's KC→MBON three-factor plasticity changed weights but did not learn (swap 6 runs 31.72 vs 29.58 no-plasticity; normal 1/3 cleared); v1.2 30 runs 30.66 and exploration σ0.1+RPE 30.78 → still no learning; off by default.
 - ⚠️ v1.4 Stage1.5 only shows the paired MBON state is more separable than both controls; the controls also beat their permutation null (repeated-probe drift), and this is offline linear readability, not DN usage or game learning.
+- ⚠️ v1.5 Stage1.6 DN readout is **negative**: paired 65.7 % is not above cs_only 69.3 % or unpaired 76.0 %. Only one fixed nearest-centroid readout was tested — this does not prove DN cannot use the signal — but the KC→MBON line stops under the pre-stated criterion.
 - ⚠️ Full limitations and corrections: [docs/evidence/](docs/evidence/) and the "honest limitations" section of [closed_loop_report.md](docs/closed_loop_report.md).
 
 ## Data, licences and credits
@@ -205,6 +214,6 @@ Other real-game switches: `--source=real --baseline=drive`, `--ablation=swap`.
 
 The public repo starts at **v1.0** (a single initial commit). v0.1–v0.12 below are local development records (old history not uploaded).
 
-`v0.1` snapshot → `v0.2` cleanup → `v0.3` dashboard → `v0.4` 3D point cloud → `v0.5` live SSE → `v0.6` controls (negative result) → `v0.7` real-game reruns / ablations / Hard → `v0.8` duration fix + real no-brain baseline → `v0.9` 3+3 post-fix runs → `v0.10` boss Mul fix → `v0.11` airborne rule → `v0.12` A/B, default off + Easy → **`v1.0` docs / repo cleanup + story + video plan** → **`v1.1` (`learning` branch) learning attempt: KC→MBON three-factor plasticity, negative result** → **`v1.2` 30-episode curves + exploration/RPE: still no learning** → **`v1.3` leak-free multi-seed replication + Stage1 30 seeds** → **`v1.4` Stage1.5: paired MBON state is more separable (controls also drift; still not game learning)**.
+`v0.1` snapshot → `v0.2` cleanup → `v0.3` dashboard → `v0.4` 3D point cloud → `v0.5` live SSE → `v0.6` controls (negative result) → `v0.7` real-game reruns / ablations / Hard → `v0.8` duration fix + real no-brain baseline → `v0.9` 3+3 post-fix runs → `v0.10` boss Mul fix → `v0.11` airborne rule → `v0.12` A/B, default off + Easy → **`v1.0` docs / repo cleanup + story + video plan** → **`v1.1` (`learning` branch) learning attempt: KC→MBON three-factor plasticity, negative result** → **`v1.2` 30-episode curves + exploration/RPE: still no learning** → **`v1.3` leak-free multi-seed replication + Stage1 30 seeds** → **`v1.4` Stage1.5: paired MBON state is more separable (controls also drift; still not game learning)** → **`v1.5` Stage1.6: DN readout negative, the KC→MBON line stops**.
 
 (This repo is an AI-assisted vibe-coded personal log; trust the numbers and limits written in the docs.)

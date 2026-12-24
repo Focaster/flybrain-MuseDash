@@ -8,7 +8,8 @@ import numpy as np
 MALECNS = Path(__file__).resolve().parents[1] / "malecns"
 sys.path.insert(0, str(MALECNS))
 from stage1_readout import (  # noqa: E402
-    METRICS, evaluate_row, nearest_centroid_loocv, pair_out_accuracy, permutation_null,
+    DN_METRICS, METRICS, evaluate_row, nearest_centroid_loocv, pair_out_accuracy,
+    permutation_null,
 )
 
 
@@ -52,6 +53,26 @@ class Stage1ReadoutTest(unittest.TestCase):
             for k in METRICS:
                 self.assertGreaterEqual(out[m][k]["perm_p"], 0.0)
                 self.assertLessEqual(out[m][k]["perm_p"], 1.0)
+
+    def test_dn_vectors_use_the_same_metrics_and_null(self):
+        rng = np.random.default_rng(3)
+        pre = rng.poisson(1.0, (5, 1314))
+        post = rng.poisson(1.0, (5, 1314))
+        post[:, :20] += 4
+        row = {"mode": "paired", "seed": 0,
+               "pre_dn_vec": pre.tolist(), "post_dn_vec": post.tolist()}
+        out = evaluate_row(row, "dn")
+        self.assertEqual(set(out), {"mode", "seed", *DN_METRICS})
+        self.assertEqual(out["acc_dn_pairout"], 1.0)
+        rows = [{"mode": m, "seed": 0,
+                 "pre_dn_vec": rng.poisson(1.0, (5, 1314)).tolist(),
+                 "post_dn_vec": rng.poisson(1.0, (5, 1314)).tolist()}
+                for m in ("paired", "cs_only", "unpaired")]
+        null = permutation_null(rows, n_perm=2, vector="dn")
+        self.assertEqual(set(null["paired"]), set(DN_METRICS))
+        with self.assertRaises(ValueError):
+            evaluate_row({"mode": "paired", "seed": 0,
+                          "pre_dn_vec": [[0] * 97], "post_dn_vec": [[0] * 97]}, "dn")
 
 
 if __name__ == "__main__":
